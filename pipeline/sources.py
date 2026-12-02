@@ -252,7 +252,121 @@ def nasdaq_universe() -> list[dict]:
     return rows
 
 
-def forward_pe(symbols, workers=6) -> dict:
+def squeeze_dix_gex() -> pd.DataFrame:
+    """SqueezeMetrics free daily file: DIX (dark-pool buying share) and GEX (S&P 500 dealer gamma, $)."""
+    raw = common.http_get("https://squeezemetrics.com/monitor/static/DIX.csv", timeout=40).content
+    df = pd.read_csv(io.BytesIO(raw), parse_dates=["date"]).set_index("date").sort_index()
+    return df[["dix", "gex"]].astype(float)
+
+
+def proshares(ticker: str) -> pd.DataFrame:
+    """ProShares historical NAV file: nav, shares (millions), aum ($)."""
+    raw = common.http_get(f"https://accounts.profunds.com/etfdata/ByFund/{ticker}-historical_nav.csv", timeout=40).content
+    df = pd.read_csv(io.BytesIO(raw))
+    idx = pd.to_datetime(df["Date"], format="%m/%d/%Y", errors="coerce")
+    out = pd.DataFrame({
+        "nav": pd.to_numeric(df["NAV"], errors="coerce").values,
+        "shares": pd.to_numeric(df["Shares Outstanding (000)"], errors="coerce").values / 1000.0,
+        "aum": pd.to_numeric(df["Assets Under Management"], errors="coerce").values,
+    }, index=idx)
+    out = out[out.index.notna()].dropna(subset=["nav", "shares"]).sort_index()
+    return out[~out.index.duplicated(keep="last")]
+
+
+def cftc_nasdaq() -> pd.DataFrame:
+    """CFTC Traders in Financial Futures, E-mini Nasdaq-100 (code 209742), weekly since 2006."""
+    url = ("https://publicreporting.cftc.gov/resource/gpe5-46if.json?cftc_contract_market_code=209742"
+           "&$order=report_date_as_yyyy_mm_dd&$limit=5000")
+    rows = common.http_get(url, timeout=60).json()
+    df = pd.DataFrame(rows)
+    df.index = pd.to_datetime(df["report_date_as_yyyy_mm_dd"]).dt.tz_localize(None).dt.normalize()
+    cols = {"lev_money_positions_long": "levLong", "lev_money_positions_short": "levShort",
+            "asset_mgr_positions_long": "amLong", "asset_mgr_positions_short": "amShort", "open_interest_all": "oi"}
+    out = df[list(cols)].apply(pd.to_numeric, errors="coerce").rename(columns=cols)
+    return out[~out.index.duplicated(keep="last")].sort_index()
+
+
+def wiki_pageviews(article: str, start="20160101") -> pd.Series:
+    end = common.now_et().strftime("%Y%m%d")
+    url = (f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/"
+           f"{article}/daily/{start}/{end}")
+    items = common.http_get(url, timeout=40).json()["items"]
+    s = pd.Series([i["views"] for i in items], index=pd.to_datetime([i["timestamp"][:8] for i in items], format="%Y%m%d"))
+    return s.sort_index().astype(float)
+
+
+def finra_short_volume_day(day: dt.date, symbols) -> dict | None:
+    """FINRA consolidated daily short-sale volume for the given symbols: {sym: [short, total]}."""
+    url = f"https://cdn.finra.org/equity/regsho/daily/CNMSshvol{day.strftime('%Y%m%d')}.txt"
+    try:
+        text = common.http_get(url, timeout=30, retries=1).text
+    except Exception:  # noqa: BLE001 - holiday / not yet published
+        return None
+    want, out = set(symbols), {}
+    for line in text.splitlines():
+        p = line.split("|")
+        if len(p) >= 5 and p[1] in want:
+            out[p[1]] = [float(p[2]), float(p[4])]
+    return out or None
+
+
+def eps_revisions_breadth(symbols, workers=3) -> dict:
+    """Analyst EPS revisions over the last 30 days, summed across symbols (Yahoo)."""
+    import yfinance as yf
+
+    def one(sym):
+        for attempt in range(2):
+            try:
+                t = yf.Ticker(sym).eps_revisions
+                if t is None or t.empty:
+                    return sym, None
+                return sym, {p: (float(t.loc[p, "upLast30days"] or 0), float(t.loc[p, "downLast30days"] or 0))
+                             for p in ("0q", "+1q", "0y", "+1y") if p in t.index}
+            except Exception:  # noqa: BLE001
+                time.sleep(1.5 * (attempt + 1))
+        return sym, None
+
+    res = _probe_then_map(one, symbols, workers)
+    agg = {}
+    for p in ("0q", "+1q", "0y", "+1y"):
+        up = sum(v[p][0] for v in res.values() if v and p in v)
+        dn = sum(v[p][1] for v in res.values() if v and p in v)
+        agg[p] = {"up": up, "down": dn, "breadth": (up - dn) / (up + dn) if up + dn else None}
+    agg["covered"] = sum(1 for v in res.values() if v)
+    return agg
+
+
+def _probe_then_map(one, symbols, workers, probe=3):
+    """Run `one(sym) -> (sym, value|None)` for every symbol, but first try a few sequentially:
+    if Yahoo rejects all of them (rate limit / blocked crumb), give up at once instead of
+    grinding through retries for every symbol."""
+    symbols = list(symbols)
+    first = [one(s) for s in symbols[:probe]]
+    if not any(v is not None for _s, v in first):
+        raise RuntimeError(f"Yahoo rejected the first {len(first)} lookups; skipping the rest for now")
+    with ThreadPoolExecutor(workers) as ex:
+        rest = list(ex.map(one, symbols[probe:]))
+    return dict(first + rest)
+
+
+def earnings_dates(symbols) -> dict:
+    import yfinance as yf
+
+    out, fails = {}, 0
+    for s in symbols:
+        try:
+            d = (yf.Ticker(s).calendar or {}).get("Earnings Date") or []
+            if d:
+                out[s] = min(d).isoformat()
+            fails = 0
+        except Exception:  # noqa: BLE001
+            fails += 1
+            if fails >= 3 and not out:
+                raise RuntimeError("Yahoo rejected the earnings-calendar lookups")
+    return out
+
+
+def forward_pe(symbols, workers=3) -> dict:
     """Forward P/E per symbol from Yahoo quote summaries."""
     import yfinance as yf
 
@@ -265,6 +379,4 @@ def forward_pe(symbols, workers=6) -> dict:
                 time.sleep(1.5 * (attempt + 1))
         return sym, None
 
-    with ThreadPoolExecutor(workers) as ex:
-        res = list(ex.map(one, symbols))
-    return {s: pe for s, pe in res}
+    return _probe_then_map(one, symbols, workers)

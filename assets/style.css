@@ -47,6 +47,17 @@ select, input[type=search] { background: var(--panel); color: var(--text); borde
 .news-grid li, .panel li { margin: 0 0 6px; }
 .news-grid a, .panel a { color: var(--text); text-decoration: none; }
 .news-grid a:hover, .panel a:hover { color: var(--accent); }
+.gauges { display: flex; flex-wrap: wrap; gap: 10px; }
+.sec { font-size: 15px; margin: 20px 0 6px; }
+.alt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+.alt-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.alt-card .hdr { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.alt-card .ttl { font-weight: 600; }
+.alt-card .rd { color: #c5cad3; font-size: 12px; min-height: 32px; }
+.alt-card .tst { color: var(--muted); font-size: 11px; }
+.alt-card .row2 { display: flex; gap: 8px; align-items: flex-end; }
+.alt-card .spark { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.alt-card .qbars { flex: 0 0 86px; height: 80px; }
 tr.today td { background: rgba(242,201,76,.12); }
 td.why { white-space: normal; min-width: 280px; color: #e8d9a8; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }

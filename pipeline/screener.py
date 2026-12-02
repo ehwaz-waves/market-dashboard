@@ -119,6 +119,35 @@ def compute(o, h, l, c, v, cfg):
     return df
 
 
+def breadth_history(h, l, c, v, cfg, sessions=270):
+    """Daily breadth for liquid US stocks (price >= $3, 50-day avg dollar volume >= $5M that day)."""
+    dvol = (c * v).rolling(50, min_periods=40).mean()
+    liquid = (c >= cfg["liquidMinPrice"]) & (dvol >= cfg["liquidMinDollarVolume"])
+    sma50 = c.rolling(50, min_periods=50).mean()
+    sma200 = c.rolling(200, min_periods=200).mean()
+    hi252 = h.rolling(252, min_periods=252).max()
+    lo252 = l.rolling(252, min_periods=252).min()
+    up = c > c.shift()
+    dn = c < c.shift()
+    rows = []
+    for t in c.index[-sessions:]:
+        lq = liquid.loc[t]
+        n = int(lq.sum())
+        if n < 500:
+            continue
+        v200 = lq & sma200.loc[t].notna()
+        v252 = lq & hi252.loc[t].notna()
+        rows.append({
+            "date": common.iso(t), "n": n,
+            "pct50": common.rnd(((c.loc[t] > sma50.loc[t]) & lq).sum() / max(1, (lq & sma50.loc[t].notna()).sum()) * 100, 2),
+            "pct200": common.rnd(((c.loc[t] > sma200.loc[t]) & v200).sum() / max(1, v200.sum()) * 100, 2) if v200.sum() > 300 else None,
+            "newHighs": int(((h.loc[t] >= hi252.loc[t]) & v252).sum()),
+            "newLows": int(((l.loc[t] <= lo252.loc[t]) & v252).sum()),
+            "advancers": int((up.loc[t] & lq).sum()), "decliners": int((dn.loc[t] & lq).sum()),
+        })
+    return rows
+
+
 FLAG_COLS = [("fVol", "volume"), ("fMove", "move"), ("fGap", "gap"), ("fRange", "range"),
              ("newHi", "high52"), ("newLo", "low52"), ("smaUp", "sma200up"), ("smaDn", "sma200down")]
 
@@ -166,7 +195,7 @@ def run(force=False, limit=0):
         uni = sorted(uni, key=lambda u: -u["mc"])[:limit]
     log(f"universe: {len(uni)} stocks (from {len(rows)} listings)")
     meta = {u["s"]: u for u in uni}
-    bars = sources.yahoo_download(list(meta), period="13mo", chunk=400,
+    bars = sources.yahoo_download(list(meta), period="2y", chunk=400,
                                   fields=("Open", "High", "Low", "Close", "Volume"), log=log)
     c = bars["Close"]
     if c.empty:
@@ -183,6 +212,14 @@ def run(force=False, limit=0):
         log(f"Already published screen for {asof}; nothing new (use --force).")
         return None
     m = compute(o, h, l, c, v, cfg)
+    try:
+        b = breadth_history(h, l, c, v, cfg)
+        common.write_json(common.DATA / "history" / "breadth.json",
+                          {"generatedAt": common.utc_now_iso(), "universe": "liquid US stocks (price >= $3, 50-day avg $ volume >= $5M)",
+                           "rows": b}, compact=True)
+        log(f"breadth: {len(b)} days, latest {b[-1] if b else None}")
+    except Exception as e:  # noqa: BLE001
+        log(f"breadth failed: {type(e).__name__}: {e}")
     stocks = [_row(sym, meta[sym], r) for sym, r in m.iterrows() if sym in meta]
     stocks.sort(key=lambda r: -(r["u"] or 0))
     W = cfg["windowDays"]

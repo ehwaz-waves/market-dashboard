@@ -17,8 +17,9 @@ import pandas as pd
 from . import common, publish, scoring, sources
 
 CORE = ["QQQ", "QQEW", "^NDX", "^VIX", "^VIX3M", "^VVIX", "^VXN", "HYG", "IEF",
-        "DX-Y.NYB", "SMH", "NVDA", "BIZD", "ORCL", "CRWV"]
-FRED_IDS = ["BAMLH0A0HYM2", "DFII10", "T10Y2Y", "NFCI"]
+        "DX-Y.NYB", "SMH", "NVDA", "BIZD", "ORCL", "CRWV",
+        "^MOVE", "JPY=X", "BTC-USD", "SPHB", "SPLV", "HG=F", "GC=F"]
+FRED_IDS = ["BAMLH0A0HYM2", "DFII10", "T10Y2Y", "NFCI", "WALCL", "WTREGEN", "RRPONTSYD"]
 EDGAR_CONCEPTS = {
     "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
     "ocf": ["NetCashProvidedByUsedInOperatingActivities",
@@ -52,6 +53,7 @@ class Data:
         self.tqqq = None
         self.edgar = {}
         self.fpe = {}
+        self.alt = {}
         self.errors = {}
         self.cache = {}
 
@@ -76,7 +78,7 @@ def load(cfg) -> Data:
             log(f"{name}: FAILED {d.errors[name]}")
             return None
 
-    px = attempt("yahoo core", lambda: sources.yahoo_download(CORE, period="3y")["Close"])
+    px = attempt("yahoo core", lambda: sources.yahoo_download(CORE, period="5y")["Close"])
     if px is None or "QQQ" not in px.columns or px["QQQ"].dropna().empty:
         raise SystemExit("Could not download core prices; aborting without writing data.")
     d.px = px
@@ -88,7 +90,7 @@ def load(cfg) -> Data:
     d.members = attempt("nasdaq-100 members", sources.nasdaq100_members) or []
     syms = [m["symbol"] for m in d.members]
     if syms:
-        mp = attempt("yahoo NDX members", lambda: sources.yahoo_download(syms, period="2y", chunk=120)["Close"])
+        mp = attempt("yahoo NDX members", lambda: sources.yahoo_download(syms, period="4y", chunk=120)["Close"])
         if mp is not None and not mp.empty:
             d.members_px = sources.drop_partial_session(mp)
     fred, ferr = sources.fred_series(FRED_IDS, start="2016-01-01")
@@ -109,6 +111,8 @@ def load(cfg) -> Data:
         time.sleep(0.2)
     if syms:
         d.fpe = attempt("forward P/E", lambda: sources.forward_pe(syms)) or {}
+    from . import altdata
+    altdata.load(d, syms, live=True)
     return d
 
 
@@ -753,14 +757,20 @@ INDICATORS = [
     ("krinsky", ind_krinsky), ("capex_gluttony", ind_capex), ("depreciation_gap", ind_depreciation),
     ("ai_credit_stress", ind_ai_credit), ("semis_leadership", ind_semis), ("burry_posture", None),
 ]
+
+
+def _with_alt():
+    from . import altdata
+    return INDICATORS + [(iid, fn) for iid, fn, _s in altdata.INDICATORS]
 SNAPSHOT_ONLY = {"ndx_forward_pe", "top10_weight"}
 
 
 def compute_all(d, asof, cfg, live=True):
     out = []
-    for iid, fn in INDICATORS:
+    for iid, fn in _with_alt():
         c = cfg["indicators"][iid]
-        base = {"id": iid, "category": c["category"], "label": c["label"], "weight": c["weight"]}
+        base = {"id": iid, "category": c["category"], "label": c["label"], "weight": c["weight"],
+                "forward": bool(c.get("forward"))}
         r = None
         if fn is not None and (live or iid not in SNAPSHOT_ONLY):
             try:
@@ -776,6 +786,15 @@ def compute_all(d, asof, cfg, live=True):
         base["state"] = scoring.state_of(base.get("score"))
         out.append(base)
     return out
+
+
+def _calendar(d):
+    try:
+        from . import altdata
+        return altdata.calendar(d)
+    except Exception as e:  # noqa: BLE001
+        log(f"calendar failed: {e}")
+        return None
 
 
 def krinsky_panel(d, asof, cfg):
@@ -798,7 +817,7 @@ def write_price_history(d, cfg):
     df = pd.DataFrame({"close": q, "sma50": q.rolling(50).mean(), "sma200": q.rolling(200).mean()})
     if d.close("^NDX") is not None:
         df["ndx"] = d.close("^NDX")
-    df = df.iloc[-504:]
+    df = df.iloc[-800:]
     rows = [{"date": common.iso(t), **{k: common.rnd(v, 2) for k, v in r.items()}} for t, r in df.iterrows()]
     st = krinsky_state(d, cfg)
     sigs = []
@@ -827,6 +846,7 @@ def run(backfill_days=0, force=False):
         "generatedAt": common.utc_now_iso(),
         "indicators": inds,
         "krinsky": krinsky_panel(d, asof, cfg),
+        "calendar": _calendar(d),
         "sourceErrors": d.errors,
         "disclaimer": DISCLAIMER,
     }
@@ -839,16 +859,24 @@ def run(backfill_days=0, force=False):
             snap_inds = compute_all(d, t, cfg, live=False)
             snap = {"asOf": common.iso(t), "indicators": snap_inds}
             snap["composite"] = scoring.composite(snap_inds, cfg)
+            snap["forward"] = scoring.composite(snap_inds, cfg, forward_only=True)
             extra.append(publish.history_row(snap, backfilled=True))
     latest = publish.publish(auto, extra_history=extra)
     write_price_history(d, cfg)
+    try:
+        from . import altdata
+        hist = common.read_json(publish.HISTORY, {"rows": []})["rows"]
+        altdata.write_chart_data(d, cfg, hist)
+    except Exception as e:  # noqa: BLE001
+        log(f"alt chart data failed: {type(e).__name__}: {e}")
     try:
         from . import sentiment
         sentiment.run(common.iso(asof))
     except Exception as e:  # noqa: BLE001 - never block the risk publish
         log(f"sentiment update failed: {type(e).__name__}: {e}")
-    comp = latest["composite"]
-    log(f"{latest['asOf']}: composite {comp['score']} ({comp['regime']}), coverage {comp['coverage']:.0%}")
+    comp, fw = latest["composite"], latest["forward"]
+    log(f"{latest['asOf']}: composite {comp['score']} ({comp['regime']}), coverage {comp['coverage']:.0%}; "
+        f"forward blend {fw['score']} ({fw['regime']}), coverage {fw['coverage']:.0%}")
     for i in latest["indicators"]:
         log(f"  {i['state']:<11} {i['id']:<17} {i.get('note') or ''}")
     return latest

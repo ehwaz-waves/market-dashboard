@@ -89,10 +89,15 @@ def regime_for(score, cfg) -> str | None:
     return cfg["composite"]["regimes"][-1]["id"]
 
 
-def composite(indicators: list[dict], cfg) -> dict:
+def composite(indicators: list[dict], cfg, forward_only: bool = False) -> dict:
+    """Weighted average of scores. forward_only=True -> the forward-looking blend (indicators
+    flagged "forward" in config: positioning, flows, sentiment, options, cross-asset)."""
     used = total = acc = 0.0
     for ind in indicators:
-        w = float(cfg["indicators"].get(ind["id"], {}).get("weight", 0))
+        icfg = cfg["indicators"].get(ind["id"], {})
+        if forward_only and not icfg.get("forward"):
+            continue
+        w = float(icfg.get("weight", 0))
         total += w
         if ind.get("score") is None:
             continue
@@ -210,6 +215,7 @@ def apply_manual(auto: dict, manual: dict, cfg) -> dict:
                 c.get("company", "?") for c in recent)
 
     latest["composite"] = composite(latest["indicators"], cfg)
+    latest["forward"] = composite(latest["indicators"], cfg, forward_only=True)
     latest["categories"] = categories(latest["indicators"], cfg)
     return latest
 

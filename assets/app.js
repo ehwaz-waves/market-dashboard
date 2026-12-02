@@ -172,11 +172,18 @@
   function renderRisk() {
     const r = state.risk;
     if (!r) { $("#r-gauge").textContent = "Risk data not published yet."; return; }
-    const c = r.composite;
-    $("#r-gauge").innerHTML = `<div style="color:var(--muted)">Composite (−1 bearish … +1 benign)</div>
+    const gauge = (title, sub, c, color) => !c ? "" : `<div class="gauge" style="border-top:3px solid ${color}"><div style="color:var(--muted)">${title}</div>
       <div class="big" style="color:${REGIME_COLOR[c.regime] || "inherit"}">${c.score > 0 ? "+" : ""}${fmt(c.score, 2)}</div>
       <div class="regime" style="color:${REGIME_COLOR[c.regime] || "inherit"}">${esc(c.regime)}</div>
-      <div style="color:var(--muted);margin-top:6px">As of ${esc(r.asOf)} · ${Math.round(c.coverage * 100)}% of weight has data</div>`;
+      <div style="color:var(--muted);margin-top:6px">${sub}<br>As of ${esc(r.asOf)} · ${Math.round(c.coverage * 100)}% of weight has data</div></div>`;
+    const nAll = r.indicators.length, nFwd = r.indicators.filter((i) => i.forward).length;
+    $("#r-gauge").innerHTML = gauge("Risk composite (−1 bearish … +1 benign)", `All ${nAll} indicators, incl. trend and valuation`, r.composite, "#f2c94c") +
+      gauge("Forward-looking blend", `${nFwd} positioning, flow, sentiment, options and cross-asset signals`, r.forward, "#22d3ee");
+    const cal = r.calendar;
+    $("#r-cal").innerHTML = "<h3>Upcoming events</h3>" + (cal ? `<div><b>Options expirations</b>: ${cal.opex.map((o) => esc(o.date) + (o.quarterly ? " (quarterly)" : "")).join(", ")}</div>
+      <div style="margin-top:6px"><b>Mega-cap earnings</b></div>` + (cal.earnings.length ? "<ul>" + cal.earnings.map((e) => `<li>${esc(e.symbol)} ${esc(e.date)}</li>`).join("") + "</ul>" : "<div class='fine'>Unavailable</div>") : "<div class='fine'>Unavailable</div>");
+    renderAlt();
+    renderBlendTest();
     $("#r-cats").innerHTML = r.categories.map((k) => {
       const v = k.score;
       const bar = v == null ? "" : `<i style="left:${v < 0 ? 50 + v * 50 : 50}%;width:${Math.abs(v) * 50}%;background:${v < 0 ? "var(--down)" : "var(--up)"}"></i>`;
@@ -199,7 +206,7 @@
     if (note) fetch("data/" + note.path).then((x) => x.text()).then((t) => { $("#note-body").textContent = t; }).catch(() => {});
     const rows = r.indicators.map((i) => `<tr>
       <td class="l">${esc(r.categories.find((c) => c.id === i.category)?.label || i.category)}</td>
-      <td class="l">${esc(i.label)}</td><td><span class="chip ${i.state}">${i.state}</span></td>
+      <td class="l">${esc(i.label)}${i.forward ? ' <span class="chip" style="background:rgba(34,211,238,.15);color:#67e8f9" title="Part of the forward-looking blend">fwd</span>' : ""}</td><td><span class="chip ${i.state}">${i.state}</span></td>
       <td>${i.value == null ? "–" : typeof i.value === "boolean" ? (i.value ? "yes" : "no") : esc(i.value)}</td>
       <td>${fmt(i.weight, 2)}</td><td class="note">${esc(i.note || "")}</td><td class="l" style="color:var(--muted)">${esc(i.source || "")}</td></tr>`).join("");
     $("#r-table").innerHTML = `<thead><tr><th class="l">Category</th><th class="l">Indicator</th><th>State</th><th>Value</th><th>Weight</th><th class="l">Reading</th><th class="l">Source</th></tr></thead><tbody>${rows}</tbody>`;
@@ -210,19 +217,113 @@
     const h = state.hist;
     const el = $("#r-hist");
     if (!h || !h.rows.length) { el.textContent = ""; return; }
-    const pts = h.rows.filter((x) => x.composite != null).map((x) => ({ d: new Date(x.date), v: x.composite, b: x.backfilled }));
-    const W = el.clientWidth - 12 || 600, H = 110, m = { l: 28, r: 6, t: 8, b: 18 };
+    const qmap = new Map(((state.qqq && state.qqq.rows) || []).map((q) => [q.date, q.close]));
+    const pts = h.rows.filter((x) => x.composite != null).map((x) => ({ d: new Date(x.date + "T12:00:00"), date: x.date, c: x.composite, f: x.forward, q: qmap.get(x.date) }));
+    const W = el.clientWidth - 12 || 600, H = 170, m = { l: 30, r: 44, t: 18, b: 18 };
     const x = d3.scaleTime(d3.extent(pts, (p) => p.d), [m.l, W - m.r]);
     const y = d3.scaleLinear([-1, 1], [H - m.b, m.t]);
+    const qs = pts.filter((p) => p.q != null);
+    const yq = d3.scaleLinear(d3.extent(qs, (p) => p.q), [H - m.b, m.t]).nice();
     const svg = d3.create("svg").attr("width", W).attr("height", H);
-    svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0)).attr("color", "#666");
+    svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W / 90).tickSizeOuter(0)).attr("color", "#666");
     svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4)).attr("color", "#666");
+    svg.append("g").attr("transform", `translate(${W - m.r},0)`).call(d3.axisRight(yq).ticks(4).tickFormat((v) => "$" + v)).attr("color", "#9ca3af");
     svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#444");
-    svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#f2c94c").attr("stroke-width", 1.5)
-      .attr("d", d3.line().x((p) => x(p.d)).y((p) => y(p.v)));
-    svg.append("text").attr("x", m.l + 4).attr("y", m.t + 8).attr("fill", "#8a91a0").attr("font-size", 10)
-      .text("Composite history (earlier points backfilled from price/FRED/EDGAR data only)");
+    const line = (k, sc) => d3.line().defined((p) => p[k] != null).x((p) => x(p.d)).y((p) => sc(p[k]));
+    svg.append("path").datum(qs).attr("fill", "none").attr("stroke", "#d1d5db").attr("stroke-width", 1.3).attr("stroke-dasharray", "4 2").attr("d", line("q", yq));
+    svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#f2c94c").attr("stroke-width", 1.5).attr("d", line("c", y));
+    svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#22d3ee").attr("stroke-width", 1.5).attr("d", line("f", y));
+    svg.append("text").attr("x", m.l + 4).attr("y", 11).attr("font-size", 10)
+      .html(`<tspan fill="#f2c94c">— Risk composite</tspan>  <tspan fill="#22d3ee">— Forward blend</tspan>  <tspan fill="#9ca3af">- - QQQ (right axis)</tspan>  <tspan fill="#8a91a0">· earlier points backfilled from historical data</tspan>`);
+    const cross = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#888").attr("visibility", "hidden");
+    const bis = d3.bisector((p) => p.d).center;
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
+      .on("mousemove", (ev) => {
+        const p = pts[bis(pts, x.invert(d3.pointer(ev)[0]))];
+        cross.attr("x1", x(p.d)).attr("x2", x(p.d)).attr("visibility", "visible");
+        const t = $("#tip");
+        t.innerHTML = `<b>${p.date}</b>
+          <div class="row"><span><i class="sw" style="background:#f2c94c"></i>Risk composite</span><span>${fmt(p.c, 2)}</span></div>
+          <div class="row"><span><i class="sw" style="background:#22d3ee"></i>Forward blend</span><span>${fmt(p.f, 2)}</span></div>
+          <div class="row"><span><i class="sw dash"></i>QQQ</span><span>$${fmt(p.q, 2)}</span></div>`;
+        t.hidden = false;
+        t.style.left = Math.min(ev.clientX + 14, window.innerWidth - t.offsetWidth - 8) + "px";
+        t.style.top = ev.clientY + 14 + "px";
+      })
+      .on("mouseleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
     el.replaceChildren(svg.node());
+  }
+
+  // Positioning & alt-data cards: reading, 3-year sparkline, forward-return test by quintile.
+  function renderAlt() {
+    const alt = state.alt, r = state.risk;
+    const el = $("#r-alt");
+    if (!alt || !r) { el.innerHTML = "<div class='fine'>Alternative data not published yet.</div>"; return; }
+    const byId = new Map(r.indicators.map((i) => [i.id, i]));
+    el.innerHTML = Object.entries(alt.indicators).map(([id, a]) => {
+      const i = byId.get(id) || {};
+      const t = a.test;
+      let tline = "Not enough history yet to test (recorded daily from now on).";
+      if (t && t.enough) {
+        const b = t.buckets;
+        tline = `QQQ next 60 days: lowest 20% of readings ${sgn(b[0].avg60d)}, highest 20% ${sgn(b[4].avg60d)} (since ${t.since.slice(0, 4)}). Today: Q${t.currentQuintile}.`;
+      }
+      return `<div class="alt-card"><div class="hdr"><span class="ttl">${esc(a.label)}</span><span class="chip ${i.state || "unavailable"}">${esc(i.state || "unavailable")}</span></div>
+        <div class="rd">${esc(i.note || "")}</div>
+        <div class="row2"><div class="spark" data-id="${id}" style="flex:1"></div><div class="qbars" data-id="${id}"></div></div>
+        <div class="tst">${tline}</div></div>`;
+    }).join("");
+    el.querySelectorAll(".spark").forEach((box) => {
+      const a = alt.indicators[box.dataset.id];
+      const pts = (a.series || []).map(([d, v]) => ({ d: new Date(d + "T12:00:00"), v })).filter((p) => p.v != null);
+      const W = box.clientWidth || 220, H = 80;
+      if (!pts.length) { box.innerHTML = "<div class='fine'>No history</div>"; return; }
+      const x = d3.scaleTime(d3.extent(pts, (p) => p.d), [2, W - 2]);
+      const y = d3.scaleLinear(d3.extent(pts, (p) => p.v), [H - 14, 4]).nice();
+      const svg = d3.create("svg").attr("width", W).attr("height", H);
+      if (y.domain()[0] < 0 && y.domain()[1] > 0) svg.append("line").attr("x1", 0).attr("x2", W).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#444");
+      svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#22d3ee").attr("stroke-width", 1.2).attr("d", d3.line().x((p) => x(p.d)).y((p) => y(p.v)));
+      const last = pts[pts.length - 1];
+      svg.append("circle").attr("cx", x(last.d)).attr("cy", y(last.v)).attr("r", 3).attr("fill", "#22d3ee");
+      svg.append("text").attr("x", 2).attr("y", H - 2).attr("fill", "#666").attr("font-size", 9).text(pts[0].d.getFullYear());
+      svg.append("text").attr("x", W - 2).attr("y", H - 2).attr("text-anchor", "end").attr("fill", "#666").attr("font-size", 9).text("now");
+      svg.append("rect").attr("width", W).attr("height", H).attr("fill", "transparent")
+        .on("mousemove", (ev) => {
+          const p = pts[d3.bisector((q) => q.d).center(pts, x.invert(d3.pointer(ev)[0]))];
+          const t = $("#tip"); t.innerHTML = `<b>${p.d.toISOString().slice(0, 10)}</b><div>${esc(a.label)}: ${fmt(p.v, 2)}</div>`;
+          t.hidden = false; t.style.left = Math.min(ev.clientX + 14, window.innerWidth - t.offsetWidth - 8) + "px"; t.style.top = ev.clientY + 14 + "px";
+        }).on("mouseleave", hideTip);
+      box.replaceChildren(svg.node());
+    });
+    el.querySelectorAll(".qbars").forEach((box) => {
+      const t = alt.indicators[box.dataset.id].test;
+      if (!t || !t.enough) return;
+      const W = 84, H = 80, vals = t.buckets.map((b) => b.avg60d || 0);
+      const lim = Math.max(2, d3.max(vals.map(Math.abs)));
+      const y = d3.scaleLinear([-lim, lim], [H - 14, 4]);
+      const svg = d3.create("svg").attr("width", W).attr("height", H);
+      svg.append("line").attr("x1", 0).attr("x2", W).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#555");
+      vals.forEach((v, k) => {
+        svg.append("rect").attr("x", 4 + k * 16).attr("width", 12).attr("y", Math.min(y(v), y(0))).attr("height", Math.abs(y(v) - y(0)))
+          .attr("fill", v >= 0 ? "#2fa65a" : "#e5484d").attr("stroke", k + 1 === t.currentQuintile ? "#fff" : "none").attr("stroke-width", 1.5)
+          .append("title").text(`Q${k + 1} (${fmt(t.buckets[k].lo, 2)} to ${fmt(t.buckets[k].hi, 2)}): QQQ next 60d ${sgn(v)}, up ${t.buckets[k].up60d}% of the time`);
+        svg.append("text").attr("x", 10 + k * 16).attr("y", H - 2).attr("text-anchor", "middle").attr("fill", "#666").attr("font-size", 9).text("Q" + (k + 1));
+      });
+      box.replaceChildren(svg.node());
+    });
+  }
+
+  function renderBlendTest() {
+    const b = state.alt && state.alt.blends;
+    const el = $("#r-blendtest");
+    if (!b) { el.innerHTML = ""; return; }
+    const rows = [["forward", "Forward blend"], ["composite", "Risk composite"]].filter(([k]) => b[k] && b[k].enough);
+    if (!rows.length) { el.innerHTML = "<tbody><tr><td class='l'>Not enough history yet.</td></tr></tbody>"; return; }
+    el.innerHTML = `<thead><tr><th class="l">QQQ over the next 60 trading days when the blend was…</th>${[1, 2, 3, 4, 5].map((q) => `<th>Q${q}${q === 1 ? " (most bearish)" : q === 5 ? " (most benign)" : ""}</th>`).join("")}<th>Rank correlation</th></tr></thead><tbody>` +
+      rows.map(([k, label]) => { const t = b[k]; return `<tr><td class="l">${label} <span style="color:var(--muted)">(${t.days} days since ${t.since})</span></td>` +
+        t.buckets.map((x, i) => `<td class="${cls(x.avg60d)}"${i + 1 === t.currentQuintile ? ' style="outline:1px solid #f2c94c"' : ""}>${sgn(x.avg60d)} <span style="color:var(--muted)">(${x.up60d}% up)</span></td>`).join("") +
+        `<td>${fmt(t.spearman60d, 2)}</td></tr>`; }).join("") + `</tbody>` +
+      `<caption class="fine" style="caption-side:bottom;text-align:left;padding:6px">If a blend works, returns should rise from Q1 to Q5 and the rank correlation should be clearly positive. Outlined cell = today. Only ~3 years with overlapping windows, so treat this as a sanity check, not proof.</caption>`;
   }
 
   // ---------- options & sentiment ----------
@@ -504,6 +605,9 @@
     const [screen, risk, hist, pc, sent, shorts] = await Promise.allSettled([getJSON("data/screener/latest.json"), getJSON("data/latest.json"),
       getJSON("data/history/indicators.json"), getJSON("data/history/putcall.json"), getJSON("data/history/sentiment.json"), getJSON("data/shorts/latest.json")]);
     state.shorts = shorts.value || null;
+    const [alt, qqqHist] = await Promise.allSettled([getJSON("data/history/altdata.json"), getJSON("data/history/qqq.json")]);
+    state.alt = alt.value || null;
+    state.qqq = qqqHist.value || null;
     state.pc = pc.value || null;
     state.sent = sent.value || null;
     ["#s-range", "#s-series", "#s-qqq"].forEach((id) => $(id).addEventListener("change", renderSentiment));

@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-02T06:45:47Z",
+  "generatedAt": "2026-12-02T08:20:16Z",
   "note": "Recorded daily from Dec 2026 on; these sources keep no free history.",
   "rows": [
     {
       "date": "2026-12-01",
       "stocktwits": {
         "messages": 300,
-        "tagged": 98,
-        "bullish": 44,
-        "bearish": 54,
-        "bullShare": 44.9,
-        "windowHours": 4.8
+        "tagged": 100,
+        "bullish": 42,
+        "bearish": 58,
+        "bullShare": 42.0,
+        "windowHours": 6.1
       },
       "qqqOptions": {
         "volumePC": 1.447,

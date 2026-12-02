@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Market Radar</title>
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
 <header class="top">
@@ -72,7 +72,7 @@
 
   <section id="tab-risk" class="tab" hidden>
     <div class="risk-head">
-      <div class="gauge" id="r-gauge"></div>
+      <div class="gauges" id="r-gauge"></div>
       <div class="risk-summary">
         <div id="r-cats" class="cats"></div>
         <div id="r-hist" class="hist"></div>
@@ -81,8 +81,15 @@
     <div class="panels">
       <div class="panel" id="r-krinsky"></div>
       <div class="panel" id="r-burry"></div>
+      <div class="panel" id="r-cal"></div>
       <div class="panel" id="r-note"></div>
     </div>
+    <h2 class="sec">Positioning &amp; alternative data</h2>
+    <p class="fine">Forward-looking signals: who is positioned where, money flows, liquidity, and assets that often turn before stocks. Each card shows the last 3 years and a test of what QQQ did over the next 60 trading days after the lowest-to-highest 20% of readings (bars Q1→Q5; the outlined bar is today's bucket).</p>
+    <div class="alt-grid" id="r-alt"></div>
+    <h2 class="sec">Do the blends predict anything?</h2>
+    <div class="table-wrap"><table id="r-blendtest"></table></div>
+    <h2 class="sec">All indicators</h2>
     <div class="table-wrap"><table id="r-table"></table></div>
     <p class="fine" id="r-disclaimer"></p>
   </section>
@@ -132,6 +139,6 @@
 
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="assets/app.js?v=9"></script>
+<script src="assets/app.js?v=11"></script>
 </body>
 </html>

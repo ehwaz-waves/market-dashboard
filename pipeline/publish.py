@@ -30,6 +30,8 @@ def history_row(snap: dict, backfilled: bool = False) -> dict:
         "date": snap["asOf"],
         "composite": snap["composite"]["score"],
         "regime": snap["composite"]["regime"],
+        "forward": (snap.get("forward") or {}).get("score"),
+        "forwardRegime": (snap.get("forward") or {}).get("regime"),
         "coverage": snap["composite"]["coverage"],
         "scores": {i["id"]: i.get("score") for i in snap["indicators"]},
         "values": {i["id"]: i.get("value") if not isinstance(i.get("value"), str) else None

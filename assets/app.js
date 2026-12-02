@@ -230,11 +230,21 @@
     svg.append("g").attr("transform", `translate(${W - m.r},0)`).call(d3.axisRight(yq).ticks(4).tickFormat((v) => "$" + v)).attr("color", "#9ca3af");
     svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#444");
     const line = (k, sc) => d3.line().defined((p) => p[k] != null).x((p) => x(p.d)).y((p) => sc(p[k]));
-    svg.append("path").datum(qs).attr("fill", "none").attr("stroke", "#d1d5db").attr("stroke-width", 1.3).attr("stroke-dasharray", "4 2").attr("d", line("q", yq));
-    svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#f2c94c").attr("stroke-width", 1.5).attr("d", line("c", y));
-    svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#22d3ee").attr("stroke-width", 1.5).attr("d", line("f", y));
-    svg.append("text").attr("x", m.l + 4).attr("y", 11).attr("font-size", 10)
-      .html(`<tspan fill="#f2c94c">— Risk composite</tspan>  <tspan fill="#22d3ee">— Forward blend</tspan>  <tspan fill="#9ca3af">- - QQQ (right axis)</tspan>  <tspan fill="#8a91a0">· earlier points backfilled from historical data</tspan>`);
+    const hidden = state.histHidden || (state.histHidden = new Set());
+    if (!hidden.has("q")) svg.append("path").datum(qs).attr("fill", "none").attr("stroke", "#d1d5db").attr("stroke-width", 1.3).attr("stroke-dasharray", "4 2").attr("d", line("q", yq));
+    if (!hidden.has("c")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#f2c94c").attr("stroke-width", 1.5).attr("d", line("c", y));
+    if (!hidden.has("f")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#22d3ee").attr("stroke-width", 1.5).attr("d", line("f", y));
+    const legend = document.createElement("div");
+    legend.className = "hist-legend";
+    legend.innerHTML = [["c", "Risk composite", "#f2c94c", ""], ["f", "Forward blend", "#22d3ee", ""], ["q", "QQQ (right axis)", "#d1d5db", "dash"]]
+      .map(([k, label, color, dash]) => `<button type="button" class="tog${hidden.has(k) ? " off" : ""}" data-k="${k}" aria-pressed="${!hidden.has(k)}" title="Click to ${hidden.has(k) ? "show" : "hide"}">
+        <i class="sw ${dash}" style="${dash ? "" : "background:" + color}"></i>${label}</button>`).join("") +
+      `<span class="fine">Click to show/hide · earlier points backfilled from historical data</span>`;
+    legend.querySelectorAll(".tog").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.k;
+      hidden.has(k) ? hidden.delete(k) : hidden.add(k);
+      renderHistory();
+    }));
     const cross = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#888").attr("visibility", "hidden");
     const bis = d3.bisector((p) => p.d).center;
     svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
@@ -242,16 +252,16 @@
         const p = pts[bis(pts, x.invert(d3.pointer(ev)[0]))];
         cross.attr("x1", x(p.d)).attr("x2", x(p.d)).attr("visibility", "visible");
         const t = $("#tip");
-        t.innerHTML = `<b>${p.date}</b>
-          <div class="row"><span><i class="sw" style="background:#f2c94c"></i>Risk composite</span><span>${fmt(p.c, 2)}</span></div>
-          <div class="row"><span><i class="sw" style="background:#22d3ee"></i>Forward blend</span><span>${fmt(p.f, 2)}</span></div>
-          <div class="row"><span><i class="sw dash"></i>QQQ</span><span>$${fmt(p.q, 2)}</span></div>`;
+        t.innerHTML = `<b>${p.date}</b>` +
+          (hidden.has("c") ? "" : `<div class="row"><span><i class="sw" style="background:#f2c94c"></i>Risk composite</span><span>${fmt(p.c, 2)}</span></div>`) +
+          (hidden.has("f") ? "" : `<div class="row"><span><i class="sw" style="background:#22d3ee"></i>Forward blend</span><span>${fmt(p.f, 2)}</span></div>`) +
+          (hidden.has("q") ? "" : `<div class="row"><span><i class="sw dash"></i>QQQ</span><span>$${fmt(p.q, 2)}</span></div>`);
         t.hidden = false;
         t.style.left = Math.min(ev.clientX + 14, window.innerWidth - t.offsetWidth - 8) + "px";
         t.style.top = ev.clientY + 14 + "px";
       })
       .on("mouseleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
-    el.replaceChildren(svg.node());
+    el.replaceChildren(legend, svg.node());
   }
 
   // Positioning & alt-data cards: reading, 3-year sparkline, forward-return test by quintile.

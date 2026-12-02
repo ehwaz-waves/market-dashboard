@@ -47,6 +47,10 @@ select, input[type=search] { background: var(--panel); color: var(--text); borde
 .news-grid li, .panel li { margin: 0 0 6px; }
 .news-grid a, .panel a { color: var(--text); text-decoration: none; }
 .news-grid a:hover, .panel a:hover { color: var(--accent); }
+.hist-legend { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 2px 4px 4px; }
+.hist-legend .tog { background: transparent; border: 1px solid var(--line); border-radius: 12px; color: var(--text); font: inherit; font-size: 11px; padding: 2px 8px; cursor: pointer; }
+.hist-legend .tog:hover { border-color: #666; }
+.hist-legend .tog.off { opacity: .4; text-decoration: line-through; }
 .gauges { display: flex; flex-wrap: wrap; gap: 10px; }
 .sec { font-size: 15px; margin: 20px 0 6px; }
 .alt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }

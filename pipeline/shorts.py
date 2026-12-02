@@ -157,7 +157,8 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date)
     last = float(cs.iloc[-1])
     prev_close = cs.shift()
     tr = pd.concat([hs - ls, (hs - prev_close).abs(), (ls - prev_close).abs()], axis=1).max(axis=1)
-    atr = float(tr.rolling(14).mean().iloc[-1])
+    atr_s = tr.rolling(14).mean()
+    atr = float(atr_s.iloc[-1])
 
     def ma(n, back=0):
         m = cs.rolling(n).mean()
@@ -169,7 +170,18 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date)
     since = cs[cs.index >= ed] if p.get("entryTime") else cs[cs.index > ed]  # intraday entry: that day's close counts
     low_since = float(since.min()) if len(since) else entry
     user_stop = p.get("stopPrice")
-    stop = float(user_stop) if user_stop else min(entry, low_since) + 2.5 * atr
+    if user_stop:
+        stop = float(user_stop)
+    else:
+        # Trailing volatility stop: each day's candidate = lowest close so far (or the entry) + 2.5 x that
+        # day's average daily range; the stop is the lowest candidate, so it can only move down (tighten).
+        run_low, cands = entry, []
+        for t, x in since.items():
+            run_low = min(run_low, float(x))
+            a = atr_s.loc[t]
+            if pd.notna(a):
+                cands.append(run_low + 2.5 * float(a))
+        stop = min(cands) if cands else entry + 2.5 * atr
     checks = []
 
     def add(name, status, detail):
@@ -266,7 +278,7 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date)
     m200 = cs.rolling(200).mean().reindex(hist.index)
     return {
         "status": status, "fails": fails, "warns": warns, "lossBudgetUsedPct": rnd(used, 1),
-        "stop": rnd(stop, 2), "stopSource": "your stopPrice" if user_stop else "automatic: 2.5x the average daily range above the lowest close since entry",
+        "stop": rnd(stop, 2), "stopSource": "your stopPrice" if user_stop else "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": rnd(atr, 2), "atrPct": rnd(atr / last * 100, 2),
         "levels": {"entry": rnd(entry, 2), "stop": rnd(stop, 2), "ma20": rnd(ma20, 2), "ma50": rnd(ma50, 2), "ma200": rnd(ma200, 2),
                    "high52": rnd(hi52, 2), "lowSinceEntry": rnd(low_since, 2), "last": rnd(last, 2)},

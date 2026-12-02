@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T09:35:29Z",
+  "generatedAt": "2026-12-02T09:40:31Z",
   "asOf": "2026-12-01",
   "weighting": "equal weight",
   "portfolio": {
@@ -504,7 +504,7 @@
         "warns": 2,
         "lossBudgetUsedPct": 0.0,
         "stop": 369.82,
-        "stopSource": "automatic: 2.5x the average daily range above the lowest close since entry",
+        "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 7.45,
         "atrPct": 2.12,
         "levels": {
@@ -1458,7 +1458,7 @@
         "warns": 3,
         "lossBudgetUsedPct": 0.0,
         "stop": 1120.21,
-        "stopSource": "automatic: 2.5x the average daily range above the lowest close since entry",
+        "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 17.26,
         "atrPct": 1.6,
         "levels": {
@@ -2412,7 +2412,7 @@
         "warns": 1,
         "lossBudgetUsedPct": 0.0,
         "stop": 134.44,
-        "stopSource": "automatic: 2.5x the average daily range above the lowest close since entry",
+        "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 2.84,
         "atrPct": 2.23,
         "levels": {
@@ -3364,14 +3364,14 @@
         "status": "under pressure",
         "fails": 0,
         "warns": 3,
-        "lossBudgetUsedPct": 45.8,
-        "stop": 192.14,
-        "stopSource": "automatic: 2.5x the average daily range above the lowest close since entry",
+        "lossBudgetUsedPct": 49.0,
+        "stop": 190.72,
+        "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 9.5,
         "atrPct": 5.26,
         "levels": {
           "entry": 170.77,
-          "stop": 192.14,
+          "stop": 190.72,
           "ma20": 164.42,
           "ma50": 182.22,
           "ma200": 154.92,
@@ -3383,12 +3383,12 @@
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$11.59 below the $192.14 stop (1.2 normal days' moves)"
+            "detail": "$10.17 below the $190.72 stop (1.1 normal days' moves)"
           },
           {
             "name": "Loss budget",
             "status": "warn",
-            "detail": "Down 5.7% of a 12.5% maximum: 46% of the loss budget used"
+            "detail": "Down 5.7% of a 11.7% maximum: 49% of the loss budget used"
           },
           {
             "name": "Recent move against you",
@@ -4319,13 +4319,13 @@
         "fails": 0,
         "warns": 1,
         "lossBudgetUsedPct": 0.0,
-        "stop": 106.94,
-        "stopSource": "automatic: 2.5x the average daily range above the lowest close since entry",
+        "stop": 106.91,
+        "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 2.43,
         "atrPct": 2.41,
         "levels": {
           "entry": 101.35,
-          "stop": 106.94,
+          "stop": 106.91,
           "ma20": 100.49,
           "ma50": 98.99,
           "ma200": 87.23,
@@ -4337,12 +4337,12 @@
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$6.02 below the $106.94 stop (2.5 normal days' moves)"
+            "detail": "$5.99 below the $106.91 stop (2.5 normal days' moves)"
           },
           {
             "name": "Loss budget",
             "status": "ok",
-            "detail": "In profit; stopping out at $106.94 would cost 5.5% from entry"
+            "detail": "In profit; stopping out at $106.91 would cost 5.5% from entry"
           },
           {
             "name": "Recent move against you",

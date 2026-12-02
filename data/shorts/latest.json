@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T21:17:58Z",
+  "generatedAt": "2026-12-02T23:17:50Z",
   "asOf": "2026-12-02",
   "weighting": "equal weight",
   "portfolio": {
@@ -584,8 +584,8 @@
       "dayPct": -0.07,
       "pnlPct": 2.02,
       "aboveWater": true,
-      "volume": 30520371.0,
-      "relVolume": 0.7,
+      "volume": 30771773.0,
+      "relVolume": 0.71,
       "shortPctFloat": 0.99,
       "daysToCover": 3.04,
       "shortInterestDate": "2026-11-13",
@@ -617,9 +617,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 24,
+        "bullish": 15,
         "bearish": 8,
-        "bullShare": 75.0
+        "bullShare": 65.0
       },
       "news": [
         {
@@ -1543,8 +1543,8 @@
       "dayPct": 1.23,
       "pnlPct": 0.41,
       "aboveWater": true,
-      "volume": 2247475.0,
-      "relVolume": 0.92,
+      "volume": 2312363.0,
+      "relVolume": 0.94,
       "shortPctFloat": 2.12,
       "daysToCover": 3.94,
       "shortInterestDate": "2026-11-13",
@@ -1576,9 +1576,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 9,
+        "bullish": 10,
         "bearish": 8,
-        "bullShare": 53.0
+        "bullShare": 56.0
       },
       "news": [
         {
@@ -1693,7 +1693,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "ok",
-            "detail": "Bullishness fading: 56% vs 77% before"
+            "detail": "Bullishness fading: 60% vs 77% before"
           },
           {
             "name": "Analysts",
@@ -2502,8 +2502,8 @@
       "dayPct": -0.56,
       "pnlPct": 4.1,
       "aboveWater": true,
-      "volume": 30827141.0,
-      "relVolume": 1.35,
+      "volume": 31247637.0,
+      "relVolume": 1.37,
       "shortPctFloat": 1.89,
       "daysToCover": 3.76,
       "shortInterestDate": "2026-11-13",
@@ -2535,9 +2535,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 14,
+        "bullish": 15,
         "bearish": 6,
-        "bullShare": 70.0
+        "bullShare": 71.0
       },
       "news": [
         {
@@ -2557,6 +2557,12 @@
           "date": "Dec 2, 2026",
           "publisher": "Zacks",
           "url": "https://www.nasdaq.com/articles/target-walmart-and-bjs-capex-plans-through-warren-buffetts-lens"
+        },
+        {
+          "title": "Walmart’s Core E-Commerce Breaks Even as CEO Bets on AI and Faster Delivery",
+          "date": "Dec 1, 2026",
+          "publisher": "MarketBeat",
+          "url": "https://www.nasdaq.com/articles/walmarts-core-e-commerce-breaks-even-ceo-bets-ai-and-faster-delivery"
         },
         {
           "title": "Can Target Deliver on Its Raised 6% Full-Year Sales Outlook?",
@@ -2581,12 +2587,6 @@
           "date": "Nov 30, 2026",
           "publisher": "BNK Invest",
           "url": "https://www.nasdaq.com/articles/dow-movers-nke-honiv-0"
-        },
-        {
-          "title": "Walmart Introduces $35 Holiday Ham Meal Basket",
-          "date": "Nov 30, 2026",
-          "publisher": "RTTNews",
-          "url": "https://www.nasdaq.com/articles/walmart-introduces-35-holiday-ham-meal-basket"
         }
       ],
       "exit": {
@@ -3461,8 +3461,8 @@
       "dayPct": 1.82,
       "pnlPct": -7.65,
       "aboveWater": false,
-      "volume": 17303706.0,
-      "relVolume": 0.73,
+      "volume": 17976940.0,
+      "relVolume": 0.76,
       "shortPctFloat": 2.5,
       "daysToCover": 2.18,
       "shortInterestDate": "2026-11-13",
@@ -3494,9 +3494,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 20,
+        "bullish": 15,
         "bearish": 2,
-        "bullShare": 91.0
+        "bullShare": 88.0
       },
       "news": [
         {
@@ -3611,7 +3611,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "warn",
-            "detail": "91% bullish and rising (prior avg 88%): euphoria can fuel squeezes, though extremes often precede reversals"
+            "detail": "88% bullish and rising (prior avg 88%): euphoria can fuel squeezes, though extremes often precede reversals"
           },
           {
             "name": "Analysts",
@@ -4420,7 +4420,7 @@
       "dayPct": 0.0,
       "pnlPct": 0.42,
       "aboveWater": true,
-      "volume": 3477357.0,
+      "volume": 3477536.0,
       "relVolume": 1.08,
       "shortPctFloat": 1.75,
       "daysToCover": 3.47,
@@ -5393,9 +5393,9 @@
         },
         {
           "date": "2026-12-02",
-          "bull": 78,
-          "bear": 45,
-          "share": 63.4
+          "bull": 79,
+          "bear": 47,
+          "share": 62.7
         }
       ],
       "COST": [
@@ -5557,9 +5557,9 @@
         },
         {
           "date": "2026-12-02",
-          "bull": 5,
+          "bull": 6,
           "bear": 4,
-          "share": 55.6
+          "share": 60.0
         }
       ],
       "WMT": [
@@ -5661,7 +5661,7 @@
         },
         {
           "date": "2026-12-02",
-          "bull": 3,
+          "bull": 4,
           "bear": 0,
           "share": null
         }
@@ -5705,9 +5705,9 @@
         },
         {
           "date": "2026-12-02",
-          "bull": 39,
-          "bear": 4,
-          "share": 90.7
+          "bull": 43,
+          "bear": 6,
+          "share": 87.8
         }
       ],
       "MET": [
@@ -5853,7 +5853,7 @@
       },
       {
         "date": "2026-12-02",
-        "share": 69.9,
+        "share": 70.2,
         "tickers": 3
       }
     ],

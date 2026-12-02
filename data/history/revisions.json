@@ -1,0 +1,29 @@
+{
+  "rows": [
+    {
+      "date": "2026-12-02",
+      "0q": {
+        "up": null,
+        "down": null,
+        "breadth": null
+      },
+      "+1q": {
+        "up": null,
+        "down": null,
+        "breadth": null
+      },
+      "0y": {
+        "up": 1157.0,
+        "down": 481.0,
+        "breadth": 0.4126984126984127
+      },
+      "+1y": {
+        "up": 1065.0,
+        "down": 584.0,
+        "breadth": 0.2916919345057611
+      },
+      "covered": 101
+    }
+  ],
+  "updatedAt": "2026-12-02T23:16:57Z"
+}

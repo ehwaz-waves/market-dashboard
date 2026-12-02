@@ -253,7 +253,7 @@
     const toScale = (v) => ((v - qmin) / (qmax - qmin)) * 2 - 1;
     pts = pts.map((p) => {
       const qn = p.q != null ? toScale(p.q) : null;
-      return { ...p, qn, gc: qn != null ? qn - p.c : null, gf: qn != null && p.f != null ? qn - p.f : null };
+      return { ...p, qn, gc: qn != null ? Math.abs(qn - p.c) : null, gf: qn != null && p.f != null ? Math.abs(qn - p.f) : null };
     });
     const hidden = state.histHidden || (state.histHidden = new Set(["gf"]));
     const gapOn = !hidden.has("gc") || !hidden.has("gf");
@@ -276,22 +276,21 @@
     if (gapOn) {
       const top = m.t + mainH + 10, bot = H - m.b;
       const vals = pts.flatMap((p) => [hidden.has("gc") ? null : p.gc, hidden.has("gf") ? null : p.gf]).filter((v) => v != null);
-      const lim = Math.max(0.5, d3.max(vals, Math.abs) || 1);
-      const yg = d3.scaleLinear([-lim, lim], [bot, top]).nice();
+      const yg = d3.scaleLinear([0, Math.max(0.5, d3.max(vals) || 1)], [bot, top]).nice();
       svg.append("rect").attr("x", m.l).attr("width", W - m.l - m.r).attr("y", top).attr("height", bot - top).attr("fill", "rgba(255,255,255,.02)");
       svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(yg).ticks(3)).attr("color", "#666");
       svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", yg(0)).attr("y2", yg(0)).attr("stroke", "#555");
-      svg.append("text").attr("x", m.l + 6).attr("y", top + 11).attr("fill", "#8a91a0").attr("font-size", 10).text("Gap = QQQ line minus blend line (above 0: price line sits above the blend)");
+      svg.append("text").attr("x", m.l + 6).attr("y", top + 11).attr("fill", "#8a91a0").attr("font-size", 10).text("Distance between the QQQ line and the blend line (how far apart, whichever is on top)");
       if (!hidden.has("gc")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#c084fc").attr("stroke-width", 1.4).attr("d", line("gc", yg));
       if (!hidden.has("gf")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#f472b6").attr("stroke-width", 1.4).attr("d", line("gf", yg));
     }
     const legend = document.createElement("div");
     legend.className = "hist-legend";
     legend.innerHTML = [["c", "Risk composite", "#f2c94c", ""], ["f", "Forward blend", "#22d3ee", ""], ["q", "QQQ (right axis)", "#d1d5db", "dash"],
-      ["ma", "QQQ 200-day avg", "#fb923c", ""], ["gc", "Gap: QQQ minus composite", "#c084fc", ""], ["gf", "Gap: QQQ minus forward", "#f472b6", ""]]
+      ["ma", "QQQ 200-day avg", "#fb923c", ""], ["gc", "Distance: QQQ vs composite", "#c084fc", ""], ["gf", "Distance: QQQ vs forward", "#f472b6", ""]]
       .map(([k, label, color, dash]) => `<button type="button" class="tog${hidden.has(k) ? " off" : ""}" data-k="${k}" aria-pressed="${!hidden.has(k)}" title="Click to ${hidden.has(k) ? "show" : "hide"}">
         <i class="sw ${dash}" style="${dash ? "" : "background:" + color}"></i>${label}</button>`).join("") +
-      `<span class="fine">Click to show/hide · QQQ is drawn so its lowest price on this chart sits at -1 and its highest at +1; the gap is the vertical distance from the blend line to the QQQ line.</span>`;
+      `<span class="fine">Click to show/hide · QQQ is drawn so its lowest price on this chart sits at -1 and its highest at +1; the distance is how far apart the two lines are on the chart.</span>`;
     legend.querySelectorAll(".tog").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.k;
       hidden.has(k) ? hidden.delete(k) : hidden.add(k);
@@ -310,8 +309,8 @@
           (hidden.has("f") ? "" : `<div class="row"><span><i class="sw" style="background:#22d3ee"></i>Forward blend</span><span>${signed(p.f)}</span></div>`) +
           (hidden.has("q") ? "" : `<div class="row"><span><i class="sw dash"></i>QQQ</span><span>$${fmt(p.q, 2)} <span style="color:var(--muted)">(${signed(p.qn)} on chart scale)</span></span></div>`) +
           (hidden.has("ma") || p.ma == null ? "" : `<div class="row"><span><i class="sw" style="background:#fb923c"></i>200-day avg</span><span>$${fmt(p.ma, 2)}${p.q ? ` (QQQ ${sgn((p.q / p.ma - 1) * 100)})` : ""}</span></div>`) +
-          `<div class="row"><span><i class="sw" style="background:#c084fc"></i>Gap: QQQ minus composite</span><span><b>${signed(p.gc)}</b></span></div>` +
-          `<div class="row"><span><i class="sw" style="background:#f472b6"></i>Gap: QQQ minus forward</span><span><b>${signed(p.gf)}</b></span></div>`;
+          `<div class="row"><span><i class="sw" style="background:#c084fc"></i>Distance: QQQ vs composite</span><span><b>${fmt(p.gc, 2)}</b></span></div>` +
+          `<div class="row"><span><i class="sw" style="background:#f472b6"></i>Distance: QQQ vs forward</span><span><b>${fmt(p.gf, 2)}</b></span></div>`;
         t.hidden = false;
         t.style.left = Math.min(ev.clientX + 14, window.innerWidth - t.offsetWidth - 8) + "px";
         t.style.top = ev.clientY + 14 + "px";

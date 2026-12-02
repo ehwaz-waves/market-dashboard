@@ -246,14 +246,16 @@
     const smap = new Map(qrows.filter((q) => q.sma200 != null).map((q) => [q.date, q.sma200]));
     let pts = h.rows.filter((x) => x.composite != null).map((x) => ({
       d: new Date(x.date + "T12:00:00"), date: x.date, c: x.composite, f: x.forward, q: qmap.get(x.date), ma: smap.get(x.date) }));
-    // Put QQQ on the composite's -1..+1 scale over this chart window (lowest price shown = -1, highest = +1).
-    // Gap = QQQ line minus composite line: exactly the vertical distance between the two lines on the chart.
+    // QQQ trend score: how far QQQ is above/below its own 200-day average, on the blends' -1..+1 scale
+    // (+20% above = +1, 20% below = -1, capped). Uses only past prices, so it doesn't depend on the chart
+    // window or on later data, and it has no built-in uptrend. Distance = how far apart that line and a blend are.
     const qs = pts.filter((p) => p.q != null);
     const qmin = d3.min(qs, (p) => p.q), qmax = d3.max(qs, (p) => p.q);
-    const toScale = (v) => ((v - qmin) / (qmax - qmin)) * 2 - 1;
+    const TREND_FULL = 0.20;
     pts = pts.map((p) => {
-      const qn = p.q != null ? toScale(p.q) : null;
-      return { ...p, qn, gc: qn != null ? Math.abs(qn - p.c) : null, gf: qn != null && p.f != null ? Math.abs(qn - p.f) : null };
+      const dev = p.q != null && p.ma ? p.q / p.ma - 1 : null;
+      const qn = dev != null ? Math.max(-1, Math.min(1, dev / TREND_FULL)) : null;
+      return { ...p, dev, qn, gc: qn != null ? Math.abs(qn - p.c) : null, gf: qn != null && p.f != null ? Math.abs(qn - p.f) : null };
     });
     const hidden = state.histHidden || (state.histHidden = new Set(["gf"]));
     const gapOn = !hidden.has("gc") || !hidden.has("gf");
@@ -272,6 +274,7 @@
     if (!hidden.has("q")) svg.append("path").datum(qs).attr("fill", "none").attr("stroke", "#d1d5db").attr("stroke-width", 1.3).attr("stroke-dasharray", "4 2").attr("d", line("q", yq));
     if (!hidden.has("c")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#f2c94c").attr("stroke-width", 1.5).attr("d", line("c", y));
     if (!hidden.has("f")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#22d3ee").attr("stroke-width", 1.5).attr("d", line("f", y));
+    if (!hidden.has("t")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#86efac").attr("stroke-width", 1.6).attr("d", line("qn", y));
     // Gap panel under the main chart.
     if (gapOn) {
       const top = m.t + mainH + 10, bot = H - m.b;
@@ -280,17 +283,17 @@
       svg.append("rect").attr("x", m.l).attr("width", W - m.l - m.r).attr("y", top).attr("height", bot - top).attr("fill", "rgba(255,255,255,.02)");
       svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(yg).ticks(3)).attr("color", "#666");
       svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", yg(0)).attr("y2", yg(0)).attr("stroke", "#555");
-      svg.append("text").attr("x", m.l + 6).attr("y", top + 11).attr("fill", "#8a91a0").attr("font-size", 10).text("Distance between the QQQ line and the blend line (how far apart, whichever is on top)");
+      svg.append("text").attr("x", m.l + 6).attr("y", top + 11).attr("fill", "#8a91a0").attr("font-size", 10).text("Distance between the green QQQ-vs-200-day line and the blend line (whichever is on top)");
       if (!hidden.has("gc")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#c084fc").attr("stroke-width", 1.4).attr("d", line("gc", yg));
       if (!hidden.has("gf")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#f472b6").attr("stroke-width", 1.4).attr("d", line("gf", yg));
     }
     const legend = document.createElement("div");
     legend.className = "hist-legend";
     legend.innerHTML = [["c", "Risk composite", "#f2c94c", ""], ["f", "Forward blend", "#22d3ee", ""], ["q", "QQQ (right axis)", "#d1d5db", "dash"],
-      ["ma", "QQQ 200-day avg", "#fb923c", ""], ["gc", "Distance: QQQ vs composite", "#c084fc", ""], ["gf", "Distance: QQQ vs forward", "#f472b6", ""]]
+      ["ma", "QQQ 200-day avg", "#fb923c", ""], ["t", "QQQ vs its 200-day (−1…+1)", "#86efac", ""], ["gc", "Distance: QQQ vs composite", "#c084fc", ""], ["gf", "Distance: QQQ vs forward", "#f472b6", ""]]
       .map(([k, label, color, dash]) => `<button type="button" class="tog${hidden.has(k) ? " off" : ""}" data-k="${k}" aria-pressed="${!hidden.has(k)}" title="Click to ${hidden.has(k) ? "show" : "hide"}">
         <i class="sw ${dash}" style="${dash ? "" : "background:" + color}"></i>${label}</button>`).join("") +
-      `<span class="fine">Click to show/hide · QQQ is drawn so its lowest price on this chart sits at -1 and its highest at +1; the distance is how far apart the two lines are on the chart.</span>`;
+      `<span class="fine">Click to show/hide · Green line = how far QQQ is above or below its own 200-day average (+20% = +1, −20% = −1). Distance = how far apart the green line and the blend line are. Both use only past data.</span>`;
     legend.querySelectorAll(".tog").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.k;
       hidden.has(k) ? hidden.delete(k) : hidden.add(k);
@@ -307,7 +310,8 @@
         t.innerHTML = `<b>${p.date}</b>` +
           (hidden.has("c") ? "" : `<div class="row"><span><i class="sw" style="background:#f2c94c"></i>Risk composite</span><span>${signed(p.c)}</span></div>`) +
           (hidden.has("f") ? "" : `<div class="row"><span><i class="sw" style="background:#22d3ee"></i>Forward blend</span><span>${signed(p.f)}</span></div>`) +
-          (hidden.has("q") ? "" : `<div class="row"><span><i class="sw dash"></i>QQQ</span><span>$${fmt(p.q, 2)} <span style="color:var(--muted)">(${signed(p.qn)} on chart scale)</span></span></div>`) +
+          (hidden.has("q") ? "" : `<div class="row"><span><i class="sw dash"></i>QQQ</span><span>$${fmt(p.q, 2)}</span></div>`) +
+          (p.dev == null ? "" : `<div class="row"><span><i class="sw" style="background:#86efac"></i>QQQ vs 200-day</span><span>${sgn(p.dev * 100)} → ${signed(p.qn)}</span></div>`) +
           (hidden.has("ma") || p.ma == null ? "" : `<div class="row"><span><i class="sw" style="background:#fb923c"></i>200-day avg</span><span>$${fmt(p.ma, 2)}${p.q ? ` (QQQ ${sgn((p.q / p.ma - 1) * 100)})` : ""}</span></div>`) +
           `<div class="row"><span><i class="sw" style="background:#c084fc"></i>Distance: QQQ vs composite</span><span><b>${fmt(p.gc, 2)}</b></span></div>` +
           `<div class="row"><span><i class="sw" style="background:#f472b6"></i>Distance: QQQ vs forward</span><span><b>${fmt(p.gf, 2)}</b></span></div>`;

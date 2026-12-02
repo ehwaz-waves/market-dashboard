@@ -1,0 +1,958 @@
+{
+  "generatedAt": "2026-12-02T07:25:51Z",
+  "asOf": "2026-12-01",
+  "weighting": "equal weight",
+  "portfolio": {
+    "pnlPct": 0.71,
+    "aboveWater": true,
+    "series": [
+      {
+        "t": "2026-11-27T16:00",
+        "pnl": 0.0
+      },
+      {
+        "t": "2026-11-30T09:30",
+        "pnl": 0.899
+      },
+      {
+        "t": "2026-11-30T10:30",
+        "pnl": 1.364
+      },
+      {
+        "t": "2026-11-30T11:30",
+        "pnl": 1.402
+      },
+      {
+        "t": "2026-11-30T12:30",
+        "pnl": 0.996
+      },
+      {
+        "t": "2026-11-30T13:30",
+        "pnl": 0.949
+      },
+      {
+        "t": "2026-11-30T14:30",
+        "pnl": 1.101
+      },
+      {
+        "t": "2026-11-30T15:30",
+        "pnl": 1.639
+      },
+      {
+        "t": "2026-12-01T09:30",
+        "pnl": 1.089
+      },
+      {
+        "t": "2026-12-01T10:30",
+        "pnl": 0.744
+      },
+      {
+        "t": "2026-12-01T11:30",
+        "pnl": 0.905
+      },
+      {
+        "t": "2026-12-01T12:30",
+        "pnl": 0.957
+      },
+      {
+        "t": "2026-12-01T13:30",
+        "pnl": 0.782
+      },
+      {
+        "t": "2026-12-01T14:30",
+        "pnl": 0.657
+      },
+      {
+        "t": "2026-12-01T15:30",
+        "pnl": 0.676
+      }
+    ]
+  },
+  "series": {
+    "AAPL": [
+      {
+        "t": "2026-11-27T16:00",
+        "pnl": 0.0
+      },
+      {
+        "t": "2026-11-30T09:30",
+        "pnl": 0.67
+      },
+      {
+        "t": "2026-11-30T10:30",
+        "pnl": 1.275
+      },
+      {
+        "t": "2026-11-30T11:30",
+        "pnl": 1.478
+      },
+      {
+        "t": "2026-11-30T12:30",
+        "pnl": 0.949
+      },
+      {
+        "t": "2026-11-30T13:30",
+        "pnl": 0.932
+      },
+      {
+        "t": "2026-11-30T14:30",
+        "pnl": 0.683
+      },
+      {
+        "t": "2026-11-30T15:30",
+        "pnl": 1.716
+      },
+      {
+        "t": "2026-12-01T09:30",
+        "pnl": 2.334
+      },
+      {
+        "t": "2026-12-01T10:30",
+        "pnl": 2.156
+      },
+      {
+        "t": "2026-12-01T11:30",
+        "pnl": 2.173
+      },
+      {
+        "t": "2026-12-01T12:30",
+        "pnl": 2.404
+      },
+      {
+        "t": "2026-12-01T13:30",
+        "pnl": 2.086
+      },
+      {
+        "t": "2026-12-01T14:30",
+        "pnl": 2.138
+      },
+      {
+        "t": "2026-12-01T15:30",
+        "pnl": 2.044
+      }
+    ],
+    "COST": [
+      {
+        "t": "2026-11-27T16:00",
+        "pnl": 0.0
+      },
+      {
+        "t": "2026-11-30T09:30",
+        "pnl": 0.968
+      },
+      {
+        "t": "2026-11-30T10:30",
+        "pnl": 1.398
+      },
+      {
+        "t": "2026-11-30T11:30",
+        "pnl": 1.605
+      },
+      {
+        "t": "2026-11-30T12:30",
+        "pnl": 1.243
+      },
+      {
+        "t": "2026-11-30T13:30",
+        "pnl": 1.254
+      },
+      {
+        "t": "2026-11-30T14:30",
+        "pnl": 1.142
+      },
+      {
+        "t": "2026-11-30T15:30",
+        "pnl": 1.691
+      },
+      {
+        "t": "2026-12-01T09:30",
+        "pnl": 2.178
+      },
+      {
+        "t": "2026-12-01T10:30",
+        "pnl": 1.976
+      },
+      {
+        "t": "2026-12-01T11:30",
+        "pnl": 2.297
+      },
+      {
+        "t": "2026-12-01T12:30",
+        "pnl": 2.252
+      },
+      {
+        "t": "2026-12-01T13:30",
+        "pnl": 2.286
+      },
+      {
+        "t": "2026-12-01T14:30",
+        "pnl": 1.955
+      },
+      {
+        "t": "2026-12-01T15:30",
+        "pnl": 1.825
+      }
+    ],
+    "WMT": [
+      {
+        "t": "2026-11-27T16:00",
+        "pnl": 0.0
+      },
+      {
+        "t": "2026-11-30T09:30",
+        "pnl": 2.832
+      },
+      {
+        "t": "2026-11-30T10:30",
+        "pnl": 3.11
+      },
+      {
+        "t": "2026-11-30T11:30",
+        "pnl": 3.08
+      },
+      {
+        "t": "2026-11-30T12:30",
+        "pnl": 2.629
+      },
+      {
+        "t": "2026-11-30T13:30",
+        "pnl": 2.591
+      },
+      {
+        "t": "2026-11-30T14:30",
+        "pnl": 2.133
+      },
+      {
+        "t": "2026-11-30T15:30",
+        "pnl": 2.396
+      },
+      {
+        "t": "2026-12-01T09:30",
+        "pnl": 4.221
+      },
+      {
+        "t": "2026-12-01T10:30",
+        "pnl": 4.052
+      },
+      {
+        "t": "2026-12-01T11:30",
+        "pnl": 4.59
+      },
+      {
+        "t": "2026-12-01T12:30",
+        "pnl": 4.409
+      },
+      {
+        "t": "2026-12-01T13:30",
+        "pnl": 4.466
+      },
+      {
+        "t": "2026-12-01T14:30",
+        "pnl": 4.39
+      },
+      {
+        "t": "2026-12-01T15:30",
+        "pnl": 4.304
+      }
+    ],
+    "PLTR": [
+      {
+        "t": "2026-11-27T16:00",
+        "pnl": 0.0
+      },
+      {
+        "t": "2026-11-30T09:30",
+        "pnl": -0.064
+      },
+      {
+        "t": "2026-11-30T10:30",
+        "pnl": 0.761
+      },
+      {
+        "t": "2026-11-30T11:30",
+        "pnl": 0.651
+      },
+      {
+        "t": "2026-11-30T12:30",
+        "pnl": 0.203
+      },
+      {
+        "t": "2026-11-30T13:30",
+        "pnl": -0.032
+      },
+      {
+        "t": "2026-11-30T14:30",
+        "pnl": 1.655
+      },
+      {
+        "t": "2026-11-30T15:30",
+        "pnl": 2.184
+      },
+      {
+        "t": "2026-12-01T09:30",
+        "pnl": -3.134
+      },
+      {
+        "t": "2026-12-01T10:30",
+        "pnl": -4.257
+      },
+      {
+        "t": "2026-12-01T11:30",
+        "pnl": -4.586
+      },
+      {
+        "t": "2026-12-01T12:30",
+        "pnl": -4.437
+      },
+      {
+        "t": "2026-12-01T13:30",
+        "pnl": -5.108
+      },
+      {
+        "t": "2026-12-01T14:30",
+        "pnl": -5.733
+      },
+      {
+        "t": "2026-12-01T15:30",
+        "pnl": -4.92
+      }
+    ],
+    "MET": [
+      {
+        "t": "2026-11-27T16:00",
+        "pnl": 0.0
+      },
+      {
+        "t": "2026-11-30T09:30",
+        "pnl": 0.089
+      },
+      {
+        "t": "2026-11-30T10:30",
+        "pnl": 0.277
+      },
+      {
+        "t": "2026-11-30T11:30",
+        "pnl": 0.198
+      },
+      {
+        "t": "2026-11-30T12:30",
+        "pnl": -0.045
+      },
+      {
+        "t": "2026-11-30T13:30",
+        "pnl": -0.0
+      },
+      {
+        "t": "2026-11-30T14:30",
+        "pnl": -0.109
+      },
+      {
+        "t": "2026-11-30T15:30",
+        "pnl": 0.208
+      },
+      {
+        "t": "2026-12-01T09:30",
+        "pnl": -0.153
+      },
+      {
+        "t": "2026-12-01T10:30",
+        "pnl": -0.208
+      },
+      {
+        "t": "2026-12-01T11:30",
+        "pnl": 0.049
+      },
+      {
+        "t": "2026-12-01T12:30",
+        "pnl": 0.158
+      },
+      {
+        "t": "2026-12-01T13:30",
+        "pnl": 0.178
+      },
+      {
+        "t": "2026-12-01T14:30",
+        "pnl": 0.534
+      },
+      {
+        "t": "2026-12-01T15:30",
+        "pnl": 0.129
+      }
+    ]
+  },
+  "positions": [
+    {
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "side": "short",
+      "entryDate": "2026-11-27",
+      "entryPrice": 358.54,
+      "entryIsClose": true,
+      "price": 351.19,
+      "dayPct": -0.79,
+      "pnlPct": 2.05,
+      "aboveWater": true,
+      "volume": 38396200.0,
+      "relVolume": 0.89,
+      "shortPctFloat": 0.99,
+      "daysToCover": 3.04,
+      "shortInterestDate": "2026-11-13",
+      "fiftyTwoWeekHigh": 360.83,
+      "fiftyTwoWeekLow": 243.42,
+      "targetMeanPrice": 347.36,
+      "trailingPE": 39.4,
+      "daily": [
+        {
+          "date": "2026-11-27",
+          "close": 358.54,
+          "pnlPct": -0.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 354.0,
+          "pnlPct": 1.27
+        },
+        {
+          "date": "2026-12-01",
+          "close": 351.19,
+          "pnlPct": 2.05
+        }
+      ],
+      "stocktwits": {
+        "messages": 60,
+        "bullish": 5,
+        "bearish": 6,
+        "bullShare": 45.0
+      },
+      "news": [
+        {
+          "title": "Is Apple the Safe Haven in This AI Sell-Off?",
+          "date": "Dec 1, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/apple-safe-haven-ai-sell"
+        },
+        {
+          "title": "Apple vs. ASML Holding: Apple Generates More Than 10 Times ASML's Revenue. But Which Tech Giant Is Growing Faster?",
+          "date": "Dec 1, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/apple-vs-asml-holding-apple-generates-more-10-times-asmls-revenue-which-tech-giant-growing"
+        },
+        {
+          "title": "Notable Tuesday Option Activity: AAPL, MRVL, NVDA",
+          "date": "Dec 1, 2026",
+          "publisher": "BNK Invest",
+          "url": "https://www.nasdaq.com/articles/notable-tuesday-option-activity-aapl-mrvl-nvda"
+        },
+        {
+          "title": "Is Vanguard's Tech ETF (VGT) a Buy During the Nasdaq Correction?",
+          "date": "Dec 1, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/vanguards-tech-etf-vgt-buy-during-nasdaq-correction"
+        },
+        {
+          "title": "SCHX, NVTC: Big ETF Inflows",
+          "date": "Dec 1, 2026",
+          "publisher": "BNK Invest",
+          "url": "https://www.nasdaq.com/articles/schx-nvtc-big-etf-inflows"
+        },
+        {
+          "title": "Only 4 Stocks Make Up About 60% of Berkshire Hathaway's $356 Billion Stock Portfolio. Should You Copy It?",
+          "date": "Dec 1, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/only-4-stocks-make-about-60-berkshire-hathaways-356-billion-stock-portfolio-should-you"
+        },
+        {
+          "title": "Warren Buffett's Berkshire Hathaway Holds These 2 Tech Stocks. Should You Buy Them?",
+          "date": "Dec 1, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/warren-buffetts-berkshire-hathaway-holds-these-2-tech-stocks-should-you-buy-them"
+        },
+        {
+          "title": "Warren Buffett’s Successor, Greg Abel, Has 37% of Berkshire Hathaway’s $304 Billion Portfolio Invested in These 2 Artificial Intelligence (AI) Stocks",
+          "date": "Dec 1, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/warren-buffetts-successor-greg-abel-has-37-berkshire-hathaways-304-billion-portfolio"
+        }
+      ]
+    },
+    {
+      "symbol": "COST",
+      "name": "Costco Wholesale Corporation",
+      "side": "short",
+      "entryDate": "2026-11-27",
+      "entryPrice": 1097.81,
+      "entryIsClose": true,
+      "price": 1077.06,
+      "dayPct": -0.25,
+      "pnlPct": 1.89,
+      "aboveWater": true,
+      "volume": 2852000.0,
+      "relVolume": 1.17,
+      "shortPctFloat": 2.12,
+      "daysToCover": 3.94,
+      "shortInterestDate": "2026-11-13",
+      "fiftyTwoWeekHigh": 1123.67,
+      "fiftyTwoWeekLow": 844.06,
+      "targetMeanPrice": 1087.86,
+      "trailingPE": 51.4,
+      "daily": [
+        {
+          "date": "2026-11-27",
+          "close": 1097.81,
+          "pnlPct": -0.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 1079.73,
+          "pnlPct": 1.65
+        },
+        {
+          "date": "2026-12-01",
+          "close": 1077.06,
+          "pnlPct": 1.89
+        }
+      ],
+      "stocktwits": {
+        "messages": 60,
+        "bullish": 13,
+        "bearish": 4,
+        "bullShare": 76.0
+      },
+      "news": [
+        {
+          "title": "Why Costco (COST) is Poised to Beat Earnings Estimates Again",
+          "date": "Dec 1, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/why-costco-cost-poised-beat-earnings-estimates-again"
+        },
+        {
+          "title": "Costco Costs More Than $1,000 a Share. Here’s How Many It Takes to Pay for Your Membership.",
+          "date": "Nov 30, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/costco-costs-more-1000-share-heres-how-many-it-takes-pay-your-membership"
+        },
+        {
+          "title": "Best Buy's AI Glasses Demand Adds Momentum to Emerging Categories",
+          "date": "Nov 30, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/best-buys-ai-glasses-demand-adds-momentum-emerging-categories"
+        },
+        {
+          "title": "Should You Buy Dollar General Stock Ahead of Q3 Earnings Report?",
+          "date": "Nov 30, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/should-you-buy-dollar-general-stock-ahead-q3-earnings-report"
+        },
+        {
+          "title": "Can Walmart Sustain Its 23% US E-commerce Sales Growth in FY28?",
+          "date": "Nov 30, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/can-walmart-sustain-its-23-us-e-commerce-sales-growth-fy28"
+        },
+        {
+          "title": "Walmart and Costco Are Beating the S&P 500 and Nasdaq This Year. Here's the Better Buy for 2027.",
+          "date": "Nov 28, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/walmart-and-costco-are-beating-sp-500-and-nasdaq-year-heres-better-buy-2027"
+        },
+        {
+          "title": "S&P 500 Market Correction: 3 “Safe” Stocks to Buy Now",
+          "date": "Nov 28, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/sp-500-market-correction-3-safe-stocks-buy-now"
+        },
+        {
+          "title": "Costco (COST) Rises Yet Lags Behind Market: Some Facts Worth Knowing",
+          "date": "Nov 27, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/costco-cost-rises-yet-lags-behind-market-some-facts-worth-knowing"
+        }
+      ]
+    },
+    {
+      "symbol": "WMT",
+      "name": "Walmart Inc.",
+      "side": "short",
+      "entryDate": "2026-11-27",
+      "entryPrice": 133.13,
+      "entryIsClose": true,
+      "price": 127.35,
+      "dayPct": -2.06,
+      "pnlPct": 4.34,
+      "aboveWater": true,
+      "volume": 27905900.0,
+      "relVolume": 1.23,
+      "shortPctFloat": 1.89,
+      "daysToCover": 3.76,
+      "shortInterestDate": "2026-11-13",
+      "fiftyTwoWeekHigh": 135.16,
+      "fiftyTwoWeekLow": 102.15,
+      "targetMeanPrice": 136.8,
+      "trailingPE": 48.2,
+      "daily": [
+        {
+          "date": "2026-11-27",
+          "close": 133.13,
+          "pnlPct": -0.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 130.03,
+          "pnlPct": 2.33
+        },
+        {
+          "date": "2026-12-01",
+          "close": 127.35,
+          "pnlPct": 4.34
+        }
+      ],
+      "stocktwits": {
+        "messages": 60,
+        "bullish": 13,
+        "bearish": 10,
+        "bullShare": 57.0
+      },
+      "news": [
+        {
+          "title": "Can Target Deliver on Its Raised 6% Full-Year Sales Outlook?",
+          "date": "Dec 1, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/can-target-deliver-its-raised-6-full-year-sales-outlook"
+        },
+        {
+          "title": "Black Friday 2026 Spending Just Hit a Record High. 3 Stocks to Buy Now to Profit From the Trend.",
+          "date": "Dec 1, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/black-friday-2026-spending-just-hit-record-high-3-stocks-buy-now-profit-trend"
+        },
+        {
+          "title": "Meta's AI Shopping Ambitions Could Get a Major Boost From an Unlikely Partner",
+          "date": "Nov 30, 2026",
+          "publisher": "MarketBeat",
+          "url": "https://www.nasdaq.com/articles/metas-ai-shopping-ambitions-could-get-major-boost-unlikely-partner"
+        },
+        {
+          "title": "Dow Movers: NKE, HONIV",
+          "date": "Nov 30, 2026",
+          "publisher": "BNK Invest",
+          "url": "https://www.nasdaq.com/articles/dow-movers-nke-honiv-0"
+        },
+        {
+          "title": "Walmart Introduces $35 Holiday Ham Meal Basket",
+          "date": "Nov 30, 2026",
+          "publisher": "RTTNews",
+          "url": "https://www.nasdaq.com/articles/walmart-introduces-35-holiday-ham-meal-basket"
+        },
+        {
+          "title": "Is AI Frenzy Pushing Investors Toward Consumer Staples? See Via ETF Lens",
+          "date": "Nov 30, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/ai-frenzy-pushing-investors-toward-consumer-staples-see-etf-lens"
+        },
+        {
+          "title": "Can Walmart Sustain Its 23% US E-commerce Sales Growth in FY28?",
+          "date": "Nov 30, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/can-walmart-sustain-its-23-us-e-commerce-sales-growth-fy28"
+        },
+        {
+          "title": "Amazon vs. Walmart: Where Would You Invest $1,000 Today?",
+          "date": "Nov 29, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/amazon-vs-walmart-where-would-you-invest-1000-today"
+        }
+      ]
+    },
+    {
+      "symbol": "PLTR",
+      "name": "Palantir Technologies Inc.",
+      "side": "short",
+      "entryDate": "2026-11-27",
+      "entryPrice": 172.17,
+      "entryIsClose": true,
+      "price": 180.55,
+      "dayPct": 7.22,
+      "pnlPct": -4.87,
+      "aboveWater": false,
+      "volume": 27128800.0,
+      "relVolume": 1.15,
+      "shortPctFloat": 2.5,
+      "daysToCover": 2.18,
+      "shortInterestDate": "2026-11-13",
+      "fiftyTwoWeekHigh": 212.94,
+      "fiftyTwoWeekLow": 106.37,
+      "targetMeanPrice": 223.06,
+      "trailingPE": 127.1,
+      "daily": [
+        {
+          "date": "2026-11-27",
+          "close": 172.17,
+          "pnlPct": -0.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 168.39,
+          "pnlPct": 2.2
+        },
+        {
+          "date": "2026-12-01",
+          "close": 180.55,
+          "pnlPct": -4.87
+        }
+      ],
+      "stocktwits": {
+        "messages": 60,
+        "bullish": 16,
+        "bearish": 1,
+        "bullShare": 94.0
+      },
+      "news": [
+        {
+          "title": "Palantir Technologies vs. Synopsys: Which Technology Stock Is a Better Buy for 2027?",
+          "date": "Dec 1, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/palantir-technologies-vs-synopsys-which-technology-stock-better-buy-2027"
+        },
+        {
+          "title": "Why Palantir Stock Just Popped",
+          "date": "Dec 1, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/why-palantir-stock-just-popped"
+        },
+        {
+          "title": "Palantir Technologies Inc. (PLTR) Is a Trending Stock: Facts to Know Before Betting on It",
+          "date": "Dec 1, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/palantir-technologies-inc-pltr-trending-stock-facts-know-betting-it-0"
+        },
+        {
+          "title": "Palantir Technologies Stock: Is It a Buy at Less Than $175?",
+          "date": "Nov 30, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/palantir-technologies-stock-it-buy-less-175"
+        },
+        {
+          "title": "BigBear.ai vs. Palantir: Which Defense AI Stock Is the Safer Bet?",
+          "date": "Nov 30, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/bigbearai-vs-palantir-which-defense-ai-stock-safer-bet"
+        },
+        {
+          "title": "Billionaire Stanley Druckenmiller Sold Nvidia and Palantir Stock Earlier in the AI Boom. He Just Bought 1 of Them Back.",
+          "date": "Nov 30, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/billionaire-stanley-druckenmiller-sold-nvidia-and-palantir-stock-earlier-ai-boom-he-just"
+        },
+        {
+          "title": "Palantir's Sales Multiple Has Nearly Halved This Year. Revenue, Not the Stock, Did the Work.",
+          "date": "Nov 29, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/palantirs-sales-multiple-has-nearly-halved-year-revenue-not-stock-did-work"
+        },
+        {
+          "title": "Prediction: A Year-End Rally Will Be Driven by These 3 Artificial Intelligence (AI) Stocks",
+          "date": "Nov 29, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/prediction-year-end-rally-will-be-driven-these-3-artificial-intelligence-ai-stocks"
+        }
+      ]
+    },
+    {
+      "symbol": "MET",
+      "name": "MetLife, Inc.",
+      "side": "short",
+      "entryDate": "2026-11-27",
+      "entryPrice": 101.07,
+      "entryIsClose": true,
+      "price": 100.92,
+      "dayPct": 0.06,
+      "pnlPct": 0.15,
+      "aboveWater": true,
+      "volume": 2794700.0,
+      "relVolume": 0.87,
+      "shortPctFloat": 1.75,
+      "daysToCover": 3.47,
+      "shortInterestDate": "2026-11-13",
+      "fiftyTwoWeekHigh": 106.72,
+      "fiftyTwoWeekLow": 67.33,
+      "targetMeanPrice": 111.71,
+      "trailingPE": 13.0,
+      "daily": [
+        {
+          "date": "2026-11-27",
+          "close": 101.07,
+          "pnlPct": -0.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 100.86,
+          "pnlPct": 0.21
+        },
+        {
+          "date": "2026-12-01",
+          "close": 100.92,
+          "pnlPct": 0.15
+        }
+      ],
+      "stocktwits": {
+        "messages": 60,
+        "bullish": 10,
+        "bearish": 3,
+        "bullShare": 77.0
+      },
+      "news": [
+        {
+          "title": "'Big Short' Investor Michael Burry Just Closed His Bet Against the Nasdaq. Here's What Investors Should Do Now",
+          "date": "Nov 25, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/big-short-investor-michael-burry-just-closed-his-bet-against-nasdaq-heres-what-investors"
+        },
+        {
+          "title": "Goldman Sachs Initiates Coverage of MetLife at Buy",
+          "date": "Nov 23, 2026",
+          "publisher": "Fintel",
+          "url": "https://www.nasdaq.com/articles/goldman-sachs-initiates-coverage-metlife-buy"
+        },
+        {
+          "title": "Top Stock Reports for NVIDIA, Cisco & BHP",
+          "date": "Nov 23, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/top-stock-reports-nvidia-cisco-bhp"
+        },
+        {
+          "title": "MetLife's Preferred Stock, Series E Crosses Above 7% Yield Territory",
+          "date": "Nov 20, 2026",
+          "publisher": "BNK Invest",
+          "url": "https://www.nasdaq.com/articles/metlifes-preferred-stock-series-e-crosses-above-7-yield-territory"
+        },
+        {
+          "title": "MetLife Says Growth Plan Is Ahead of Schedule as Retirement Demand Rises",
+          "date": "Nov 19, 2026",
+          "publisher": "MarketBeat",
+          "url": "https://www.nasdaq.com/articles/metlife-says-growth-plan-ahead-schedule-retirement-demand-rises"
+        },
+        {
+          "title": "Can MetLife's $370M Real Estate Debt Fund Support Fee Growth?",
+          "date": "Nov 19, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/can-metlifes-370m-real-estate-debt-fund-support-fee-growth"
+        },
+        {
+          "title": "MetLife, Inc. Declares Fourth Quarter 2026 Preferred Stock Dividends",
+          "date": "Nov 17, 2026",
+          "publisher": "Fintel",
+          "url": "https://www.nasdaq.com/articles/metlife-inc-declares-fourth-quarter-2026-preferred-stock-dividends"
+        },
+        {
+          "title": "PFG's Retirement Business Navigates Changing Market Conditions",
+          "date": "Nov 13, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/pfgs-retirement-business-navigates-changing-market-conditions"
+        }
+      ]
+    }
+  ],
+  "burry": {
+    "feed": "https://michaeljburry.substack.com/feed",
+    "posts": [
+      {
+        "title": "NYC, City of Icons - Artist Lauren Karp Brings 24 Original Artworks & Murals to JFK’s New Terminal 6",
+        "date": "2026-12-01",
+        "url": "https://michaeljburry.substack.com/p/nyc-city-of-icons-artist-lauren-karp",
+        "snippet": "This story is close to my heart.",
+        "mentions": [],
+        "paywalled": false
+      },
+      {
+        "title": "Big, Safe Stocks? Ranking the Stock Market’s Generals",
+        "date": "2026-11-30",
+        "url": "https://michaeljburry.substack.com/p/big-safe-stocks-ranking-the-stock",
+        "snippet": "Foundations: A Forensic Ranking & Examination of the U.S. Market’s Most Respected Stocks",
+        "mentions": [
+          "WMT"
+        ],
+        "paywalled": false
+      },
+      {
+        "title": "Portpourri November 25, 2026",
+        "date": "2026-11-25",
+        "url": "https://michaeljburry.substack.com/p/portpourri-november-25-2026",
+        "snippet": "Welcome to the Second Edition of Portpourri, CU's Portfolio Review Feature",
+        "mentions": [],
+        "paywalled": true
+      },
+      {
+        "title": "Short Thoughts & Trading Post November 24, 2026",
+        "date": "2026-11-24",
+        "url": "https://michaeljburry.substack.com/p/short-thoughts-and-trading-post-november",
+        "snippet": "Jonathan Krinsky is my favorite technical analyst in part because he really likes history.",
+        "mentions": [],
+        "paywalled": false
+      },
+      {
+        "title": "Cassandra Unchained Reaches #1 Bestseller in Finance",
+        "date": "2026-11-24",
+        "url": "https://michaeljburry.substack.com/p/cassandra-unchained-reaches-1-bestseller",
+        "snippet": "Today, November 23rd 2026, is also the 1 year anniversary of CU",
+        "mentions": [],
+        "paywalled": true
+      },
+      {
+        "title": "Trading Post November 20, 2026 - Turn! Turn! Turn! -- Now a Free Post!",
+        "date": "2026-11-20",
+        "url": "https://michaeljburry.substack.com/p/trading-post-november-20-2026-turn",
+        "snippet": "A Time to Cast Away Stones, A Time to Gather Stones Together",
+        "mentions": [],
+        "paywalled": true
+      },
+      {
+        "title": "Trading Post November 19, 2026",
+        "date": "2026-11-19",
+        "url": "https://michaeljburry.substack.com/p/trading-post-november-19-2026",
+        "snippet": "Quickly, let’s run through these.Consider subscribing to Cassandra Unchained for Trading Posts like this one as well as Feature articles including the Heretic’s Guide to AI, History Rhymes, Foundations articles, Short Thoughts and the best chat discussions around.",
+        "mentions": [],
+        "paywalled": true
+      },
+      {
+        "title": "Trading Post November 16, 2026",
+        "date": "2026-11-16",
+        "url": "https://michaeljburry.substack.com/p/trading-post-november-16-2026",
+        "snippet": "Adobe (ADBE), Oracle (ORCL), Caterpillar (CAT), lululemon (LULU), Alphabet (GOOG, GOOGL) and more.",
+        "mentions": [],
+        "paywalled": true
+      },
+      {
+        "title": "How NVIDIA’s Changed Asian Revenue Reporting “Disappeared” Singapore - and What Else?",
+        "date": "2026-11-15",
+        "url": "https://michaeljburry.substack.com/p/how-nvidias-changed-asian-revenue",
+        "snippet": "Short Thoughts November 15, 2026 A Farewell to Arms",
+        "mentions": [],
+        "paywalled": false
+      },
+      {
+        "title": "Medicinal Whiskey Charity: Making Whiskey Pay in the Fight Against Childhood Illness",
+        "date": "2026-11-15",
+        "url": "https://michaeljburry.substack.com/p/medicinal-whiskey-charity-making",
+        "snippet": "Cassandra Unchained November 2026 Charity of the Month",
+        "mentions": [],
+        "paywalled": false
+      },
+      {
+        "title": "Say It Ain’t So - NVIDIA on Fire - Read all About It!",
+        "date": "2026-11-13",
+        "url": "https://michaeljburry.substack.com/p/say-it-aint-so-nvidia-on-fire-read",
+        "snippet": "Short Thoughts - An avalanche of chips flooding NVIDIA from TSMC while cloud companies run from Nvidia chips? That’s the real headline.",
+        "mentions": [],
+        "paywalled": false
+      },
+      {
+        "title": "Trading Post November 12, 2026: Enough is Enough, NVIDIA, SMH vs SOXX, Earnings Quality",
+        "date": "2026-11-12",
+        "url": "https://michaeljburry.substack.com/p/trading-post-november-12-2026-enough",
+        "snippet": "Time to Deploy a Couple Shorts, and One Buy",
+        "mentions": [],
+        "paywalled": true
+      }
+    ]
+  }
+}

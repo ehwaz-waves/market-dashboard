@@ -37,6 +37,16 @@ select, input[type=search] { background: var(--panel); color: var(--text); borde
 .legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin: 0 4px 0 10px; }
 .sw { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 1px; }
 .sw.dash { background: repeating-linear-gradient(90deg, #9ca3af 0 4px, transparent 4px 6px); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.card .lbl { color: var(--muted); font-size: 12px; }
+.card .num { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.card.total { border-color: #555; }
+.news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin-top: 12px; }
+.news-grid ul, .panel ul { margin: 0; padding-left: 16px; }
+.news-grid li, .panel li { margin: 0 0 6px; }
+.news-grid a, .panel a { color: var(--text); text-decoration: none; }
+.news-grid a:hover, .panel a:hover { color: var(--accent); }
 tr.today td { background: rgba(242,201,76,.12); }
 td.why { white-space: normal; min-width: 280px; color: #e8d9a8; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }

@@ -26,6 +26,9 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Screen every US stock
         run: python -m pipeline screen
+      - name: Update short positions
+        continue-on-error: true
+        run: python -m pipeline shorts
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"

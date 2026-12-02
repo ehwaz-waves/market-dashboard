@@ -1,0 +1,10 @@
+{
+  "_readme": "Your short positions. entryPrice null = use the close on entryDate. Fill in your actual fill price to make P&L exact. shares is optional; without it every position is weighted equally.",
+  "positions": [
+    { "symbol": "AAPL", "name": "Apple", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null },
+    { "symbol": "COST", "name": "Costco", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null },
+    { "symbol": "WMT", "name": "Walmart", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null },
+    { "symbol": "PLTR", "name": "Palantir", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null },
+    { "symbol": "MET", "name": "MetLife", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null }
+  ]
+}

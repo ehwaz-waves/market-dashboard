@@ -333,6 +333,91 @@
     box.replaceChildren(svg.node());
   }
 
+  // ---------- my shorts ----------
+  const POS_COLORS = ["#60a5fa", "#f472b6", "#a78bfa", "#fb923c", "#34d399", "#facc15", "#22d3ee", "#e879f9"];
+  function renderShorts() {
+    const p = state.shorts;
+    if (!p) { $("#p-cards").textContent = "No positions published yet."; return; }
+    const color = {};
+    p.positions.forEach((r, i) => (color[r.symbol] = POS_COLORS[i % POS_COLORS.length]));
+    const pnlCls = (v) => (v == null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "");
+    $("#p-cards").innerHTML = `<div class="card total"><div class="lbl">All shorts (${esc(p.weighting)})</div>
+        <div class="num ${pnlCls(p.portfolio.pnlPct)}">${sgn(p.portfolio.pnlPct, 2)}</div>
+        <div class="lbl">${p.portfolio.pnlPct > 0 ? "Above water" : "Under water"} since ${esc(p.positions[0]?.entryDate)}</div></div>` +
+      p.positions.map((r) => `<div class="card" style="border-top:3px solid ${color[r.symbol]}"><div class="lbl"><b style="color:var(--text)">${esc(r.symbol)}</b> short</div>
+        <div class="num ${pnlCls(r.pnlPct)}">${sgn(r.pnlPct, 2)}</div>
+        <div class="lbl">$${fmt(r.entryPrice, 2)} → $${fmt(r.price, 2)}</div></div>`).join("");
+
+    // Above/below-water chart: hourly P&L, x = bar index so nights and weekends don't leave gaps.
+    const box = $("#p-chart");
+    const times = p.portfolio.series.map((d) => d.t);
+    const idx = new Map(times.map((t, i) => [t, i]));
+    const W = box.clientWidth - 12, H = Math.max(300, Math.min(440, W * 0.38)), m = { l: 48, r: 70, t: 16, b: 28 };
+    const allVals = [...p.portfolio.series.map((d) => d.pnl), ...Object.values(p.series).flat().map((d) => d.pnl)];
+    const lim = Math.max(1, d3.max(allVals.map(Math.abs)) * 1.1);
+    const x = d3.scaleLinear([0, Math.max(1, times.length - 1)], [m.l, W - m.r]);
+    const y = d3.scaleLinear([-lim, lim], [H - m.b, m.t]).nice();
+    const svg = d3.create("svg").attr("width", W).attr("height", H);
+    svg.append("rect").attr("x", m.l).attr("width", W - m.l - m.r).attr("y", m.t).attr("height", y(0) - m.t).attr("fill", "rgba(47,166,90,.07)");
+    svg.append("rect").attr("x", m.l).attr("width", W - m.l - m.r).attr("y", y(0)).attr("height", H - m.b - y(0)).attr("fill", "rgba(229,72,77,.07)");
+    svg.append("text").attr("x", m.l + 6).attr("y", m.t + 12).attr("fill", "#6fdc95").attr("font-size", 11).text("Above water (short is profitable)");
+    svg.append("text").attr("x", m.l + 6).attr("y", H - m.b - 6).attr("fill", "#ff8a8d").attr("font-size", 11).text("Under water (price above entry)");
+    const dayStarts = times.map((t, i) => [t, i]).filter(([t, i]) => i === 0 || t.slice(0, 10) !== times[i - 1].slice(0, 10));
+    svg.append("g").attr("transform", `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).tickValues(dayStarts.map(([, i]) => i)).tickFormat((i) => { const t = times[i]; return i === 0 ? "Entry " + t.slice(5, 10) : t.slice(5, 10); }).tickSizeOuter(0)).attr("color", "#666");
+    svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat((v) => (v > 0 ? "+" : "") + v + "%")).attr("color", "#888");
+    svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#888");
+    const line = d3.line().x((d) => x(idx.get(d.t))).y((d) => y(d.pnl));
+    for (const [sym, pts] of Object.entries(p.series)) {
+      const ok = pts.filter((d) => idx.has(d.t));
+      svg.append("path").datum(ok).attr("fill", "none").attr("stroke", color[sym]).attr("stroke-width", 1.4).attr("opacity", 0.85).attr("d", line);
+      const last = ok[ok.length - 1];
+      if (last) svg.append("text").attr("x", x(idx.get(last.t)) + 4).attr("y", y(last.pnl) + 4).attr("fill", color[sym]).attr("font-size", 11).text(sym);
+    }
+    const area = d3.area().x((d) => x(idx.get(d.t))).y0(y(0)).y1((d) => y(d.pnl));
+    svg.append("path").datum(p.portfolio.series).attr("fill", "rgba(255,255,255,.08)").attr("d", area);
+    svg.append("path").datum(p.portfolio.series).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", 2.6).attr("d", line);
+    const lp = p.portfolio.series[p.portfolio.series.length - 1];
+    svg.append("text").attr("x", x(times.length - 1) + 4).attr("y", y(lp.pnl) - 8).attr("fill", "#fff").attr("font-size", 11).attr("font-weight", 700).text("All");
+    const cross = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#888").attr("visibility", "hidden");
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
+      .on("mousemove", (ev) => {
+        const i = Math.max(0, Math.min(times.length - 1, Math.round(x.invert(d3.pointer(ev)[0]))));
+        const t = times[i];
+        cross.attr("x1", x(i)).attr("x2", x(i)).attr("visibility", "visible");
+        const val = (sym) => { const pts = p.series[sym].filter((d) => d.t <= t); return pts.length ? pts[pts.length - 1].pnl : null; };
+        const tip = $("#tip");
+        tip.innerHTML = `<b>${t.replace("T", " ")} ET</b>
+          <div class="row"><span><i class="sw" style="background:#fff"></i>All shorts</span><span class="${pnlCls(p.portfolio.series[i].pnl)}">${sgn(p.portfolio.series[i].pnl, 2)}</span></div>` +
+          p.positions.map((r) => { const v = val(r.symbol); return `<div class="row"><span><i class="sw" style="background:${color[r.symbol]}"></i>${esc(r.symbol)}</span><span class="${pnlCls(v)}">${sgn(v, 2)}</span></div>`; }).join("");
+        tip.hidden = false;
+        tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8) + "px";
+        tip.style.top = ev.clientY + 14 + "px";
+      })
+      .on("mouseleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
+    box.replaceChildren(svg.node());
+
+    $("#p-table").innerHTML = `<thead><tr><th class="l">Symbol</th><th>Entry</th><th>Price</th><th>Today</th><th>P&amp;L</th><th>Volume vs 50d</th>
+      <th>Short % float</th><th>Days to cover</th><th>Stocktwits bullish</th><th>Analyst target</th><th>52-week range</th><th>P/E</th></tr></thead><tbody>` +
+      p.positions.map((r) => `<tr><td class="l"><i class="sw" style="background:${color[r.symbol]}"></i><a class="sym" href="${quote(r.symbol)}" target="_blank" rel="noopener">${esc(r.symbol)}</a> <span style="color:var(--muted)">${esc(r.name || "")}</span></td>
+        <td>$${fmt(r.entryPrice, 2)}${r.entryIsClose ? "*" : ""}</td><td>$${fmt(r.price, 2)}</td>
+        <td class="${cls(-r.dayPct)}">${sgn(r.dayPct, 2)}</td><td class="${pnlCls(r.pnlPct)}"><b>${sgn(r.pnlPct, 2)}</b></td>
+        <td>${fmt(r.relVolume, 2, "×")}</td><td>${fmt(r.shortPctFloat, 2, "%")}</td><td>${fmt(r.daysToCover, 1)}</td>
+        <td>${r.stocktwits && r.stocktwits.bullShare != null ? fmt(r.stocktwits.bullShare, 0) + "% <span style='color:var(--muted)'>(" + r.stocktwits.bullish + "/" + r.stocktwits.bearish + ")</span>" : "–"}</td>
+        <td>${r.targetMeanPrice ? "$" + fmt(r.targetMeanPrice, 0) + ` <span class="${cls(r.targetMeanPrice - r.price)}">(${sgn((r.targetMeanPrice / r.price - 1) * 100, 0)})</span>` : "–"}</td>
+        <td>$${fmt(r.fiftyTwoWeekLow, 0)}–$${fmt(r.fiftyTwoWeekHigh, 0)}</td><td>${fmt(r.trailingPE, 1)}</td></tr>`).join("") + "</tbody>";
+
+    const posts = (p.burry && p.burry.posts) || [];
+    $("#p-burry").innerHTML = `<h3>Michael Burry: Cassandra Unchained</h3>` + (posts.length ? "<ul>" + posts.map((b) => `<li>
+        <a href="${esc(b.url)}" target="_blank" rel="noopener"><b>${esc(b.title)}</b></a> <span style="color:var(--muted)">${esc(b.date || "")}${b.paywalled ? " · paid" : ""}</span>
+        ${b.mentions.map((s) => `<span class="chip" style="background:${color[s]};color:#111">${esc(s)}</span>`).join("")}
+        ${b.mentions.length && b.snippet ? `<div class="fine">${esc(b.snippet)}</div>` : ""}</li>`).join("") + "</ul>" : "<div class='fine'>Feed unavailable.</div>");
+
+    $("#p-news").innerHTML = p.positions.map((r) => `<div class="panel" style="border-top:3px solid ${color[r.symbol]}"><h3>${esc(r.symbol)} news</h3>
+      ${r.news && r.news.length ? "<ul>" + r.news.map((n) => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a> <span style="color:var(--muted)">${esc(n.date || "")} · ${esc(n.publisher || "")}</span></li>`).join("") + "</ul>" : "<div class='fine'>No news.</div>"}</div>`).join("");
+    $("#p-fine").textContent = `P&L is measured from the entry price; positive = the short is profitable. * Entry = close on the entry date (edit data/positions.json to use your real fill prices and share counts). Chart is hourly; the summary uses the latest close. Updated ${p.generatedAt}. Information, not financial advice.`;
+  }
+
   // ---------- tabs / boot ----------
   function show() {
     const tab = (location.hash || "#map").slice(1);
@@ -342,11 +427,13 @@
     if (tab === "risk") renderRisk();
     if (tab === "unusual") renderTable();
     if (tab === "sentiment") renderSentiment();
+    if (tab === "shorts") renderShorts();
   }
 
   async function boot() {
-    const [screen, risk, hist, pc, sent] = await Promise.allSettled([getJSON("data/screener/latest.json"), getJSON("data/latest.json"),
-      getJSON("data/history/indicators.json"), getJSON("data/history/putcall.json"), getJSON("data/history/sentiment.json")]);
+    const [screen, risk, hist, pc, sent, shorts] = await Promise.allSettled([getJSON("data/screener/latest.json"), getJSON("data/latest.json"),
+      getJSON("data/history/indicators.json"), getJSON("data/history/putcall.json"), getJSON("data/history/sentiment.json"), getJSON("data/shorts/latest.json")]);
+    state.shorts = shorts.value || null;
     state.pc = pc.value || null;
     state.sent = sent.value || null;
     ["#s-range", "#s-series", "#s-qqq"].forEach((id) => $(id).addEventListener("change", renderSentiment));

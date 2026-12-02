@@ -33,6 +33,9 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python -m pipeline risk --backfill "${{ github.event.inputs.backfill || '0' }}"
+      - name: Update short positions
+        continue-on-error: true
+        run: python -m pipeline shorts
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"

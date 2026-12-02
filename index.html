@@ -89,7 +89,28 @@
     <div class="alt-grid" id="r-alt"></div>
     <h2 class="sec">Do the blends predict anything?</h2>
     <div class="table-wrap"><table id="r-blendtest"></table></div>
-    <h2 class="sec">All indicators</h2>
+    <h2 class="sec">Indicators</h2>
+    <div class="controls">
+      <label>Show
+        <select id="t-blend">
+          <option value="">All indicators</option>
+          <option value="forward">Forward-looking blend only</option>
+          <option value="backward">Not in the forward blend (trend, valuation…)</option>
+        </select>
+      </label>
+      <label>Category <select id="t-cat"><option value="">All</option></select></label>
+      <label>State
+        <select id="t-state">
+          <option value="">Any</option>
+          <option value="bearish">Bearish</option>
+          <option value="neutral">Neutral</option>
+          <option value="bullish">Bullish</option>
+          <option value="unavailable">Unavailable</option>
+        </select>
+      </label>
+      <input type="search" id="t-search" placeholder="Search indicators">
+      <span class="count" id="t-count"></span>
+    </div>
     <div class="table-wrap"><table id="r-table"></table></div>
     <p class="fine" id="r-disclaimer"></p>
   </section>
@@ -139,6 +160,6 @@
 
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="assets/app.js?v=12"></script>
+<script src="assets/app.js?v=13"></script>
 </body>
 </html>

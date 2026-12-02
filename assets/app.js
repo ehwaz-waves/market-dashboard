@@ -204,13 +204,37 @@
     const note = r.notes && r.notes.latest;
     $("#r-note").innerHTML = "<h3>Daily note</h3>" + (note ? `<div class="fine">${esc(note.date)}</div><pre id="note-body">Loading…</pre>` : "<div class='fine'>No commentary yet.</div>");
     if (note) fetch("data/" + note.path).then((x) => x.text()).then((t) => { $("#note-body").textContent = t; }).catch(() => {});
-    const rows = r.indicators.map((i) => `<tr>
-      <td class="l">${esc(r.categories.find((c) => c.id === i.category)?.label || i.category)}</td>
+    const catSel = $("#t-cat");
+    if (catSel.options.length === 1) {
+      r.categories.forEach((c) => catSel.insertAdjacentHTML("beforeend", `<option value="${esc(c.id)}">${esc(c.label)}</option>`));
+      ["#t-blend", "#t-cat", "#t-state", "#t-search"].forEach((id) => $(id).addEventListener("input", renderRiskTable));
+    }
+    renderRiskTable();
+    $("#r-disclaimer").textContent = r.disclaimer || "";
+  }
+
+  function renderRiskTable() {
+    const r = state.risk;
+    if (!r) return;
+    const blend = $("#t-blend").value, cat = $("#t-cat").value, st = $("#t-state").value;
+    const q = $("#t-search").value.trim().toLowerCase();
+    const catLabel = (id) => r.categories.find((c) => c.id === id)?.label || id;
+    const list = r.indicators.filter((i) =>
+      (!blend || (blend === "forward" ? i.forward : !i.forward)) &&
+      (!cat || i.category === cat) &&
+      (!st || i.state === st) &&
+      (!q || [i.label, i.note, i.source, catLabel(i.category)].join(" ").toLowerCase().includes(q)));
+    const scored = list.filter((i) => i.score != null);
+    const w = d3.sum(scored, (i) => i.weight);
+    const avg = w ? d3.sum(scored, (i) => i.weight * i.score) / w : null;
+    $("#t-count").textContent = `${list.length} of ${r.indicators.length} indicators` +
+      (avg == null ? "" : ` · weighted score of these: ${avg > 0 ? "+" : ""}${avg.toFixed(2)}`);
+    const rows = list.map((i) => `<tr>
+      <td class="l">${esc(catLabel(i.category))}</td>
       <td class="l">${esc(i.label)}${i.forward ? ' <span class="chip" style="background:rgba(34,211,238,.15);color:#67e8f9" title="Part of the forward-looking blend">fwd</span>' : ""}</td><td><span class="chip ${i.state}">${i.state}</span></td>
       <td>${i.value == null ? "–" : typeof i.value === "boolean" ? (i.value ? "yes" : "no") : esc(i.value)}</td>
       <td>${fmt(i.weight, 2)}</td><td class="note">${esc(i.note || "")}</td><td class="l" style="color:var(--muted)">${esc(i.source || "")}</td></tr>`).join("");
-    $("#r-table").innerHTML = `<thead><tr><th class="l">Category</th><th class="l">Indicator</th><th>State</th><th>Value</th><th>Weight</th><th class="l">Reading</th><th class="l">Source</th></tr></thead><tbody>${rows}</tbody>`;
-    $("#r-disclaimer").textContent = r.disclaimer || "";
+    $("#r-table").innerHTML = `<thead><tr><th class="l">Category</th><th class="l">Indicator</th><th>State</th><th>Value</th><th>Weight</th><th class="l">Reading</th><th class="l">Source</th></tr></thead><tbody>${rows || '<tr><td class="l" colspan="7">No indicators match these filters.</td></tr>'}</tbody>`;
   }
 
   function renderHistory() {

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Market Radar</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Market Radar</div>
+  <nav class="tabs" role="tablist">
+    <a href="#map" data-tab="map">Market map</a>
+    <a href="#unusual" data-tab="unusual">Unusual this week</a>
+    <a href="#risk" data-tab="risk">QQQ risk</a>
+  </nav>
+  <div class="stamp" id="stamp"></div>
+</header>
+
+<main>
+  <section id="tab-map" class="tab" hidden>
+    <div class="controls">
+      <label>Universe
+        <select id="m-universe">
+          <option value="500">Top 500 by market cap</option>
+          <option value="1500" selected>Top 1,500</option>
+          <option value="3000">Top 3,000</option>
+          <option value="0">Everything</option>
+        </select>
+      </label>
+      <label>Color
+        <select id="m-color">
+          <option value="r1w" selected>5-day change</option>
+          <option value="r1d">1-day change</option>
+          <option value="u">Unusual score</option>
+          <option value="rv">Relative volume</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="m-outline" checked> Outline unusual</label>
+      <div class="legend" id="m-legend"></div>
+    </div>
+    <div id="map" class="map"></div>
+    <div class="sectors" id="sectors"></div>
+  </section>
+
+  <section id="tab-unusual" class="tab" hidden>
+    <div class="controls">
+      <input type="search" id="u-search" placeholder="Symbol or name">
+      <label>Sector <select id="u-sector"><option value="">All</option></select></label>
+      <label>Signal
+        <select id="u-flag">
+          <option value="">Any</option>
+          <option value="volume">Volume surge</option>
+          <option value="move">Outsized move</option>
+          <option value="gap">Big gap</option>
+          <option value="range">Range expansion</option>
+          <option value="high52">New 52-week high</option>
+          <option value="low52">New 52-week low</option>
+        </select>
+      </label>
+      <label>Direction
+        <select id="u-dir"><option value="">Both</option><option value="up">Up</option><option value="down">Down</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="u-liquid" checked> Liquid only</label>
+      <span class="count" id="u-count"></span>
+    </div>
+    <div class="table-wrap"><table id="u-table"></table></div>
+    <p class="fine" id="u-method"></p>
+  </section>
+
+  <section id="tab-risk" class="tab" hidden>
+    <div class="risk-head">
+      <div class="gauge" id="r-gauge"></div>
+      <div class="risk-summary">
+        <div id="r-cats" class="cats"></div>
+        <div id="r-hist" class="hist"></div>
+      </div>
+    </div>
+    <div class="panels">
+      <div class="panel" id="r-krinsky"></div>
+      <div class="panel" id="r-burry"></div>
+      <div class="panel" id="r-note"></div>
+    </div>
+    <div class="table-wrap"><table id="r-table"></table></div>
+    <p class="fine" id="r-disclaimer"></p>
+  </section>
+</main>
+
+<div class="tip" id="tip" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

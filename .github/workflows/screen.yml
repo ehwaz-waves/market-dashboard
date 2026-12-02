@@ -1,0 +1,37 @@
+name: Unusual-stock screen (before the open)
+
+on:
+  schedule:
+    # Weekdays 12:40 UTC = 7:40am EST / 8:40am EDT, so the page is fresh by the 9:30 ET open.
+    - cron: "40 12 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Screen every US stock
+        run: python -m pipeline screen
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No new data"; exit 0; fi
+          git commit -m "data: unusual-stock screen $(date -u +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main

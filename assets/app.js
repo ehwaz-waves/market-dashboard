@@ -1,0 +1,240 @@
+/* Market Radar: reads the JSON the pipeline publishes in data/ and renders three views. */
+(function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const state = { screen: null, risk: null, hist: null, sort: { key: "u", dir: -1 } };
+
+  const fmt = (v, d = 1, suffix = "") => (v == null || isNaN(v) ? "–" : Number(v).toFixed(d) + suffix);
+  const sgn = (v, d = 1) => (v == null ? "–" : (v > 0 ? "+" : "") + Number(v).toFixed(d) + "%");
+  const cls = (v) => (v == null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "");
+  const cap = (m) => (m == null ? "–" : m >= 1e6 ? (m / 1e6).toFixed(2) + "T" : m >= 1e3 ? (m / 1e3).toFixed(1) + "B" : m.toFixed(0) + "M");
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const quote = (s) => `https://finance.yahoo.com/quote/${encodeURIComponent(s)}`;
+  const FLAG = { volume: "Volume", move: "Move", gap: "Gap", range: "Range", high52: "52w high", low52: "52w low", sma200up: "↑200d", sma200down: "↓200d" };
+
+  async function getJSON(path) {
+    const r = await fetch(path, { cache: "no-cache" });
+    if (!r.ok) throw new Error(path + " " + r.status);
+    return r.json();
+  }
+
+  // ---------- color scales (finviz-like red / grey / green) ----------
+  function colorFor(metric) {
+    if (metric === "u") return d3.scaleSequential([0, 3], d3.interpolateRgb("#30343f", "#f2c94c")).clamp(true);
+    if (metric === "rv") return d3.scaleSequential([0, Math.log(5)], d3.interpolateRgb("#30343f", "#3b82f6")).clamp(true);
+    const lim = metric === "r1d" ? 3 : 8;
+    return d3.scaleLinear([-lim, -lim / 3, 0, lim / 3, lim], ["#f63538", "#8b444e", "#414554", "#35764e", "#30cc5a"]).clamp(true);
+  }
+  function valueFor(d, metric) {
+    if (metric === "rv") return d.rv == null ? 0 : Math.log(Math.max(d.rv, 1));
+    return d[metric];
+  }
+  function legend(metric) {
+    const el = $("#m-legend");
+    const sc = colorFor(metric);
+    let stops;
+    if (metric === "u") stops = [[0, "0"], [1, "1"], [2, "2"], [3, "3+"]];
+    else if (metric === "rv") stops = [[0, "1×"], [Math.log(2), "2×"], [Math.log(3), "3×"], [Math.log(5), "5×+"]];
+    else { const l = metric === "r1d" ? 3 : 8; stops = [-l, -l / 2, 0, l / 2, l].map((v) => [v, (v > 0 ? "+" : "") + v + "%"]); }
+    el.innerHTML = stops.map(([v, t]) => `<span style="background:${sc(v)}">${t}</span>`).join("");
+  }
+
+  // ---------- market map ----------
+  function renderMap() {
+    const s = state.screen;
+    if (!s) return;
+    const n = +$("#m-universe").value;
+    const metric = $("#m-color").value;
+    const outline = $("#m-outline").checked;
+    legend(metric);
+    let rows = s.stocks.filter((d) => d.mc > 0).sort((a, b) => b.mc - a.mc);
+    if (n) rows = rows.slice(0, n);
+    const bySec = d3.group(rows, (d) => d.sec, (d) => d.ind);
+    const root = d3.hierarchy({ name: "US", children: [...bySec].map(([sec, inds]) => ({ name: sec, children: [...inds].map(([ind, kids]) => ({ name: ind, children: kids })) })) })
+      .sum((d) => (d.children ? 0 : d.mc)).sort((a, b) => b.value - a.value);
+    const box = $("#map");
+    const W = box.clientWidth, H = box.clientHeight;
+    d3.treemap().size([W, H]).paddingOuter(1).paddingTop((d) => (d.depth === 1 ? 14 : 0)).paddingInner(1).round(true)(root);
+    const sc = colorFor(metric);
+    const svg = d3.create("svg").attr("width", W).attr("height", H);
+    const secs = root.children || [];
+    svg.append("g").selectAll("text").data(secs).join("text")
+      .attr("x", (d) => d.x0 + 3).attr("y", (d) => d.y0 + 11).attr("font-size", 10).attr("font-weight", 700)
+      .text((d) => (d.x1 - d.x0 > 50 ? d.data.name.toUpperCase() : ""));
+    const leaves = root.leaves();
+    const g = svg.append("g").selectAll("g").data(leaves).join("g").attr("transform", (d) => `translate(${d.x0},${d.y0})`);
+    g.append("rect")
+      .attr("width", (d) => Math.max(0, d.x1 - d.x0)).attr("height", (d) => Math.max(0, d.y1 - d.y0))
+      .attr("fill", (d) => { const v = valueFor(d.data, metric); return v == null ? "#30343f" : sc(v); })
+      .attr("stroke", (d) => (outline && d.data.unusual && d.data.liquid ? "#f2c94c" : "none"))
+      .attr("stroke-width", (d) => (outline && d.data.unusual && d.data.liquid ? 2 : 0))
+      .style("cursor", "pointer")
+      .on("mousemove", (ev, d) => showTip(ev, d.data))
+      .on("mouseleave", hideTip)
+      .on("click", (ev, d) => window.open(quote(d.data.s), "_blank", "noopener"));
+    g.each(function (d) {
+      const w = d.x1 - d.x0, h = d.y1 - d.y0;
+      if (w < 26 || h < 14) return;
+      const fs = Math.max(8, Math.min(22, Math.sqrt(w * h) / 4.2));
+      const t = d3.select(this).append("text").attr("x", w / 2).attr("text-anchor", "middle").attr("font-weight", 700);
+      const showSub = h > fs * 2.3 && w > 38;
+      t.append("tspan").attr("x", w / 2).attr("y", showSub ? h / 2 - fs * 0.1 : h / 2 + fs * 0.35).attr("font-size", fs).text(d.data.s);
+      if (showSub) {
+        const v = metric === "u" ? fmt(d.data.u, 1) : metric === "rv" ? fmt(d.data.rv, 1, "×") : sgn(d.data[metric], 1);
+        t.append("tspan").attr("x", w / 2).attr("y", h / 2 + fs * 0.95).attr("font-size", fs * 0.7).attr("font-weight", 400).text(v);
+      }
+    });
+    box.replaceChildren(svg.node());
+    $("#sectors").innerHTML = s.sectors.map((x) =>
+      `<div class="sector"><span>${esc(x.sector)}</span><span><span class="${cls(x.r1w)}">${sgn(x.r1w)}</span> · ${x.unusualLiquid} unusual</span></div>`).join("");
+  }
+
+  function showTip(ev, d) {
+    const t = $("#tip");
+    t.innerHTML = `<b>${esc(d.s)}</b> ${esc(d.n)}<br><span style="color:var(--muted)">${esc(d.ind)}</span>
+      <div class="row"><span>Price</span><span>$${fmt(d.p, 2)}</span></div>
+      <div class="row"><span>1-day / 5-day</span><span><span class="${cls(d.r1d)}">${sgn(d.r1d)}</span> / <span class="${cls(d.r1w)}">${sgn(d.r1w)}</span></span></div>
+      <div class="row"><span>Move (std devs)</span><span>${fmt(d.z, 1)}</span></div>
+      <div class="row"><span>Rel. volume</span><span>${fmt(d.rv, 1, "×")} (max day ${fmt(d.rvMax, 1, "×")})</span></div>
+      <div class="row"><span>Largest gap</span><span>${sgn(d.gap)}</span></div>
+      <div class="row"><span>Market cap</span><span>${cap(d.mc)}</span></div>
+      <div class="row"><span>Unusual score</span><span>${fmt(d.u, 2)}</span></div>
+      ${d.f.length ? "<div>" + d.f.map((f) => `<span class="chip">${FLAG[f] || f}</span>`).join("") + "</div>" : ""}`;
+    t.hidden = false;
+    const x = Math.min(ev.clientX + 14, window.innerWidth - t.offsetWidth - 8);
+    const y = Math.min(ev.clientY + 14, window.innerHeight - t.offsetHeight - 8);
+    t.style.left = x + "px"; t.style.top = y + "px";
+  }
+  function hideTip() { $("#tip").hidden = true; }
+
+  // ---------- unusual table ----------
+  const COLS = [
+    ["s", "Symbol", "l"], ["n", "Name", "l"], ["sec", "Sector", "l"], ["p", "Price"], ["r1d", "1D"], ["r1w", "5D"],
+    ["z", "σ move"], ["rv", "Rel vol"], ["gap", "Max gap"], ["atr", "Range×"], ["fromHi", "From 52w hi"],
+    ["mc", "Mkt cap"], ["u", "Score"], ["f", "Signals", "l"],
+  ];
+  function renderTable() {
+    const s = state.screen;
+    if (!s) return;
+    const q = $("#u-search").value.trim().toLowerCase();
+    const sec = $("#u-sector").value, flag = $("#u-flag").value, dir = $("#u-dir").value, liquid = $("#u-liquid").checked;
+    let rows = s.stocks.filter((d) => (flag ? d.f.includes(flag) : d.unusual));
+    if (liquid) rows = rows.filter((d) => d.liquid);
+    if (sec) rows = rows.filter((d) => d.sec === sec);
+    if (dir) rows = rows.filter((d) => (dir === "up" ? d.r1w > 0 : d.r1w < 0));
+    if (q) rows = rows.filter((d) => d.s.toLowerCase().includes(q) || (d.n || "").toLowerCase().includes(q));
+    const { key, dir: sd } = state.sort;
+    rows.sort((a, b) => {
+      const x = a[key], y = b[key];
+      if (typeof x === "string" || typeof y === "string") return sd * String(x ?? "").localeCompare(String(y ?? ""));
+      return sd * ((x ?? -Infinity) - (y ?? -Infinity));
+    });
+    $("#u-count").textContent = `${rows.length.toLocaleString()} stocks${rows.length > 400 ? " (showing 400)" : ""}`;
+    const head = "<thead><tr>" + COLS.map(([k, t, a]) => `<th class="${a || ""}" data-k="${k}">${t}${key === k ? (sd < 0 ? " ▾" : " ▴") : ""}</th>`).join("") + "</tr></thead>";
+    const body = rows.slice(0, 400).map((d) => `<tr>
+      <td class="l"><a class="sym" href="${quote(d.s)}" target="_blank" rel="noopener">${esc(d.s)}</a></td>
+      <td class="l name" title="${esc(d.n)}">${esc(d.n)}</td><td class="l">${esc(d.sec)}</td>
+      <td>${fmt(d.p, 2)}</td><td class="${cls(d.r1d)}">${sgn(d.r1d)}</td><td class="${cls(d.r1w)}">${sgn(d.r1w)}</td>
+      <td class="${cls(d.z)}">${fmt(d.z, 1)}</td><td>${fmt(d.rv, 1, "×")}</td><td class="${cls(d.gap)}">${sgn(d.gap)}</td>
+      <td>${fmt(d.atr, 1, "×")}</td><td>${sgn(d.fromHi)}</td><td>${cap(d.mc)}</td><td><b>${fmt(d.u, 2)}</b></td>
+      <td class="l">${d.f.map((f) => `<span class="chip">${FLAG[f] || f}</span>`).join("")}</td></tr>`).join("");
+    const tbl = $("#u-table");
+    tbl.innerHTML = head + "<tbody>" + body + "</tbody>";
+    tbl.querySelectorAll("th").forEach((th) => th.addEventListener("click", () => {
+      const k = th.dataset.k;
+      state.sort = { key: k, dir: state.sort.key === k ? -state.sort.dir : (["s", "n", "sec"].includes(k) ? 1 : -1) };
+      renderTable();
+    }));
+  }
+
+  // ---------- QQQ risk ----------
+  const REGIME_COLOR = { "risk-on": "var(--up)", neutral: "#c5cad3", caution: "var(--accent)", "risk-off": "var(--down)" };
+  function renderRisk() {
+    const r = state.risk;
+    if (!r) { $("#r-gauge").textContent = "Risk data not published yet."; return; }
+    const c = r.composite;
+    $("#r-gauge").innerHTML = `<div style="color:var(--muted)">Composite (−1 bearish … +1 benign)</div>
+      <div class="big" style="color:${REGIME_COLOR[c.regime] || "inherit"}">${c.score > 0 ? "+" : ""}${fmt(c.score, 2)}</div>
+      <div class="regime" style="color:${REGIME_COLOR[c.regime] || "inherit"}">${esc(c.regime)}</div>
+      <div style="color:var(--muted);margin-top:6px">As of ${esc(r.asOf)} · ${Math.round(c.coverage * 100)}% of weight has data</div>`;
+    $("#r-cats").innerHTML = r.categories.map((k) => {
+      const v = k.score;
+      const bar = v == null ? "" : `<i style="left:${v < 0 ? 50 + v * 50 : 50}%;width:${Math.abs(v) * 50}%;background:${v < 0 ? "var(--down)" : "var(--up)"}"></i>`;
+      return `<div class="cat"><div style="display:flex;justify-content:space-between"><span>${esc(k.label)}</span><span>${v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(2)}</span></div><div class="bar">${bar}<i style="left:50%;width:1px;background:#555"></i></div></div>`;
+    }).join("");
+    renderHistory();
+    const k = r.krinsky;
+    $("#r-krinsky").innerHTML = k ? `<h3>Krinsky signal</h3>
+      <div><span class="chip ${k.windowOpen ? "bearish" : "neutral"}">${k.windowOpen ? "Window open" : "No window"}</span>
+      ${k.lastSignal ? "last signal " + esc(k.lastSignal) + (k.windowOpen ? ", open until " + esc(k.windowEnds) : "") : ""}</div>
+      <div style="margin-top:6px">${esc(k.referenceSymbol)} ${fmt(k.referenceClose, 2)} is ${sgn(k.pctAboveReference)} vs the $${esc(k.referenceLevel)} reference level.</div>
+      <div class="fine" style="margin-top:6px">${esc(k.definition)} Since ${esc(k.stats.since)}: ${k.stats.signals} signals; avg 30-day max drawdown afterwards ${fmt(k.stats.avgMaxDrawdown30d)}% vs ${fmt(k.stats.baselineAvgMaxDrawdown30d)}% on all days.</div>` : "<h3>Krinsky signal</h3>Unavailable";
+    const b = r.burryPosture || {};
+    $("#r-burry").innerHTML = `<h3>Burry posture</h3><div><b>${esc(b.stance || "not entered")}</b></div>
+      ${b.ndxPuts ? `<div>NDX puts: ${esc(b.ndxPuts)}</div>` : ""}
+      ${b.keptPuts && b.keptPuts.length ? `<div>Kept puts: ${b.keptPuts.map(esc).join(", ")}</div>` : ""}
+      <div class="fine">As of ${esc(b.asOf || "–")}${b.verified === false ? " · unverified" : ""}</div>`;
+    const note = r.notes && r.notes.latest;
+    $("#r-note").innerHTML = "<h3>Daily note</h3>" + (note ? `<div class="fine">${esc(note.date)}</div><pre id="note-body">Loading…</pre>` : "<div class='fine'>No commentary yet.</div>");
+    if (note) fetch("data/" + note.path).then((x) => x.text()).then((t) => { $("#note-body").textContent = t; }).catch(() => {});
+    const rows = r.indicators.map((i) => `<tr>
+      <td class="l">${esc(r.categories.find((c) => c.id === i.category)?.label || i.category)}</td>
+      <td class="l">${esc(i.label)}</td><td><span class="chip ${i.state}">${i.state}</span></td>
+      <td>${i.value == null ? "–" : typeof i.value === "boolean" ? (i.value ? "yes" : "no") : esc(i.value)}</td>
+      <td>${fmt(i.weight, 2)}</td><td class="note">${esc(i.note || "")}</td><td class="l" style="color:var(--muted)">${esc(i.source || "")}</td></tr>`).join("");
+    $("#r-table").innerHTML = `<thead><tr><th class="l">Category</th><th class="l">Indicator</th><th>State</th><th>Value</th><th>Weight</th><th class="l">Reading</th><th class="l">Source</th></tr></thead><tbody>${rows}</tbody>`;
+    $("#r-disclaimer").textContent = r.disclaimer || "";
+  }
+
+  function renderHistory() {
+    const h = state.hist;
+    const el = $("#r-hist");
+    if (!h || !h.rows.length) { el.textContent = ""; return; }
+    const pts = h.rows.filter((x) => x.composite != null).map((x) => ({ d: new Date(x.date), v: x.composite, b: x.backfilled }));
+    const W = el.clientWidth - 12 || 600, H = 110, m = { l: 28, r: 6, t: 8, b: 18 };
+    const x = d3.scaleTime(d3.extent(pts, (p) => p.d), [m.l, W - m.r]);
+    const y = d3.scaleLinear([-1, 1], [H - m.b, m.t]);
+    const svg = d3.create("svg").attr("width", W).attr("height", H);
+    svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0)).attr("color", "#666");
+    svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4)).attr("color", "#666");
+    svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#444");
+    svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#f2c94c").attr("stroke-width", 1.5)
+      .attr("d", d3.line().x((p) => x(p.d)).y((p) => y(p.v)));
+    svg.append("text").attr("x", m.l + 4).attr("y", m.t + 8).attr("fill", "#8a91a0").attr("font-size", 10)
+      .text("Composite history (earlier points backfilled from price/FRED/EDGAR data only)");
+    el.replaceChildren(svg.node());
+  }
+
+  // ---------- tabs / boot ----------
+  function show() {
+    const tab = (location.hash || "#map").slice(1);
+    document.querySelectorAll(".tab").forEach((s) => (s.hidden = s.id !== "tab-" + tab));
+    document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
+    if (tab === "map") renderMap();
+    if (tab === "risk") renderRisk();
+    if (tab === "unusual") renderTable();
+  }
+
+  async function boot() {
+    const [screen, risk, hist] = await Promise.allSettled([getJSON("data/screener/latest.json"), getJSON("data/latest.json"), getJSON("data/history/indicators.json")]);
+    state.screen = screen.value || null;
+    state.risk = risk.value || null;
+    state.hist = hist.value || null;
+    const s = state.screen;
+    const bits = [];
+    if (s) {
+      bits.push(`Screen: week ${s.window.start} → ${s.window.end}, ${s.screened.toLocaleString()} stocks, ${s.unusualLiquidCount} unusual (liquid)`);
+      [...new Set(s.stocks.map((d) => d.sec))].sort().forEach((x) => $("#u-sector").insertAdjacentHTML("beforeend", `<option>${esc(x)}</option>`));
+      const t = s.thresholds;
+      $("#u-method").textContent = `Each stock's last ${t.windowDays} sessions vs the prior ${t.baselineDays}. Flags: volume (avg ≥ ${t.rvolThreshold}× or any day ≥ ${t.rvolDayThreshold}×), move (≥ ${t.zThreshold} std devs and ≥ ${t.minMovePct}%), gap (≥ ${t.gapThreshold * 100}%), range (ATR ≥ ${t.atrThreshold}×). Score: 1.0 = one threshold hit. Liquid = price ≥ $${t.liquidMinPrice} and avg dollar volume ≥ $${t.liquidMinDollarVolume / 1e6}M. Generated ${s.generatedAt}.`;
+    }
+    if (state.risk) bits.push(`QQQ risk: ${state.risk.asOf}`);
+    $("#stamp").textContent = bits.join(" · ") || "No data yet";
+    ["#m-universe", "#m-color", "#m-outline"].forEach((id) => $(id).addEventListener("change", renderMap));
+    ["#u-search", "#u-sector", "#u-flag", "#u-dir", "#u-liquid"].forEach((id) => $(id).addEventListener("input", renderTable));
+    let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(show, 150); });
+    window.addEventListener("hashchange", show);
+    show();
+  }
+  boot();
+})();

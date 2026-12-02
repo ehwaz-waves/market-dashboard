@@ -1,0 +1,15 @@
+{
+  "_readme": "Hand-entered inputs. The daily Claude task updates this file, then runs `python -m pipeline refresh`. Overrides are used only when the automated value is unavailable and are ignored once older than maxOverrideAgeDays.",
+  "burryPosture": {
+    "stance": "nearly fully long",
+    "ndxPuts": null,
+    "keptPuts": [],
+    "asOf": "2026-12-01",
+    "source": "Seeded from the dashboard plan; not yet verified against Burry's posts.",
+    "verified": false
+  },
+  "naaim": null,
+  "overrides": {},
+  "maxOverrideAgeDays": 10,
+  "usefulLifeChanges": []
+}

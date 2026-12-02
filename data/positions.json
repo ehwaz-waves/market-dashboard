@@ -4,7 +4,7 @@
     { "symbol": "AAPL", "name": "Apple", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "" },
     { "symbol": "COST", "name": "Costco", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "" },
     { "symbol": "WMT", "name": "Walmart", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "" },
-    { "symbol": "PLTR", "name": "Palantir", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "" },
+    { "symbol": "PLTR", "name": "Palantir", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "PLTR is too expensive at 127× earnings, and the AI trade is cooling; I'm wrong if it breaks to new highs or growth re-accelerates." },
     { "symbol": "MET", "name": "MetLife", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "" }
   ]
 }

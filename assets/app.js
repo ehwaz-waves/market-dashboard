@@ -230,10 +230,10 @@
     const pc = state.pc;
     if (!pc) { $("#s-chart").textContent = "Put/call history not published yet."; return; }
     const key = $("#s-series").value, yrs = +$("#s-range").value, showQ = $("#s-qqq").checked;
-    let rows = pc.rows.map((r) => ({ d: new Date(r.date + "T00:00:00"), pc: r[key], vix: r.vix, qqq: r.qqq })).filter((r) => r.pc != null);
+    let rows = pc.rows.map((r) => ({ d: new Date(r.date + "T00:00:00"), pc: r[key], vix: r.vix, qqq: r.qqq })).filter((r) => r.pc > 0);
     rows.forEach((r, i) => { const w = rows.slice(Math.max(0, i - 9), i + 1); r.avg = d3.mean(w, (x) => x.pc); });
     if (yrs) { const cut = new Date(rows[rows.length - 1].d); cut.setFullYear(cut.getFullYear() - yrs); rows = rows.filter((r) => r.d >= cut); }
-    const all = pc.rows.map((r) => r[key]).filter((v) => v != null);
+    const all = pc.rows.map((r) => r[key]).filter((v) => v > 0);
     const sorted10 = []; // percentile bands from full-history 10-day averages
     for (let i = 9; i < all.length; i++) sorted10.push(d3.mean(all.slice(i - 9, i + 1)));
     sorted10.sort(d3.ascending);
@@ -291,10 +291,46 @@
       ${st ? `<div>Stocktwits: <b>${fmt(st.bullShare, 0)}% bullish</b> of ${st.tagged} tagged posts (${st.bullish} bull / ${st.bearish} bear, last ${fmt(st.windowHours, 0)}h of ${st.messages} posts)</div>` : "<div>Stocktwits: no reading</div>"}
       ${qo ? `<div>QQQ options put/call: ${fmt(qo.volumePC, 2)} by volume${qo.openInterestPC != null ? `, ${fmt(qo.openInterestPC, 2)} by open interest` : ""}</div>` : ""}
       <div class="fine" style="margin-top:6px">Recorded daily from Dec 2026 (no free history), so this becomes a chart over time. ${state.sent ? state.sent.rows.length : 0} day(s) so far.</div>`;
+    renderCrowdChart();
     $("#s-stats").innerHTML = `<thead><tr><th class="l">10-day equity put/call</th><th>Range</th><th>Days</th><th>QQQ next 20d (avg)</th><th>% up</th><th>QQQ next 60d (avg)</th><th>% up</th></tr></thead><tbody>` +
-      fs.buckets.map((b) => `<tr${fs.current >= b.range[0] && fs.current <= b.range[1] ? ' style="outline:1px solid #f2c94c"' : ""}><td class="l">${esc(b.label)}</td><td>${fmt(b.range[0], 2)}–${fmt(b.range[1], 2)}</td><td>${b.days}</td>
+      fs.buckets.map((b, i) => `<tr${fs.current >= b.range[0] && (i === 4 ? fs.current <= b.range[1] : fs.current < b.range[1]) ? ' class="today"' : ""}><td class="l">${esc(b.label)}</td><td>${fmt(b.range[0], 2)}–${fmt(b.range[1], 2)}</td><td>${b.days}</td>
         <td class="${cls(b.avg20d)}">${sgn(b.avg20d)}</td><td>${fmt(b.pctPositive20d, 0)}%</td><td class="${cls(b.avg60d)}">${sgn(b.avg60d)}</td><td>${fmt(b.pctPositive60d, 0)}%</td></tr>`).join("") + "</tbody>";
-    $("#s-caveat").textContent = `${fs.basis}, since ${fs.since}. Outlined row = today. ${fs.caveat}`;
+    $("#s-caveat").textContent = `${fs.basis}, since ${fs.since}. Highlighted row = today. ${fs.caveat}`;
+  }
+
+  // Stocktwits bull share (left, %) and QQQ options put/call (right), one point per recorded day.
+  function renderCrowdChart() {
+    const box = $("#s-crowd-chart");
+    const rows = (state.sent ? state.sent.rows : []).map((r) => ({
+      d: new Date(r.date + "T00:00:00"),
+      bull: r.stocktwits ? r.stocktwits.bullShare : null,
+      qpc: r.qqqOptions ? r.qqqOptions.volumePC : null,
+    }));
+    if (!rows.length) { box.textContent = "No crowd readings recorded yet."; return; }
+    const W = box.clientWidth - 12, H = 220, m = { l: 44, r: 44, t: 24, b: 26 };
+    let [d0, d1] = d3.extent(rows, (r) => r.d);
+    if (+d0 === +d1) { d0 = d3.timeDay.offset(d0, -7); d1 = d3.timeDay.offset(d1, 7); }
+    const x = d3.scaleTime([d0, d1], [m.l, W - m.r]);
+    const yB = d3.scaleLinear([0, 100], [H - m.b, m.t]);
+    const yQ = d3.scaleLinear([0, Math.max(2, d3.max(rows, (r) => r.qpc || 0) * 1.1)], [H - m.b, m.t]).nice();
+    const svg = d3.create("svg").attr("width", W).attr("height", H);
+    svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", yB(50)).attr("y2", yB(50)).attr("stroke", "#444").attr("stroke-dasharray", "3 3");
+    svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(8, W / 90)).tickSizeOuter(0)).attr("color", "#666");
+    svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(yB).ticks(5).tickFormat((v) => v + "%")).attr("color", "#a78bfa");
+    svg.append("g").attr("transform", `translate(${W - m.r},0)`).call(d3.axisRight(yQ).ticks(5)).attr("color", "#34d399");
+    const series = [["bull", yB, "#a78bfa"], ["qpc", yQ, "#34d399"]];
+    for (const [k, y, c] of series) {
+      const pts = rows.filter((r) => r[k] != null);
+      svg.append("path").datum(pts).attr("fill", "none").attr("stroke", c).attr("stroke-width", 1.8)
+        .attr("d", d3.line().x((r) => x(r.d)).y((r) => y(r[k])));
+      svg.append("g").selectAll("circle").data(pts).join("circle").attr("cx", (r) => x(r.d)).attr("cy", (r) => y(r[k])).attr("r", 3.5).attr("fill", c)
+        .append("title").text((r) => `${r.d.toISOString().slice(0, 10)}: ${k === "bull" ? fmt(r.bull, 0) + "% bullish (Stocktwits)" : "QQQ put/call " + fmt(r.qpc, 2)}`);
+    }
+    svg.append("text").attr("x", m.l + 6).attr("y", 14).attr("fill", "#8a91a0").attr("font-size", 11)
+      .text(`QQQ crowd, recorded daily since ${rows[0].d.toISOString().slice(0, 10)} (${rows.length} day${rows.length > 1 ? "s" : ""})`);
+    svg.append("text").attr("x", W - m.r - 4).attr("y", 14).attr("text-anchor", "end").attr("font-size", 11)
+      .html(`<tspan fill="#a78bfa">● Stocktwits % bullish (left)</tspan>  <tspan fill="#34d399">● QQQ options put/call (right)</tspan>`);
+    box.replaceChildren(svg.node());
   }
 
   // ---------- tabs / boot ----------

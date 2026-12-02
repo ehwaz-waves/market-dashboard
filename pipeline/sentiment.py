@@ -39,8 +39,9 @@ def _cboe_day(day: dt.date):
     row = {}
     for x in j.get("ratios", []):
         k = NAMES.get(str(x.get("name", "")).upper())
-        if k:
-            row[k] = sources._num(x.get("value"))
+        v = sources._num(x.get("value"))
+        if k and v:  # CBOE occasionally publishes 0 for a bad day; treat as missing
+            row[k] = v
     return day, row or None
 
 

@@ -35,6 +35,7 @@ select, input[type=search] { background: var(--panel); color: var(--text); borde
 .chartbox { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px; position: relative; }
 .chartbox svg { display: block; }
 .legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin: 0 4px 0 10px; }
+tr.today td { background: rgba(242,201,76,.12); }
 td.why { white-space: normal; min-width: 280px; color: #e8d9a8; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }

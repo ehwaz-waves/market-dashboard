@@ -584,6 +584,7 @@
       })
       .on("mouseleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
     box.replaceChildren(svg.node());
+    renderExitPlans(p, color);
     renderShortSentiment(p, color);
 
     $("#p-table").innerHTML = `<thead><tr><th class="l">Symbol</th><th>Entry</th><th>Price</th><th>Today</th><th>P&amp;L</th><th>Volume vs 50d</th>
@@ -605,6 +606,68 @@
     $("#p-news").innerHTML = p.positions.map((r) => `<div class="panel" style="border-top:3px solid ${color[r.symbol]}"><h3>${esc(r.symbol)} news</h3>
       ${r.news && r.news.length ? "<ul>" + r.news.map((n) => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a> <span style="color:var(--muted)">${esc(n.date || "")} · ${esc(n.publisher || "")}</span></li>`).join("") + "</ul>" : "<div class='fine'>No news.</div>"}</div>`).join("");
     $("#p-fine").textContent = `P&L is measured from the entry price; positive = the short is profitable. * Entry = close on the entry date (edit data/positions.json to use your real fill prices and share counts). Chart is hourly; the summary uses the latest close. Updated ${p.generatedAt}. Information, not financial advice.`;
+  }
+
+  // Exit-plan cards: status, key levels, price chart with entry/stop/50-day/200-day/52-week high, checklist.
+  function renderExitPlans(p, color) {
+    const el = $("#p-exit");
+    const order = { "exit signal": 0, "under pressure": 1, holding: 2 };
+    const rows = p.positions.filter((r) => r.exit).sort((a, b) => (order[a.exit.status] - order[b.exit.status]) || (a.pnlPct - b.pnlPct));
+    if (!rows.length) { el.innerHTML = "<div class='fine'>No exit-plan data yet.</div>"; return; }
+    const icon = { ok: "✅", warn: "⚠️", fail: "⛔", info: "ℹ️" };
+    const stCls = { holding: "holding", "under pressure": "pressure", "exit signal": "exit" };
+    el.innerHTML = rows.map((r) => {
+      const e = r.exit, L = e.levels;
+      return `<div class="exit-card" style="border-top:3px solid ${color[r.symbol]}">
+        <div class="hdr"><span><b style="font-size:15px">${esc(r.symbol)}</b> short <span class="${r.pnlPct >= 0 ? "pos" : "neg"}">${sgn(r.pnlPct, 2)}</span></span>
+          <span class="st ${stCls[e.status]}">${esc(e.status)}</span></div>
+        <div class="lv"><span>Price <b>$${fmt(L.last, 2)}</b></span><span>Entry <b>$${fmt(L.entry, 2)}</b></span>
+          <span>Stop <b style="color:#ff8a8d">$${fmt(L.stop, 2)}</b> (${sgn((L.stop / L.last - 1) * 100)} away)</span>
+          <span>50-day <b>$${fmt(L.ma50, 2)}</b></span><span>200-day <b>$${fmt(L.ma200, 2)}</b></span><span>52-wk high <b>$${fmt(L.high52, 2)}</b></span>
+          <span>Normal daily move <b>$${fmt(e.atr, 2)}</b> (${fmt(e.atrPct, 1)}%)</span></div>
+        <div class="exit-chart" data-sym="${esc(r.symbol)}"></div>
+        <ul class="checks">${e.checks.map((c) => `<li><span>${icon[c.status] || ""}</span><span class="nm">${esc(c.name)}</span><span>${esc(c.detail)}</span></li>`).join("")}</ul>
+        <div class="thesis">${e.thesis ? "<b>Your thesis:</b> " + esc(e.thesis) : "No thesis written yet: add one sentence (why you're short, and what would prove you wrong) to data/positions.json."}</div>
+        <div class="fine">Stop: ${esc(e.stopSource)}.</div></div>`;
+    }).join("");
+    el.querySelectorAll(".exit-chart").forEach((box) => {
+      const r = rows.find((x) => x.symbol === box.dataset.sym), e = r.exit, L = e.levels;
+      const pts = e.chart.map(([d, c, m50, m200]) => ({ d: new Date(d + "T12:00:00"), date: d, c, m50, m200 }));
+      const W = box.clientWidth || 340, H = 150, m = { l: 44, r: 60, t: 6, b: 18 };
+      const lvls = [["Stop", L.stop, "#ff8a8d", "5 3"], ["Entry", L.entry, "#60a5fa", "2 2"], ["52-wk high", L.high52, "#f2c94c", "1 3"]];
+      const vals = pts.flatMap((p0) => [p0.c, p0.m50, p0.m200]).concat(lvls.map((l) => l[1])).filter((v) => v != null);
+      const x = d3.scaleTime(d3.extent(pts, (p0) => p0.d), [m.l, W - m.r]);
+      const y = d3.scaleLinear(d3.extent(vals), [H - m.b, m.t]).nice();
+      const svg = d3.create("svg").attr("width", W).attr("height", H);
+      svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(4).tickSizeOuter(0)).attr("color", "#666");
+      svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => "$" + v)).attr("color", "#666");
+      const placed = lvls.filter((l) => l[1] != null).map((l) => ({ l, ly: y(l[1]) + 3 })).sort((a, b) => a.ly - b.ly);
+      for (let k = 1; k < placed.length; k++) if (placed[k].ly - placed[k - 1].ly < 11) placed[k].ly = placed[k - 1].ly + 11;
+      for (const { l: [label, v, col, dash], ly } of placed) {
+        svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", col).attr("stroke-dasharray", dash);
+        svg.append("text").attr("x", W - m.r + 4).attr("y", ly).attr("fill", col).attr("font-size", 10).text(label);
+      }
+      const ln = (k) => d3.line().defined((p0) => p0[k] != null).x((p0) => x(p0.d)).y((p0) => y(p0[k]));
+      svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#9ca3af").attr("stroke-width", 1).attr("d", ln("m200"));
+      svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#fb923c").attr("stroke-width", 1.2).attr("d", ln("m50"));
+      svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", 1.5).attr("d", ln("c"));
+      const cross = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#888").attr("visibility", "hidden");
+      svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
+        .on("mousemove", (ev) => {
+          const p0 = pts[d3.bisector((q) => q.d).center(pts, x.invert(d3.pointer(ev)[0]))];
+          cross.attr("x1", x(p0.d)).attr("x2", x(p0.d)).attr("visibility", "visible");
+          const t = $("#tip");
+          t.innerHTML = `<b>${esc(r.symbol)} ${p0.date}</b>
+            <div class="row"><span><i class="sw" style="background:#fff"></i>Close</span><span>$${fmt(p0.c, 2)}</span></div>
+            <div class="row"><span><i class="sw" style="background:#fb923c"></i>50-day</span><span>$${fmt(p0.m50, 2)}</span></div>
+            <div class="row"><span><i class="sw" style="background:#9ca3af"></i>200-day</span><span>$${fmt(p0.m200, 2)}</span></div>`;
+          t.hidden = false;
+          t.style.left = Math.min(ev.clientX + 14, window.innerWidth - t.offsetWidth - 8) + "px";
+          t.style.top = ev.clientY + 14 + "px";
+        })
+        .on("mouseleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
+      box.replaceChildren(svg.node());
+    });
   }
 
   // Per-ticker Stocktwits % bullish by day, plus the blended line. Legend chips toggle tickers.

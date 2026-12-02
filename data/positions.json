@@ -1,10 +1,10 @@
 {
-  "_readme": "Your short positions. entryPrice null = use the close on entryDate. Fill in your actual fill price to make P&L exact. shares is optional; without it every position is weighted equally.",
+  "_readme": "Your short positions. entryPrice null = use the close on entryDate; put your real fill price to make P&L exact. shares is optional (without it every position is weighted equally). stopPrice: your own exit level (null = automatic stop of 2.5x the stock's average daily range above the lowest close since entry). thesis: one sentence on why you're short and what would prove you wrong; it's shown on the Exit plan card.",
   "positions": [
-    { "symbol": "AAPL", "name": "Apple", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null },
-    { "symbol": "COST", "name": "Costco", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null },
-    { "symbol": "WMT", "name": "Walmart", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null },
-    { "symbol": "PLTR", "name": "Palantir", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null },
-    { "symbol": "MET", "name": "MetLife", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null }
+    { "symbol": "AAPL", "name": "Apple", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "" },
+    { "symbol": "COST", "name": "Costco", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "" },
+    { "symbol": "WMT", "name": "Walmart", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "" },
+    { "symbol": "PLTR", "name": "Palantir", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "" },
+    { "symbol": "MET", "name": "MetLife", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "" }
   ]
 }

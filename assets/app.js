@@ -225,6 +225,78 @@
     el.replaceChildren(svg.node());
   }
 
+  // ---------- options & sentiment ----------
+  function renderSentiment() {
+    const pc = state.pc;
+    if (!pc) { $("#s-chart").textContent = "Put/call history not published yet."; return; }
+    const key = $("#s-series").value, yrs = +$("#s-range").value, showQ = $("#s-qqq").checked;
+    let rows = pc.rows.map((r) => ({ d: new Date(r.date + "T00:00:00"), pc: r[key], vix: r.vix, qqq: r.qqq })).filter((r) => r.pc != null);
+    rows.forEach((r, i) => { const w = rows.slice(Math.max(0, i - 9), i + 1); r.avg = d3.mean(w, (x) => x.pc); });
+    if (yrs) { const cut = new Date(rows[rows.length - 1].d); cut.setFullYear(cut.getFullYear() - yrs); rows = rows.filter((r) => r.d >= cut); }
+    const all = pc.rows.map((r) => r[key]).filter((v) => v != null);
+    const sorted10 = []; // percentile bands from full-history 10-day averages
+    for (let i = 9; i < all.length; i++) sorted10.push(d3.mean(all.slice(i - 9, i + 1)));
+    sorted10.sort(d3.ascending);
+    const p20 = d3.quantileSorted(sorted10, 0.2), p80 = d3.quantileSorted(sorted10, 0.8);
+
+    const box = $("#s-chart");
+    const W = box.clientWidth - 12, H = Math.max(320, Math.min(480, W * 0.42)), m = { l: 44, r: 44, t: 14, b: 26 };
+    const x = d3.scaleTime(d3.extent(rows, (r) => r.d), [m.l, W - m.r]);
+    const yP = d3.scaleLinear([d3.min(rows, (r) => r.pc) * 0.95, d3.max(rows, (r) => r.pc) * 1.02], [H - m.b, m.t]).nice();
+    const yV = d3.scaleLinear([0, d3.max(rows, (r) => r.vix || 0) * 1.05], [H - m.b, m.t]).nice();
+    const yQ = d3.scaleLinear(d3.extent(rows, (r) => r.qqq), [H - m.b, m.t]).nice();
+    const svg = d3.create("svg").attr("width", W).attr("height", H);
+    const band = (lo, hi, color) => svg.append("rect").attr("x", m.l).attr("width", W - m.l - m.r)
+      .attr("y", yP(Math.min(hi, yP.domain()[1]))).attr("height", Math.max(0, yP(Math.max(lo, yP.domain()[0])) - yP(Math.min(hi, yP.domain()[1])))).attr("fill", color);
+    band(p80, 99, "rgba(47,166,90,.10)");
+    band(-1, p20, "rgba(229,72,77,.10)");
+    svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W / 90).tickSizeOuter(0)).attr("color", "#666");
+    svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(yP).ticks(6)).attr("color", "#f2c94c");
+    svg.append("g").attr("transform", `translate(${W - m.r},0)`).call(d3.axisRight(yV).ticks(6)).attr("color", "#60a5fa");
+    const line = (f, y) => d3.line().defined((r) => f(r) != null).x((r) => x(r.d)).y((r) => y(f(r)));
+    if (showQ) svg.append("path").datum(rows).attr("fill", "none").attr("stroke", "#9ca3af").attr("stroke-width", 1.2).attr("stroke-dasharray", "3 2").attr("d", line((r) => r.qqq, yQ));
+    svg.append("path").datum(rows).attr("fill", "none").attr("stroke", "rgba(242,201,76,.25)").attr("d", line((r) => r.pc, yP));
+    svg.append("path").datum(rows).attr("fill", "none").attr("stroke", "#60a5fa").attr("stroke-width", 1.3).attr("d", line((r) => r.vix, yV));
+    svg.append("path").datum(rows).attr("fill", "none").attr("stroke", "#f2c94c").attr("stroke-width", 2).attr("d", line((r) => r.avg, yP));
+    svg.append("text").attr("x", m.l + 6).attr("y", yP(p80) - 4).attr("fill", "#6fdc95").attr("font-size", 10).text(`Fear zone (top 20%, ≥ ${p80.toFixed(2)})`);
+    svg.append("text").attr("x", m.l + 6).attr("y", yP(p20) + 12).attr("fill", "#ff8a8d").attr("font-size", 10).text(`Greed zone (bottom 20%, ≤ ${p20.toFixed(2)})`);
+    const cross = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#888").attr("visibility", "hidden");
+    const bis = d3.bisector((r) => r.d).center;
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
+      .on("mousemove", (ev) => {
+        const r = rows[bis(rows, x.invert(d3.pointer(ev)[0]))];
+        cross.attr("x1", x(r.d)).attr("x2", x(r.d)).attr("visibility", "visible");
+        const t = $("#tip");
+        t.innerHTML = `<b>${r.d.toISOString().slice(0, 10)}</b>
+          <div class="row"><span>Put/call (day)</span><span>${fmt(r.pc, 2)}</span></div>
+          <div class="row"><span>Put/call (10-day avg)</span><span>${fmt(r.avg, 2)}</span></div>
+          <div class="row"><span>VIX</span><span>${fmt(r.vix, 1)}</span></div>
+          <div class="row"><span>QQQ</span><span>$${fmt(r.qqq, 2)}</span></div>`;
+        t.hidden = false;
+        t.style.left = Math.min(ev.clientX + 14, window.innerWidth - t.offsetWidth - 8) + "px";
+        t.style.top = ev.clientY + 14 + "px";
+      })
+      .on("mouseleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
+    box.replaceChildren(svg.node());
+    $("#s-legend").innerHTML = `<i style="background:#f2c94c"></i>Put/call 10-day avg<i style="background:rgba(242,201,76,.35)"></i>daily<i style="background:#60a5fa"></i>VIX (right axis)${showQ ? '<i style="background:#9ca3af"></i>QQQ' : ""}`;
+
+    const fs = pc.forwardStats, last = pc.rows[pc.rows.length - 1];
+    $("#s-now").innerHTML = `<h3>Now (${esc(last.date)})</h3>
+      <div>Equity put/call ${fmt(last.equity, 2)} · 10-day avg <b>${fmt(fs.current, 2)}</b> (${fmt(fs.currentPercentile, 0)}th percentile since 2019)</div>
+      <div>Total ${fmt(last.total, 2)} · Index ${fmt(last.index, 2)} · VIX ${fmt(last.vix, 1)}</div>
+      <div class="fine" style="margin-top:6px">High put/call = traders buying protection (fear). Historically that has been contrarian-bullish; very low readings (greed) are the classic warning.</div>`;
+    const sn = state.sent && state.sent.rows.length ? state.sent.rows[state.sent.rows.length - 1] : null;
+    const st = sn && sn.stocktwits, qo = sn && sn.qqqOptions;
+    $("#s-crowd").innerHTML = `<h3>QQQ crowd (${sn ? esc(sn.date) : "–"})</h3>
+      ${st ? `<div>Stocktwits: <b>${fmt(st.bullShare, 0)}% bullish</b> of ${st.tagged} tagged posts (${st.bullish} bull / ${st.bearish} bear, last ${fmt(st.windowHours, 0)}h of ${st.messages} posts)</div>` : "<div>Stocktwits: no reading</div>"}
+      ${qo ? `<div>QQQ options put/call: ${fmt(qo.volumePC, 2)} by volume${qo.openInterestPC != null ? `, ${fmt(qo.openInterestPC, 2)} by open interest` : ""}</div>` : ""}
+      <div class="fine" style="margin-top:6px">Recorded daily from Dec 2026 (no free history), so this becomes a chart over time. ${state.sent ? state.sent.rows.length : 0} day(s) so far.</div>`;
+    $("#s-stats").innerHTML = `<thead><tr><th class="l">10-day equity put/call</th><th>Range</th><th>Days</th><th>QQQ next 20d (avg)</th><th>% up</th><th>QQQ next 60d (avg)</th><th>% up</th></tr></thead><tbody>` +
+      fs.buckets.map((b) => `<tr${fs.current >= b.range[0] && fs.current <= b.range[1] ? ' style="outline:1px solid #f2c94c"' : ""}><td class="l">${esc(b.label)}</td><td>${fmt(b.range[0], 2)}–${fmt(b.range[1], 2)}</td><td>${b.days}</td>
+        <td class="${cls(b.avg20d)}">${sgn(b.avg20d)}</td><td>${fmt(b.pctPositive20d, 0)}%</td><td class="${cls(b.avg60d)}">${sgn(b.avg60d)}</td><td>${fmt(b.pctPositive60d, 0)}%</td></tr>`).join("") + "</tbody>";
+    $("#s-caveat").textContent = `${fs.basis}, since ${fs.since}. Outlined row = today. ${fs.caveat}`;
+  }
+
   // ---------- tabs / boot ----------
   function show() {
     const tab = (location.hash || "#map").slice(1);
@@ -233,10 +305,15 @@
     if (tab === "map") renderMap();
     if (tab === "risk") renderRisk();
     if (tab === "unusual") renderTable();
+    if (tab === "sentiment") renderSentiment();
   }
 
   async function boot() {
-    const [screen, risk, hist] = await Promise.allSettled([getJSON("data/screener/latest.json"), getJSON("data/latest.json"), getJSON("data/history/indicators.json")]);
+    const [screen, risk, hist, pc, sent] = await Promise.allSettled([getJSON("data/screener/latest.json"), getJSON("data/latest.json"),
+      getJSON("data/history/indicators.json"), getJSON("data/history/putcall.json"), getJSON("data/history/sentiment.json")]);
+    state.pc = pc.value || null;
+    state.sent = sent.value || null;
+    ["#s-range", "#s-series", "#s-qqq"].forEach((id) => $(id).addEventListener("change", renderSentiment));
     state.screen = screen.value || null;
     state.risk = risk.value || null;
     state.hist = hist.value || null;

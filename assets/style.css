@@ -32,6 +32,9 @@ select, input[type=search] { background: var(--panel); color: var(--text); borde
 .sectors { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; margin-top: 10px; }
 .sector { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; display: flex; justify-content: space-between; gap: 8px; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .sector:hover { border-color: var(--accent); }
+.chartbox { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px; position: relative; }
+.chartbox svg { display: block; }
+.legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin: 0 4px 0 10px; }
 td.why { white-space: normal; min-width: 280px; color: #e8d9a8; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }

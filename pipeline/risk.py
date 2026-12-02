@@ -842,6 +842,11 @@ def run(backfill_days=0, force=False):
             extra.append(publish.history_row(snap, backfilled=True))
     latest = publish.publish(auto, extra_history=extra)
     write_price_history(d, cfg)
+    try:
+        from . import sentiment
+        sentiment.run(common.iso(asof))
+    except Exception as e:  # noqa: BLE001 - never block the risk publish
+        log(f"sentiment update failed: {type(e).__name__}: {e}")
     comp = latest["composite"]
     log(f"{latest['asOf']}: composite {comp['score']} ({comp['regime']}), coverage {comp['coverage']:.0%}")
     for i in latest["indicators"]:

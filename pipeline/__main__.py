@@ -21,6 +21,7 @@ def main(argv=None):
     s.add_argument("--force", action="store_true")
     s.add_argument("--limit", type=int, default=0, help="screen only the first N symbols (testing)")
     sub.add_parser("refresh", help="re-apply manual inputs and rebuild the notes index")
+    sub.add_parser("sentiment", help="put/call history, VIX, Stocktwits and QQQ options snapshot")
     a = p.parse_args(argv)
 
     if a.cmd == "risk":
@@ -29,6 +30,9 @@ def main(argv=None):
     elif a.cmd == "screen":
         from . import screener
         screener.run(force=a.force, limit=a.limit)
+    elif a.cmd == "sentiment":
+        from . import sentiment
+        sentiment.run()
     elif a.cmd == "refresh":
         from . import publish
         latest = publish.publish()

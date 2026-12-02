@@ -268,10 +268,10 @@
         cross.attr("x1", x(r.d)).attr("x2", x(r.d)).attr("visibility", "visible");
         const t = $("#tip");
         t.innerHTML = `<b>${r.d.toISOString().slice(0, 10)}</b>
-          <div class="row"><span>Put/call (day)</span><span>${fmt(r.pc, 2)}</span></div>
-          <div class="row"><span>Put/call (10-day avg)</span><span>${fmt(r.avg, 2)}</span></div>
-          <div class="row"><span>VIX</span><span>${fmt(r.vix, 1)}</span></div>
-          <div class="row"><span>QQQ</span><span>$${fmt(r.qqq, 2)}</span></div>`;
+          <div class="row"><span><i class="sw" style="background:#f2c94c"></i>Put/call (10-day avg)</span><span>${fmt(r.avg, 2)}</span></div>
+          <div class="row"><span><i class="sw" style="background:rgba(242,201,76,.4)"></i>Put/call (day)</span><span>${fmt(r.pc, 2)}</span></div>
+          <div class="row"><span><i class="sw" style="background:#60a5fa"></i>VIX</span><span>${fmt(r.vix, 1)}</span></div>
+          <div class="row"><span><i class="sw dash"></i>QQQ${showQ ? "" : " (line hidden)"}</span><span>$${fmt(r.qqq, 2)}</span></div>`;
         t.hidden = false;
         t.style.left = Math.min(ev.clientX + 14, window.innerWidth - t.offsetWidth - 8) + "px";
         t.style.top = ev.clientY + 14 + "px";

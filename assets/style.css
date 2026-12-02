@@ -30,7 +30,9 @@ select, input[type=search] { background: var(--panel); color: var(--text); borde
 .map svg { display: block; }
 .map text { pointer-events: none; fill: #fff; }
 .sectors { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; margin-top: 10px; }
-.sector { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; display: flex; justify-content: space-between; gap: 8px; }
+.sector { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; display: flex; justify-content: space-between; gap: 8px; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.sector:hover { border-color: var(--accent); }
+td.why { white-space: normal; min-width: 280px; color: #e8d9a8; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }

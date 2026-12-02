@@ -12,6 +12,20 @@
   const quote = (s) => `https://finance.yahoo.com/quote/${encodeURIComponent(s)}`;
   const FLAG = { volume: "Volume", move: "Move", gap: "Gap", range: "Range", high52: "52w high", low52: "52w low", sma200up: "↑200d", sma200down: "↓200d" };
 
+  // Plain-English reasons a stock was flagged.
+  function why(d) {
+    const out = [];
+    if (d.f.includes("volume")) out.push(d.rv >= 3 ? `Volume ${fmt(d.rv, 1)}× normal all week` : `One day traded ${fmt(d.rvMax, 1)}× normal volume`);
+    if (d.f.includes("move")) out.push(`${sgn(d.r1w)} in 5 days (${fmt(Math.abs(d.z), 1)}σ, rare for this stock)`);
+    if (d.f.includes("gap")) out.push(`Gapped ${sgn(d.gap)} at an open`);
+    if (d.f.includes("range")) out.push(`Daily ranges ${fmt(d.atr, 1)}× wider than usual`);
+    if (d.f.includes("high52")) out.push("New 52-week high");
+    if (d.f.includes("low52")) out.push("New 52-week low");
+    if (d.f.includes("sma200up")) out.push("Crossed above its 200-day average");
+    if (d.f.includes("sma200down")) out.push("Fell below its 200-day average");
+    return out.join(" · ");
+  }
+
   async function getJSON(path) {
     const r = await fetch(path, { cache: "no-cache" });
     if (!r.ok) throw new Error(path + " " + r.status);
@@ -86,7 +100,12 @@
     });
     box.replaceChildren(svg.node());
     $("#sectors").innerHTML = s.sectors.map((x) =>
-      `<div class="sector"><span>${esc(x.sector)}</span><span><span class="${cls(x.r1w)}">${sgn(x.r1w)}</span> · ${x.unusualLiquid} unusual</span></div>`).join("");
+      `<button type="button" class="sector" data-sector="${esc(x.sector)}" title="Show this sector's unusual stocks"><span>${esc(x.sector)}</span><span><span class="${cls(x.r1w)}">${sgn(x.r1w)}</span> · ${x.unusualLiquid} unusual ›</span></button>`).join("");
+    $("#sectors").querySelectorAll(".sector").forEach((b) => b.addEventListener("click", () => {
+      $("#u-sector").value = b.dataset.sector;
+      $("#u-flag").value = ""; $("#u-dir").value = ""; $("#u-search").value = ""; $("#u-liquid").checked = true;
+      location.hash = "#unusual";
+    }));
   }
 
   function showTip(ev, d) {
@@ -99,7 +118,8 @@
       <div class="row"><span>Largest gap</span><span>${sgn(d.gap)}</span></div>
       <div class="row"><span>Market cap</span><span>${cap(d.mc)}</span></div>
       <div class="row"><span>Unusual score</span><span>${fmt(d.u, 2)}</span></div>
-      ${d.f.length ? "<div>" + d.f.map((f) => `<span class="chip">${FLAG[f] || f}</span>`).join("") + "</div>" : ""}`;
+      ${d.f.length ? `<div style="margin-top:6px;color:var(--accent)">${esc(why(d)).replace(/ · /g, "<br>")}</div>` : ""}
+      <div style="margin-top:4px;color:var(--muted)">Click to open the quote</div>`;
     t.hidden = false;
     const x = Math.min(ev.clientX + 14, window.innerWidth - t.offsetWidth - 8);
     const y = Math.min(ev.clientY + 14, window.innerHeight - t.offsetHeight - 8);
@@ -111,7 +131,7 @@
   const COLS = [
     ["s", "Symbol", "l"], ["n", "Name", "l"], ["sec", "Sector", "l"], ["p", "Price"], ["r1d", "1D"], ["r1w", "5D"],
     ["z", "σ move"], ["rv", "Rel vol"], ["gap", "Max gap"], ["atr", "Range×"], ["fromHi", "From 52w hi"],
-    ["mc", "Mkt cap"], ["u", "Score"], ["f", "Signals", "l"],
+    ["mc", "Mkt cap"], ["u", "Score"], ["f", "Why it's unusual", "l"],
   ];
   function renderTable() {
     const s = state.screen;
@@ -137,7 +157,7 @@
       <td>${fmt(d.p, 2)}</td><td class="${cls(d.r1d)}">${sgn(d.r1d)}</td><td class="${cls(d.r1w)}">${sgn(d.r1w)}</td>
       <td class="${cls(d.z)}">${fmt(d.z, 1)}</td><td>${fmt(d.rv, 1, "×")}</td><td class="${cls(d.gap)}">${sgn(d.gap)}</td>
       <td>${fmt(d.atr, 1, "×")}</td><td>${sgn(d.fromHi)}</td><td>${cap(d.mc)}</td><td><b>${fmt(d.u, 2)}</b></td>
-      <td class="l">${d.f.map((f) => `<span class="chip">${FLAG[f] || f}</span>`).join("")}</td></tr>`).join("");
+      <td class="l why">${esc(why(d)) || "–"}</td></tr>`).join("");
     const tbl = $("#u-table");
     tbl.innerHTML = head + "<tbody>" + body + "</tbody>";
     tbl.querySelectorAll("th").forEach((th) => th.addEventListener("click", () => {

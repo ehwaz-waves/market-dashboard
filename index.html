@@ -148,7 +148,7 @@
     <div class="cards" id="p-cards"></div>
     <div class="chartbox" id="p-chart"></div>
     <h2 class="sec">Exit plan: is each short still working?</h2>
-    <p class="fine">Two hard rules: exit if the stock <b>closes above your stop</b> or <b>makes a new 52-week high</b>. Everything else is a warning (⚠) or context (ℹ). "Warning signs" = 2+ warnings. The status describes the exit rules, not profit: a losing short can still show "No exit signal". Set your own stop and one-sentence thesis in data/positions.json; otherwise the stop is 2.5× the stock's average daily range above its lowest close since entry, and it trails down as the short works.</p>
+    <p class="fine">Two hard rules: exit if the stock <b>closes above your stop</b> or <b>makes a new 52-week high</b>. Everything else is a warning (⚠) or context (ℹ). "Warning signs" = 2+ warnings, or any warning while the short is losing money. The status describes the exit rules, not profit: a losing short can still show "No exit signal". Set your own stop and one-sentence thesis in data/positions.json; otherwise the stop is 2.5× the stock's average daily range above its lowest close since entry, and it trails down as the short works.</p>
     <div class="exit-grid" id="p-exit"></div>
     <div class="controls" style="margin:12px 0 6px"><b>Stocktwits sentiment trend</b> <span class="fine">% of tagged posts that are bullish, per day. Click a ticker to show/hide it.</span><div class="legend" id="p-sent-legend"></div></div>
     <div class="chartbox" id="p-sent"></div>
@@ -163,6 +163,6 @@
 
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="assets/app.js?v=22"></script>
+<script src="assets/app.js?v=23"></script>
 </body>
 </html>

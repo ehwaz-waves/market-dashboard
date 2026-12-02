@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T09:32:57Z",
+  "generatedAt": "2026-12-02T09:35:29Z",
   "asOf": "2026-12-01",
   "weighting": "equal weight",
   "portfolio": {
@@ -502,6 +502,7 @@
         "status": "under pressure",
         "fails": 0,
         "warns": 2,
+        "lossBudgetUsedPct": 0.0,
         "stop": 369.82,
         "stopSource": "automatic: 2.5x the average daily range above the lowest close since entry",
         "atr": 7.45,
@@ -521,6 +522,16 @@
             "name": "Stop level",
             "status": "ok",
             "detail": "$18.63 below the $369.82 stop (2.5 normal days' moves)"
+          },
+          {
+            "name": "Loss budget",
+            "status": "ok",
+            "detail": "In profit; stopping out at $369.82 would cost 3.2% from entry"
+          },
+          {
+            "name": "Recent move against you",
+            "status": "info",
+            "detail": "-0.8% last day, +0.6% over 5 days (normal day about 2.1%)"
           },
           {
             "name": "New 52-week high",
@@ -1445,6 +1456,7 @@
         "status": "under pressure",
         "fails": 0,
         "warns": 3,
+        "lossBudgetUsedPct": 0.0,
         "stop": 1120.21,
         "stopSource": "automatic: 2.5x the average daily range above the lowest close since entry",
         "atr": 17.26,
@@ -1464,6 +1476,16 @@
             "name": "Stop level",
             "status": "ok",
             "detail": "$43.15 below the $1120.21 stop (2.5 normal days' moves)"
+          },
+          {
+            "name": "Loss budget",
+            "status": "ok",
+            "detail": "In profit; stopping out at $1120.21 would cost 2.3% from entry"
+          },
+          {
+            "name": "Recent move against you",
+            "status": "info",
+            "detail": "-0.2% last day, +0.9% over 5 days (normal day about 1.6%)"
           },
           {
             "name": "New 52-week high",
@@ -2388,6 +2410,7 @@
         "status": "holding",
         "fails": 0,
         "warns": 1,
+        "lossBudgetUsedPct": 0.0,
         "stop": 134.44,
         "stopSource": "automatic: 2.5x the average daily range above the lowest close since entry",
         "atr": 2.84,
@@ -2407,6 +2430,16 @@
             "name": "Stop level",
             "status": "ok",
             "detail": "$7.09 below the $134.44 stop (2.5 normal days' moves)"
+          },
+          {
+            "name": "Loss budget",
+            "status": "ok",
+            "detail": "In profit; stopping out at $134.44 would cost 1.8% from entry"
+          },
+          {
+            "name": "Recent move against you",
+            "status": "ok",
+            "detail": "Down -1.7% over 5 days"
           },
           {
             "name": "New 52-week high",
@@ -3328,9 +3361,10 @@
         }
       ],
       "exit": {
-        "status": "holding",
+        "status": "under pressure",
         "fails": 0,
-        "warns": 1,
+        "warns": 3,
+        "lossBudgetUsedPct": 45.8,
         "stop": 192.14,
         "stopSource": "automatic: 2.5x the average daily range above the lowest close since entry",
         "atr": 9.5,
@@ -3350,6 +3384,16 @@
             "name": "Stop level",
             "status": "ok",
             "detail": "$11.59 below the $192.14 stop (1.2 normal days' moves)"
+          },
+          {
+            "name": "Loss budget",
+            "status": "warn",
+            "detail": "Down 5.7% of a 12.5% maximum: 46% of the loss budget used"
+          },
+          {
+            "name": "Recent move against you",
+            "status": "warn",
+            "detail": "+7.2% on the last day and +13.3% over 5 days (a normal day is about 5.3%): strong buying pressure"
           },
           {
             "name": "New 52-week high",
@@ -4274,6 +4318,7 @@
         "status": "holding",
         "fails": 0,
         "warns": 1,
+        "lossBudgetUsedPct": 0.0,
         "stop": 106.94,
         "stopSource": "automatic: 2.5x the average daily range above the lowest close since entry",
         "atr": 2.43,
@@ -4293,6 +4338,16 @@
             "name": "Stop level",
             "status": "ok",
             "detail": "$6.02 below the $106.94 stop (2.5 normal days' moves)"
+          },
+          {
+            "name": "Loss budget",
+            "status": "ok",
+            "detail": "In profit; stopping out at $106.94 would cost 5.5% from entry"
+          },
+          {
+            "name": "Recent move against you",
+            "status": "info",
+            "detail": "+0.1% last day, +2.2% over 5 days (normal day about 2.4%)"
           },
           {
             "name": "New 52-week high",

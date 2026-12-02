@@ -612,7 +612,8 @@
   function renderExitPlans(p, color) {
     const el = $("#p-exit");
     const order = { "exit signal": 0, "under pressure": 1, holding: 2 };
-    const rows = p.positions.filter((r) => r.exit).sort((a, b) => (order[a.exit.status] - order[b.exit.status]) || (a.pnlPct - b.pnlPct));
+    const rows = p.positions.filter((r) => r.exit).sort((a, b) => (order[a.exit.status] - order[b.exit.status]) ||
+      ((b.exit.lossBudgetUsedPct || 0) - (a.exit.lossBudgetUsedPct || 0)) || (a.pnlPct - b.pnlPct));
     if (!rows.length) { el.innerHTML = "<div class='fine'>No exit-plan data yet.</div>"; return; }
     const icon = { ok: "✅", warn: "⚠️", fail: "⛔", info: "ℹ️" };
     const stCls = { holding: "holding", "under pressure": "pressure", "exit signal": "exit" };

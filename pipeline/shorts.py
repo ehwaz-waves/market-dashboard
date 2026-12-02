@@ -147,7 +147,8 @@ def burry_posts(positions, limit=12):
 def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date):
     """Rules for judging whether a short is still working.
 
-    status: "exit signal" (any hard rule broken), "under pressure" (2+ warnings), else "holding".
+    status: "exit signal" (any hard rule broken), "under pressure" (2+ warnings, or any warning while
+    the short is losing money), else "holding".
     Hard rules: a close at/above the stop, or a new 52-week high. Everything else is a warning or context.
     """
     if p.get("side", "short") != "short" or len(cs) < 60:
@@ -181,6 +182,27 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date)
         add("Stop level", "warn", f"Only ${room:.2f} below the ${stop:.2f} stop, less than one normal day's move (${atr:.2f})")
     else:
         add("Stop level", "ok", f"${room:.2f} below the ${stop:.2f} stop ({room / atr:.1f} normal days' moves)")
+    # Loss budget: how much of the loss you'd take at the stop is already used.
+    max_loss = (stop / entry - 1) * 100
+    loss_now = max(0.0, (last / entry - 1) * 100)
+    used = loss_now / max_loss * 100 if max_loss > 0 else 0.0
+    if loss_now == 0:
+        add("Loss budget", "ok", f"In profit; stopping out at ${stop:.2f} would cost {max_loss:.1f}% from entry")
+    elif used >= 40:
+        add("Loss budget", "warn", f"Down {loss_now:.1f}% of a {max_loss:.1f}% maximum: {used:.0f}% of the loss budget used")
+    else:
+        add("Loss budget", "info", f"Down {loss_now:.1f}% of a {max_loss:.1f}% maximum ({used:.0f}% used)")
+    # Recent move against the short, judged against the stock's own normal daily move.
+    atr_pct = atr / last * 100
+    d1 = (last / float(cs.iloc[-2]) - 1) * 100
+    r5 = (last / float(cs.iloc[-6]) - 1) * 100 if len(cs) > 6 else d1
+    if d1 >= atr_pct or r5 >= 2 * atr_pct:
+        add("Recent move against you", "warn",
+            f"{d1:+.1f}% on the last day and {r5:+.1f}% over 5 days (a normal day is about {atr_pct:.1f}%): strong buying pressure")
+    elif r5 < 0:
+        add("Recent move against you", "ok", f"Down {r5:.1f}% over 5 days")
+    else:
+        add("Recent move against you", "info", f"{d1:+.1f}% last day, {r5:+.1f}% over 5 days (normal day about {atr_pct:.1f}%)")
     if last >= hi52:
         add("New 52-week high", "fail", f"Closed above the 52-week high of ${hi52:.2f}: the clearest sign a short is wrong")
     else:
@@ -236,12 +258,14 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date)
     add("Burry", "info", f"Mentioned in \"{mention['title']}\" ({mention['date']})" if mention else "Not mentioned in his recent posts")
     fails = sum(x["status"] == "fail" for x in checks)
     warns = sum(x["status"] == "warn" for x in checks)
-    status = "exit signal" if fails else ("under pressure" if warns >= 2 else "holding")
+    losing = last > entry
+    # Any warning counts when the short is already losing money; otherwise it takes two.
+    status = "exit signal" if fails else ("under pressure" if warns >= 2 or (losing and warns >= 1) else "holding")
     hist = cs.iloc[-130:]
     m50 = cs.rolling(50).mean().reindex(hist.index)
     m200 = cs.rolling(200).mean().reindex(hist.index)
     return {
-        "status": status, "fails": fails, "warns": warns,
+        "status": status, "fails": fails, "warns": warns, "lossBudgetUsedPct": rnd(used, 1),
         "stop": rnd(stop, 2), "stopSource": "your stopPrice" if user_stop else "automatic: 2.5x the average daily range above the lowest close since entry",
         "atr": rnd(atr, 2), "atrPct": rnd(atr / last * 100, 2),
         "levels": {"entry": rnd(entry, 2), "stop": rnd(stop, 2), "ma20": rnd(ma20, 2), "ma50": rnd(ma50, 2), "ma200": rnd(ma200, 2),

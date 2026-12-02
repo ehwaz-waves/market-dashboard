@@ -241,49 +241,57 @@
     const h = state.hist;
     const el = $("#r-hist");
     if (!h || !h.rows.length) { el.textContent = ""; return; }
-    // Price position: where QQQ sits in its trailing 1-year range, scaled to -1 (1y low) .. +1 (1y high),
-    // so it shares the blends' scale. Spread = price position - blend (price strong while indicators weak = positive).
     const qrows = ((state.qqq && state.qqq.rows) || []).filter((q) => q.close != null);
     const qmap = new Map(qrows.map((q) => [q.date, q.close]));
     const smap = new Map(qrows.filter((q) => q.sma200 != null).map((q) => [q.date, q.sma200]));
-    const posmap = new Map();
-    qrows.forEach((q, i) => {
-      if (i < 251) return;
-      const w = qrows.slice(i - 251, i + 1).map((z) => z.close);
-      const lo = Math.min(...w), hi = Math.max(...w);
-      if (hi > lo) posmap.set(q.date, ((q.close - lo) / (hi - lo)) * 2 - 1);
-    });
-    const pts = h.rows.filter((x) => x.composite != null).map((x) => {
-      const pp = posmap.get(x.date);
-      return { d: new Date(x.date + "T12:00:00"), date: x.date, c: x.composite, f: x.forward, q: qmap.get(x.date), ma: smap.get(x.date), pp,
-        sc: pp != null ? pp - x.composite : null, sf: pp != null && x.forward != null ? pp - x.forward : null };
-    });
-    const hidden = state.histHidden || (state.histHidden = new Set(["sf"]));
-    const spreadOn = !hidden.has("sc") || !hidden.has("sf");
-    const W = el.clientWidth - 12 || 600, H = spreadOn ? 220 : 170, m = { l: 30, r: 44, t: 18, b: 18 };
-    const x = d3.scaleTime(d3.extent(pts, (p) => p.d), [m.l, W - m.r]);
-    const y = d3.scaleLinear(spreadOn ? [-2, 2] : [-1, 1], [H - m.b, m.t]);
+    let pts = h.rows.filter((x) => x.composite != null).map((x) => ({
+      d: new Date(x.date + "T12:00:00"), date: x.date, c: x.composite, f: x.forward, q: qmap.get(x.date), ma: smap.get(x.date) }));
+    // Put QQQ on the composite's -1..+1 scale over this chart window (lowest price shown = -1, highest = +1).
+    // Gap = QQQ line minus composite line: exactly the vertical distance between the two lines on the chart.
     const qs = pts.filter((p) => p.q != null);
-    const yq = d3.scaleLinear(d3.extent(qs, (p) => p.q), [H - m.b, m.t]).nice();
+    const qmin = d3.min(qs, (p) => p.q), qmax = d3.max(qs, (p) => p.q);
+    const toScale = (v) => ((v - qmin) / (qmax - qmin)) * 2 - 1;
+    pts = pts.map((p) => {
+      const qn = p.q != null ? toScale(p.q) : null;
+      return { ...p, qn, gc: qn != null ? qn - p.c : null, gf: qn != null && p.f != null ? qn - p.f : null };
+    });
+    const hidden = state.histHidden || (state.histHidden = new Set(["gf"]));
+    const gapOn = !hidden.has("gc") || !hidden.has("gf");
+    const W = el.clientWidth - 12 || 600, m = { l: 34, r: 48, t: 8, b: 18 };
+    const mainH = 170, gapH = gapOn ? 96 : 0, H = m.t + mainH + gapH + m.b;
+    const x = d3.scaleTime(d3.extent(pts, (p) => p.d), [m.l, W - m.r]);
+    const y = d3.scaleLinear([-1, 1], [m.t + mainH - 4, m.t]);
+    const yq = d3.scaleLinear([qmin, qmax], [m.t + mainH - 4, m.t]);
     const svg = d3.create("svg").attr("width", W).attr("height", H);
     svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W / 90).tickSizeOuter(0)).attr("color", "#666");
     svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4)).attr("color", "#666");
-    svg.append("g").attr("transform", `translate(${W - m.r},0)`).call(d3.axisRight(yq).ticks(4).tickFormat((v) => "$" + v)).attr("color", "#9ca3af");
+    svg.append("g").attr("transform", `translate(${W - m.r},0)`).call(d3.axisRight(yq).ticks(4).tickFormat((v) => "$" + Math.round(v))).attr("color", "#9ca3af");
     svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#444");
     const line = (k, sc) => d3.line().defined((p) => p[k] != null).x((p) => x(p.d)).y((p) => sc(p[k]));
-    if (!hidden.has("sc")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#c084fc").attr("stroke-width", 1.4).attr("d", line("sc", y));
-    if (!hidden.has("sf")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#f472b6").attr("stroke-width", 1.4).attr("d", line("sf", y));
-    if (!hidden.has("ma")) svg.append("path").datum(pts.filter((p) => p.ma != null)).attr("fill", "none").attr("stroke", "#fb923c").attr("stroke-width", 1.4).attr("d", line("ma", yq));
+    if (!hidden.has("ma")) svg.append("path").datum(pts.filter((p) => p.ma != null && p.ma >= qmin && p.ma <= qmax)).attr("fill", "none").attr("stroke", "#fb923c").attr("stroke-width", 1.4).attr("d", line("ma", yq));
     if (!hidden.has("q")) svg.append("path").datum(qs).attr("fill", "none").attr("stroke", "#d1d5db").attr("stroke-width", 1.3).attr("stroke-dasharray", "4 2").attr("d", line("q", yq));
     if (!hidden.has("c")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#f2c94c").attr("stroke-width", 1.5).attr("d", line("c", y));
     if (!hidden.has("f")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#22d3ee").attr("stroke-width", 1.5).attr("d", line("f", y));
+    // Gap panel under the main chart.
+    if (gapOn) {
+      const top = m.t + mainH + 10, bot = H - m.b;
+      const vals = pts.flatMap((p) => [hidden.has("gc") ? null : p.gc, hidden.has("gf") ? null : p.gf]).filter((v) => v != null);
+      const lim = Math.max(0.5, d3.max(vals, Math.abs) || 1);
+      const yg = d3.scaleLinear([-lim, lim], [bot, top]).nice();
+      svg.append("rect").attr("x", m.l).attr("width", W - m.l - m.r).attr("y", top).attr("height", bot - top).attr("fill", "rgba(255,255,255,.02)");
+      svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(yg).ticks(3)).attr("color", "#666");
+      svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", yg(0)).attr("y2", yg(0)).attr("stroke", "#555");
+      svg.append("text").attr("x", m.l + 6).attr("y", top + 11).attr("fill", "#8a91a0").attr("font-size", 10).text("Gap = QQQ line minus blend line (above 0: price line sits above the blend)");
+      if (!hidden.has("gc")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#c084fc").attr("stroke-width", 1.4).attr("d", line("gc", yg));
+      if (!hidden.has("gf")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#f472b6").attr("stroke-width", 1.4).attr("d", line("gf", yg));
+    }
     const legend = document.createElement("div");
     legend.className = "hist-legend";
     legend.innerHTML = [["c", "Risk composite", "#f2c94c", ""], ["f", "Forward blend", "#22d3ee", ""], ["q", "QQQ (right axis)", "#d1d5db", "dash"],
-      ["ma", "QQQ 200-day avg", "#fb923c", ""], ["sc", "Spread: price vs composite", "#c084fc", ""], ["sf", "Spread: price vs forward", "#f472b6", ""]]
+      ["ma", "QQQ 200-day avg", "#fb923c", ""], ["gc", "Gap: QQQ minus composite", "#c084fc", ""], ["gf", "Gap: QQQ minus forward", "#f472b6", ""]]
       .map(([k, label, color, dash]) => `<button type="button" class="tog${hidden.has(k) ? " off" : ""}" data-k="${k}" aria-pressed="${!hidden.has(k)}" title="Click to ${hidden.has(k) ? "show" : "hide"}">
         <i class="sw ${dash}" style="${dash ? "" : "background:" + color}"></i>${label}</button>`).join("") +
-      `<span class="fine">Click to show/hide · Spread = QQQ's position in its 1-year range (−1 low … +1 high) minus the blend; positive = price holding up while indicators are weak</span>`;
+      `<span class="fine">Click to show/hide · QQQ is drawn so its lowest price on this chart sits at -1 and its highest at +1; the gap is the vertical distance from the blend line to the QQQ line.</span>`;
     legend.querySelectorAll(".tog").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.k;
       hidden.has(k) ? hidden.delete(k) : hidden.add(k);
@@ -291,19 +299,19 @@
     }));
     const cross = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#888").attr("visibility", "hidden");
     const bis = d3.bisector((p) => p.d).center;
+    const signed = (v) => (v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(2));
     svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
       .on("mousemove", (ev) => {
         const p = pts[bis(pts, x.invert(d3.pointer(ev)[0]))];
         cross.attr("x1", x(p.d)).attr("x2", x(p.d)).attr("visibility", "visible");
         const t = $("#tip");
         t.innerHTML = `<b>${p.date}</b>` +
-          (hidden.has("c") ? "" : `<div class="row"><span><i class="sw" style="background:#f2c94c"></i>Risk composite</span><span>${fmt(p.c, 2)}</span></div>`) +
-          (hidden.has("f") ? "" : `<div class="row"><span><i class="sw" style="background:#22d3ee"></i>Forward blend</span><span>${fmt(p.f, 2)}</span></div>`) +
-          (hidden.has("q") ? "" : `<div class="row"><span><i class="sw dash"></i>QQQ</span><span>$${fmt(p.q, 2)}</span></div>`) +
+          (hidden.has("c") ? "" : `<div class="row"><span><i class="sw" style="background:#f2c94c"></i>Risk composite</span><span>${signed(p.c)}</span></div>`) +
+          (hidden.has("f") ? "" : `<div class="row"><span><i class="sw" style="background:#22d3ee"></i>Forward blend</span><span>${signed(p.f)}</span></div>`) +
+          (hidden.has("q") ? "" : `<div class="row"><span><i class="sw dash"></i>QQQ</span><span>$${fmt(p.q, 2)} <span style="color:var(--muted)">(${signed(p.qn)} on chart scale)</span></span></div>`) +
           (hidden.has("ma") || p.ma == null ? "" : `<div class="row"><span><i class="sw" style="background:#fb923c"></i>200-day avg</span><span>$${fmt(p.ma, 2)}${p.q ? ` (QQQ ${sgn((p.q / p.ma - 1) * 100)})` : ""}</span></div>`) +
-          `<div class="row"><span>Price position in 1-year range</span><span>${fmt(p.pp, 2)}</span></div>` +
-          `<div class="row"><span><i class="sw" style="background:#c084fc"></i>Spread vs composite</span><span>${p.sc == null ? "–" : (p.sc > 0 ? "+" : "") + p.sc.toFixed(2)}</span></div>` +
-          `<div class="row"><span><i class="sw" style="background:#f472b6"></i>Spread vs forward</span><span>${p.sf == null ? "–" : (p.sf > 0 ? "+" : "") + p.sf.toFixed(2)}</span></div>`;
+          `<div class="row"><span><i class="sw" style="background:#c084fc"></i>Gap: QQQ minus composite</span><span><b>${signed(p.gc)}</b></span></div>` +
+          `<div class="row"><span><i class="sw" style="background:#f472b6"></i>Gap: QQQ minus forward</span><span><b>${signed(p.gf)}</b></span></div>`;
         t.hidden = false;
         t.style.left = Math.min(ev.clientX + 14, window.innerWidth - t.offsetWidth - 8) + "px";
         t.style.top = ev.clientY + 14 + "px";

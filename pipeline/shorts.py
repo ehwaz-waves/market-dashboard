@@ -165,7 +165,7 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date)
     ma20, ma50, ma200, ma50_prev = ma(20), ma(50), ma(200), ma(50, 20)
     prior = cs.iloc[:-1].iloc[-252:]
     hi52, hi52_date = float(prior.max()), prior.idxmax()
-    since = cs[cs.index > ed]
+    since = cs[cs.index >= ed] if p.get("entryTime") else cs[cs.index > ed]  # intraday entry: that day's close counts
     low_since = float(since.min()) if len(since) else entry
     user_stop = p.get("stopPrice")
     stop = float(user_stop) if user_stop else min(entry, low_since) + 2.5 * atr
@@ -299,10 +299,13 @@ def run(st_pages=6):
         pnl = sign * (last / entry - 1) * 100
         vol = v[s].dropna()
         avg50 = float(vol.iloc[-51:-1].mean()) if len(vol) > 51 else None
+        # Chart starts at the entry time (US Eastern) if given, otherwise at the entry day's close.
+        et = p.get("entryTime")
+        ets = ed + (pd.Timedelta(hours=int(et[:2]), minutes=int(et[3:5])) if et else pd.Timedelta(hours=16))
         hh = hc[s].dropna() if s in hc.columns else pd.Series(dtype=float)
-        hh = hh[hh.index >= ed + pd.Timedelta(hours=9)]
-        pts = [(common.iso(ed) + "T16:00", 0.0)] + [(t.strftime("%Y-%m-%dT%H:%M"), round(sign * (x / entry - 1) * 100, 3))
-                                                   for t, x in hh.items() if t.date() > ed.date()]
+        hh = hh[hh.index > ets]
+        pts = [(ets.strftime("%Y-%m-%dT%H:%M"), 0.0)] + [(t.strftime("%Y-%m-%dT%H:%M"), round(sign * (x / entry - 1) * 100, 3))
+                                                         for t, x in hh.items()]
         series[s] = pts
         weights[s] = (p.get("shares") or 0) * entry
         i = info.get(s, {})

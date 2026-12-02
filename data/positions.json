@@ -1,10 +1,10 @@
 {
-  "_readme": "Your short positions. entryPrice null = use the close on entryDate; put your real fill price to make P&L exact. shares is optional (without it every position is weighted equally). stopPrice: your own exit level (null = automatic stop of 2.5x the stock's average daily range above the lowest close since entry). thesis: one sentence on why you're short and what would prove you wrong; it's shown on the Exit plan card.",
+  "_readme": "Your short positions. entryPrice null = use the close on entryDate; entryTime (HH:MM, US Eastern) is when you entered, used to start the P&L chart; put your real fill price to make P&L exact. shares is optional (without it every position is weighted equally). stopPrice: your own exit level (null = automatic stop of 2.5x the stock's average daily range above the lowest close since entry). thesis: one sentence on why you're short and what would prove you wrong; it's shown on the Exit plan card.",
   "positions": [
-    { "symbol": "AAPL", "name": "Apple", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "" },
-    { "symbol": "COST", "name": "Costco", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "" },
-    { "symbol": "WMT", "name": "Walmart", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "" },
-    { "symbol": "PLTR", "name": "Palantir", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "PLTR is too expensive at 127× earnings, and the AI trade is cooling; I'm wrong if it breaks to new highs or growth re-accelerates." },
-    { "symbol": "MET", "name": "MetLife", "side": "short", "entryDate": "2026-11-27", "entryPrice": null, "shares": null, "stopPrice": null, "thesis": "" }
+    {"symbol": "AAPL", "name": "Apple", "side": "short", "entryDate": "2026-11-27", "entryTime": "11:15", "entryPrice": 358.19, "shares": null, "stopPrice": null, "thesis": ""},
+    {"symbol": "COST", "name": "Costco", "side": "short", "entryDate": "2026-11-27", "entryTime": "11:15", "entryPrice": 1094.77, "shares": null, "stopPrice": null, "thesis": ""},
+    {"symbol": "WMT", "name": "Walmart", "side": "short", "entryDate": "2026-11-27", "entryTime": "11:15", "entryPrice": 132.05, "shares": null, "stopPrice": null, "thesis": ""},
+    {"symbol": "PLTR", "name": "Palantir", "side": "short", "entryDate": "2026-11-27", "entryTime": "11:15", "entryPrice": 170.77, "shares": null, "stopPrice": null, "thesis": "PLTR is too expensive at 127× earnings, and the AI trade is cooling; I'm wrong if it breaks to new highs or growth re-accelerates."},
+    {"symbol": "MET", "name": "MetLife", "side": "short", "entryDate": "2026-11-27", "entryTime": "11:15", "entryPrice": 101.35, "shares": null, "stopPrice": null, "thesis": ""}
   ]
 }

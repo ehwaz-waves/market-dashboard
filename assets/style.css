@@ -63,6 +63,9 @@ select, input[type=search] { background: var(--panel); color: var(--text); borde
 .exit-card ul.checks .nm { color: var(--muted); }
 .exit-card .lv { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); }
 .exit-card .lv b { color: var(--text); font-weight: 600; }
+.exit-card .budget { font-size: 12px; color: #c5cad3; }
+.exit-card .budget .bar { height: 6px; background: #2a2f3a; border-radius: 3px; margin-top: 4px; overflow: hidden; }
+.exit-card .budget .bar i { display: block; height: 100%; }
 .exit-card .thesis { font-size: 12px; color: #c5cad3; border-left: 2px solid var(--line); padding-left: 8px; }
 .gauges { display: flex; flex-wrap: wrap; gap: 10px; }
 .sec { font-size: 15px; margin: 20px 0 6px; }

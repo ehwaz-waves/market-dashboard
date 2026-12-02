@@ -616,11 +616,20 @@
     if (!rows.length) { el.innerHTML = "<div class='fine'>No exit-plan data yet.</div>"; return; }
     const icon = { ok: "✅", warn: "⚠️", fail: "⛔", info: "ℹ️" };
     const stCls = { holding: "holding", "under pressure": "pressure", "exit signal": "exit" };
+    // Status describes the exit rules, not profit: a short can be losing money and still have no exit signal.
+    const stLabel = { holding: "No exit signal", "under pressure": "Warning signs", "exit signal": "Exit signal" };
     el.innerHTML = rows.map((r) => {
       const e = r.exit, L = e.levels;
+      const maxLoss = (L.stop / L.entry - 1) * 100;          // loss if stopped out, % of entry
+      const lossNow = Math.max(0, -r.pnlPct);
+      const used = maxLoss > 0 ? Math.min(100, (lossNow / maxLoss) * 100) : null;
+      const budget = r.pnlPct >= 0
+        ? `In profit ${sgn(r.pnlPct, 1)}. If stopped out at $${fmt(L.stop, 2)} the loss would be −${fmt(maxLoss, 1)}% from entry.`
+        : `Losing ${fmt(lossNow, 1)}% of a planned maximum ${fmt(maxLoss, 1)}% (stop $${fmt(L.stop, 2)}): <b>${fmt(used, 0)}% of the loss budget used</b>.`;
       return `<div class="exit-card" style="border-top:3px solid ${color[r.symbol]}">
         <div class="hdr"><span><b style="font-size:15px">${esc(r.symbol)}</b> short <span class="${r.pnlPct >= 0 ? "pos" : "neg"}">${sgn(r.pnlPct, 2)}</span></span>
-          <span class="st ${stCls[e.status]}">${esc(e.status)}</span></div>
+          <span class="st ${stCls[e.status]}" title="Status of the exit rules, not of profit">${stLabel[e.status] || esc(e.status)}</span></div>
+        <div class="budget">${budget}<div class="bar"><i style="width:${used ?? 0}%;background:${(used ?? 0) >= 75 ? "#e5484d" : (used ?? 0) >= 40 ? "#f2c94c" : "#2fa65a"}"></i></div></div>
         <div class="lv"><span>Price <b>$${fmt(L.last, 2)}</b></span><span>Entry <b>$${fmt(L.entry, 2)}</b></span>
           <span>Stop <b style="color:#ff8a8d">$${fmt(L.stop, 2)}</b> (${sgn((L.stop / L.last - 1) * 100)} away)</span>
           <span>50-day <b>$${fmt(L.ma50, 2)}</b></span><span>200-day <b>$${fmt(L.ma200, 2)}</b></span><span>52-wk high <b>$${fmt(L.high52, 2)}</b></span>

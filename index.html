@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Market Radar</title>
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
 <header class="top">
@@ -119,6 +119,8 @@
   <section id="tab-shorts" class="tab" hidden>
     <div class="cards" id="p-cards"></div>
     <div class="chartbox" id="p-chart"></div>
+    <div class="controls" style="margin:12px 0 6px"><b>Stocktwits sentiment trend</b> <span class="fine">% of tagged posts that are bullish, per day. Click a ticker to show/hide it.</span><div class="legend" id="p-sent-legend"></div></div>
+    <div class="chartbox" id="p-sent"></div>
     <div class="table-wrap" style="margin-top:12px"><table id="p-table"></table></div>
     <div class="panels" style="margin-top:12px">
       <div class="panel" id="p-burry"></div>
@@ -130,6 +132,6 @@
 
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="assets/app.js?v=7"></script>
+<script src="assets/app.js?v=9"></script>
 </body>
 </html>

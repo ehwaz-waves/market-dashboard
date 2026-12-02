@@ -377,6 +377,23 @@
     const area = d3.area().x((d) => x(idx.get(d.t))).y0(y(0)).y1((d) => y(d.pnl));
     svg.append("path").datum(p.portfolio.series).attr("fill", "rgba(255,255,255,.08)").attr("d", area);
     svg.append("path").datum(p.portfolio.series).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", 2.6).attr("d", line);
+    // Blended Stocktwits % bullish on the right axis, one point at each day's last bar.
+    const SENT = "#fde047";
+    const yS = d3.scaleLinear([0, 100], [H - m.b, m.t]);
+    const blendBy = new Map(((p.sentiment && p.sentiment.blended) || []).map((b) => [b.date, b]));
+    const sentPts = dayStarts.map(([t], k) => {
+      const endIdx = k + 1 < dayStarts.length ? dayStarts[k + 1][1] - 1 : times.length - 1;
+      const b = blendBy.get(t.slice(0, 10));
+      return b ? { i: endIdx, v: b.share, n: b.tickers } : null;
+    }).filter(Boolean);
+    svg.append("g").attr("transform", `translate(${W - m.r + 34},0)`).call(d3.axisRight(yS).ticks(5).tickFormat((v) => v + "%")).attr("color", SENT);
+    if (sentPts.length) {
+      svg.append("path").datum(sentPts).attr("fill", "none").attr("stroke", SENT).attr("stroke-width", 1.6).attr("stroke-dasharray", "5 3")
+        .attr("d", d3.line().x((d) => x(d.i)).y((d) => y0s(d.v)));
+      svg.append("g").selectAll("circle").data(sentPts).join("circle").attr("cx", (d) => x(d.i)).attr("cy", (d) => y0s(d.v)).attr("r", 3.5).attr("fill", SENT);
+    }
+    function y0s(v) { return yS(v); }
+    svg.append("text").attr("x", W - m.r - 4).attr("y", m.t + 12).attr("text-anchor", "end").attr("fill", SENT).attr("font-size", 11).text("- - Stocktwits blended % bullish (right axis)");
     const lp = p.portfolio.series[p.portfolio.series.length - 1];
     svg.append("text").attr("x", x(times.length - 1) + 4).attr("y", y(lp.pnl) - 8).attr("fill", "#fff").attr("font-size", 11).attr("font-weight", 700).text("All");
     const cross = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#888").attr("visibility", "hidden");
@@ -389,13 +406,15 @@
         const tip = $("#tip");
         tip.innerHTML = `<b>${t.replace("T", " ")} ET</b>
           <div class="row"><span><i class="sw" style="background:#fff"></i>All shorts</span><span class="${pnlCls(p.portfolio.series[i].pnl)}">${sgn(p.portfolio.series[i].pnl, 2)}</span></div>` +
-          p.positions.map((r) => { const v = val(r.symbol); return `<div class="row"><span><i class="sw" style="background:${color[r.symbol]}"></i>${esc(r.symbol)}</span><span class="${pnlCls(v)}">${sgn(v, 2)}</span></div>`; }).join("");
+          p.positions.map((r) => { const v = val(r.symbol); return `<div class="row"><span><i class="sw" style="background:${color[r.symbol]}"></i>${esc(r.symbol)}</span><span class="${pnlCls(v)}">${sgn(v, 2)}</span></div>`; }).join("") +
+          (blendBy.get(t.slice(0, 10)) ? `<div class="row"><span><i class="sw" style="background:${SENT}"></i>Stocktwits blended (day)</span><span>${fmt(blendBy.get(t.slice(0, 10)).share, 0)}% bullish</span></div>` : "");
         tip.hidden = false;
         tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8) + "px";
         tip.style.top = ev.clientY + 14 + "px";
       })
       .on("mouseleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
     box.replaceChildren(svg.node());
+    renderShortSentiment(p, color);
 
     $("#p-table").innerHTML = `<thead><tr><th class="l">Symbol</th><th>Entry</th><th>Price</th><th>Today</th><th>P&amp;L</th><th>Volume vs 50d</th>
       <th>Short % float</th><th>Days to cover</th><th>Stocktwits bullish</th><th>Analyst target</th><th>52-week range</th><th>P/E</th></tr></thead><tbody>` +
@@ -416,6 +435,57 @@
     $("#p-news").innerHTML = p.positions.map((r) => `<div class="panel" style="border-top:3px solid ${color[r.symbol]}"><h3>${esc(r.symbol)} news</h3>
       ${r.news && r.news.length ? "<ul>" + r.news.map((n) => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a> <span style="color:var(--muted)">${esc(n.date || "")} · ${esc(n.publisher || "")}</span></li>`).join("") + "</ul>" : "<div class='fine'>No news.</div>"}</div>`).join("");
     $("#p-fine").textContent = `P&L is measured from the entry price; positive = the short is profitable. * Entry = close on the entry date (edit data/positions.json to use your real fill prices and share counts). Chart is hourly; the summary uses the latest close. Updated ${p.generatedAt}. Information, not financial advice.`;
+  }
+
+  // Per-ticker Stocktwits % bullish by day, plus the blended line. Legend chips toggle tickers.
+  const sentHidden = new Set();
+  function renderShortSentiment(p, color) {
+    const box = $("#p-sent");
+    const S = p.sentiment;
+    if (!S) { box.textContent = "No Stocktwits history yet."; return; }
+    const SENT = "#fde047";
+    const syms = p.positions.map((r) => r.symbol);
+    const series = syms.map((s) => ({ key: s, color: color[s], width: 1.5,
+      pts: (S.daily[s] || []).filter((d) => d.share != null).map((d) => ({ d: new Date(d.date + "T12:00:00"), v: d.share, n: d.bull + d.bear })) }));
+    series.push({ key: "Blended", color: SENT, width: 3, pts: S.blended.map((b) => ({ d: new Date(b.date + "T12:00:00"), v: b.share, n: b.tickers })) });
+    $("#p-sent-legend").innerHTML = series.map((s) => `<span class="tog" data-k="${s.key}" style="cursor:pointer;opacity:${sentHidden.has(s.key) ? 0.35 : 1}"><i style="background:${s.color}"></i>${s.key}${s.key !== "Blended" && !s.pts.length ? " (too few posts)" : ""}</span>`).join("");
+    $("#p-sent-legend").querySelectorAll(".tog").forEach((el) => el.addEventListener("click", () => {
+      const k = el.dataset.k; sentHidden.has(k) ? sentHidden.delete(k) : sentHidden.add(k); renderShortSentiment(p, color);
+    }));
+    const shown = series.filter((s) => !sentHidden.has(s.key) && s.pts.length);
+    const allPts = series.flatMap((s) => s.pts);
+    if (!allPts.length) { box.textContent = "No Stocktwits history yet."; return; }
+    const W = box.clientWidth - 12, H = 260, m = { l: 44, r: 16, t: 14, b: 26 };
+    const x = d3.scaleTime(d3.extent(allPts, (d) => d.d), [m.l, W - m.r]);
+    const y = d3.scaleLinear([0, 100], [H - m.b, m.t]);
+    const svg = d3.create("svg").attr("width", W).attr("height", H);
+    svg.append("rect").attr("x", m.l).attr("width", W - m.l - m.r).attr("y", y(100)).attr("height", y(70) - y(100)).attr("fill", "rgba(229,72,77,.07)");
+    svg.append("text").attr("x", m.l + 6).attr("y", y(100) + 12).attr("fill", "#ff8a8d").attr("font-size", 10).text("Crowd very bullish (risky for a short)");
+    svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(50)).attr("y2", y(50)).attr("stroke", "#555").attr("stroke-dasharray", "3 3");
+    svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(10, W / 80)).tickSizeOuter(0)).attr("color", "#666");
+    svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + "%")).attr("color", "#888");
+    for (const s of shown) {
+      svg.append("path").datum(s.pts).attr("fill", "none").attr("stroke", s.color).attr("stroke-width", s.width)
+        .attr("d", d3.line().x((d) => x(d.d)).y((d) => y(d.v)));
+      svg.append("g").selectAll("circle").data(s.pts).join("circle").attr("cx", (d) => x(d.d)).attr("cy", (d) => y(d.v)).attr("r", s.key === "Blended" ? 3.5 : 2.5).attr("fill", s.color)
+        .append("title").text((d) => `${s.key} ${d.d.toISOString().slice(0, 10)}: ${d.v}% bullish (${d.n} ${s.key === "Blended" ? "tickers" : "tagged posts"})`);
+    }
+    const cross = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#888").attr("visibility", "hidden");
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
+      .on("mousemove", (ev) => {
+        const day = d3.timeDay.floor(x.invert(d3.pointer(ev)[0])).toISOString().slice(0, 10);
+        cross.attr("x1", x(new Date(day + "T12:00:00"))).attr("x2", x(new Date(day + "T12:00:00"))).attr("visibility", "visible");
+        const tip = $("#tip");
+        tip.innerHTML = `<b>${day}</b>` + series.map((s) => {
+          const pt = s.pts.find((d) => d.d.toISOString().slice(0, 10) === day);
+          return `<div class="row"><span><i class="sw" style="background:${s.color}"></i>${s.key}</span><span>${pt ? pt.v + "% <span style='color:var(--muted)'>(" + pt.n + ")</span>" : "–"}</span></div>`;
+        }).join("");
+        tip.hidden = false;
+        tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8) + "px";
+        tip.style.top = ev.clientY + 14 + "px";
+      })
+      .on("mouseleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
+    box.replaceChildren(svg.node());
   }
 
   // ---------- tabs / boot ----------

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T07:25:51Z",
+  "generatedAt": "2026-12-02T07:50:10Z",
   "asOf": "2026-12-01",
   "weighting": "equal weight",
   "portfolio": {
@@ -702,7 +702,7 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 16,
+        "bullish": 15,
         "bearish": 1,
         "bullShare": 94.0
       },
@@ -852,6 +852,485 @@
       ]
     }
   ],
+  "sentiment": {
+    "daily": {
+      "AAPL": [
+        {
+          "date": "2026-11-28",
+          "bull": 6,
+          "bear": 0,
+          "share": 100.0
+        },
+        {
+          "date": "2026-11-29",
+          "bull": 4,
+          "bear": 9,
+          "share": 30.8
+        },
+        {
+          "date": "2026-11-30",
+          "bull": 91,
+          "bear": 86,
+          "share": 51.4
+        },
+        {
+          "date": "2026-12-01",
+          "bull": 67,
+          "bear": 77,
+          "share": 46.5
+        },
+        {
+          "date": "2026-12-02",
+          "bull": 0,
+          "bear": 1,
+          "share": null
+        }
+      ],
+      "COST": [
+        {
+          "date": "2026-11-02",
+          "bull": 4,
+          "bear": 1,
+          "share": 80.0
+        },
+        {
+          "date": "2026-11-03",
+          "bull": 3,
+          "bear": 2,
+          "share": 60.0
+        },
+        {
+          "date": "2026-11-04",
+          "bull": 10,
+          "bear": 1,
+          "share": 90.9
+        },
+        {
+          "date": "2026-11-05",
+          "bull": 12,
+          "bear": 2,
+          "share": 85.7
+        },
+        {
+          "date": "2026-11-06",
+          "bull": 3,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-07",
+          "bull": 1,
+          "bear": 1,
+          "share": null
+        },
+        {
+          "date": "2026-11-10",
+          "bull": 17,
+          "bear": 1,
+          "share": 94.4
+        },
+        {
+          "date": "2026-11-11",
+          "bull": 9,
+          "bear": 1,
+          "share": 90.0
+        },
+        {
+          "date": "2026-11-12",
+          "bull": 14,
+          "bear": 2,
+          "share": 87.5
+        },
+        {
+          "date": "2026-11-13",
+          "bull": 5,
+          "bear": 1,
+          "share": 83.3
+        },
+        {
+          "date": "2026-11-14",
+          "bull": 3,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-15",
+          "bull": 1,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-16",
+          "bull": 13,
+          "bear": 1,
+          "share": 92.9
+        },
+        {
+          "date": "2026-11-17",
+          "bull": 11,
+          "bear": 1,
+          "share": 91.7
+        },
+        {
+          "date": "2026-11-18",
+          "bull": 14,
+          "bear": 0,
+          "share": 100.0
+        },
+        {
+          "date": "2026-11-19",
+          "bull": 7,
+          "bear": 4,
+          "share": 63.6
+        },
+        {
+          "date": "2026-11-20",
+          "bull": 12,
+          "bear": 1,
+          "share": 92.3
+        },
+        {
+          "date": "2026-11-21",
+          "bull": 3,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-22",
+          "bull": 1,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-23",
+          "bull": 10,
+          "bear": 2,
+          "share": 83.3
+        },
+        {
+          "date": "2026-11-24",
+          "bull": 11,
+          "bear": 3,
+          "share": 78.6
+        },
+        {
+          "date": "2026-11-25",
+          "bull": 5,
+          "bear": 2,
+          "share": 71.4
+        },
+        {
+          "date": "2026-11-27",
+          "bull": 4,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-28",
+          "bull": 3,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-30",
+          "bull": 10,
+          "bear": 0,
+          "share": 100.0
+        },
+        {
+          "date": "2026-12-01",
+          "bull": 4,
+          "bear": 4,
+          "share": 50.0
+        }
+      ],
+      "WMT": [
+        {
+          "date": "2026-11-16",
+          "bull": 11,
+          "bear": 7,
+          "share": 61.1
+        },
+        {
+          "date": "2026-11-17",
+          "bull": 6,
+          "bear": 8,
+          "share": 42.9
+        },
+        {
+          "date": "2026-11-18",
+          "bull": 13,
+          "bear": 0,
+          "share": 100.0
+        },
+        {
+          "date": "2026-11-19",
+          "bull": 52,
+          "bear": 26,
+          "share": 66.7
+        },
+        {
+          "date": "2026-11-20",
+          "bull": 27,
+          "bear": 10,
+          "share": 73.0
+        },
+        {
+          "date": "2026-11-21",
+          "bull": 3,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-22",
+          "bull": 0,
+          "bear": 1,
+          "share": null
+        },
+        {
+          "date": "2026-11-23",
+          "bull": 8,
+          "bear": 2,
+          "share": 80.0
+        },
+        {
+          "date": "2026-11-24",
+          "bull": 10,
+          "bear": 9,
+          "share": 52.6
+        },
+        {
+          "date": "2026-11-25",
+          "bull": 7,
+          "bear": 9,
+          "share": 43.8
+        },
+        {
+          "date": "2026-11-26",
+          "bull": 0,
+          "bear": 2,
+          "share": null
+        },
+        {
+          "date": "2026-11-27",
+          "bull": 6,
+          "bear": 4,
+          "share": 60.0
+        },
+        {
+          "date": "2026-11-28",
+          "bull": 2,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-29",
+          "bull": 2,
+          "bear": 2,
+          "share": null
+        },
+        {
+          "date": "2026-11-30",
+          "bull": 11,
+          "bear": 12,
+          "share": 47.8
+        },
+        {
+          "date": "2026-12-01",
+          "bull": 11,
+          "bear": 7,
+          "share": 61.1
+        }
+      ],
+      "PLTR": [
+        {
+          "date": "2026-11-26",
+          "bull": 11,
+          "bear": 4,
+          "share": 73.3
+        },
+        {
+          "date": "2026-11-27",
+          "bull": 84,
+          "bear": 7,
+          "share": 92.3
+        },
+        {
+          "date": "2026-11-28",
+          "bull": 19,
+          "bear": 6,
+          "share": 76.0
+        },
+        {
+          "date": "2026-11-29",
+          "bull": 16,
+          "bear": 2,
+          "share": 88.9
+        },
+        {
+          "date": "2026-11-30",
+          "bull": 50,
+          "bear": 8,
+          "share": 86.2
+        },
+        {
+          "date": "2026-12-01",
+          "bull": 117,
+          "bear": 7,
+          "share": 94.4
+        },
+        {
+          "date": "2026-12-02",
+          "bull": 1,
+          "bear": 0,
+          "share": null
+        }
+      ],
+      "MET": [
+        {
+          "date": "2026-09-24",
+          "bull": 1,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-09-28",
+          "bull": 1,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-10-10",
+          "bull": 1,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-10-15",
+          "bull": 1,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-03",
+          "bull": 1,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-05",
+          "bull": 1,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-08",
+          "bull": 1,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-10",
+          "bull": 0,
+          "bear": 1,
+          "share": null
+        },
+        {
+          "date": "2026-11-12",
+          "bull": 1,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-25",
+          "bull": 2,
+          "bear": 0,
+          "share": null
+        },
+        {
+          "date": "2026-11-26",
+          "bull": 0,
+          "bear": 1,
+          "share": null
+        },
+        {
+          "date": "2026-11-29",
+          "bull": 0,
+          "bear": 1,
+          "share": null
+        }
+      ]
+    },
+    "blended": [
+      {
+        "date": "2026-11-16",
+        "share": 77.0,
+        "tickers": 2
+      },
+      {
+        "date": "2026-11-17",
+        "share": 67.3,
+        "tickers": 2
+      },
+      {
+        "date": "2026-11-18",
+        "share": 100.0,
+        "tickers": 2
+      },
+      {
+        "date": "2026-11-19",
+        "share": 65.2,
+        "tickers": 2
+      },
+      {
+        "date": "2026-11-20",
+        "share": 82.7,
+        "tickers": 2
+      },
+      {
+        "date": "2026-11-23",
+        "share": 81.7,
+        "tickers": 2
+      },
+      {
+        "date": "2026-11-24",
+        "share": 65.6,
+        "tickers": 2
+      },
+      {
+        "date": "2026-11-25",
+        "share": 57.6,
+        "tickers": 2
+      },
+      {
+        "date": "2026-11-27",
+        "share": 76.2,
+        "tickers": 2
+      },
+      {
+        "date": "2026-11-28",
+        "share": 88.0,
+        "tickers": 2
+      },
+      {
+        "date": "2026-11-29",
+        "share": 59.9,
+        "tickers": 2
+      },
+      {
+        "date": "2026-11-30",
+        "share": 71.3,
+        "tickers": 4
+      },
+      {
+        "date": "2026-12-01",
+        "share": 63.0,
+        "tickers": 4
+      }
+    ],
+    "minTagged": 5,
+    "method": "Share of Bullish among Bullish+Bearish tagged Stocktwits posts per ET day (days with fewer than 5 tagged posts are left blank). Blended = equal-weight average across tickers with data, shown only on days with at least 2."
+  },
   "burry": {
     "feed": "https://michaeljburry.substack.com/feed",
     "posts": [

@@ -21,7 +21,8 @@ def main(argv=None):
     s.add_argument("--force", action="store_true")
     s.add_argument("--limit", type=int, default=0, help="screen only the first N symbols (testing)")
     sub.add_parser("refresh", help="re-apply manual inputs and rebuild the notes index")
-    sub.add_parser("shorts", help="track positions in data/positions.json")
+    sh = sub.add_parser("shorts", help="track positions in data/positions.json")
+    sh.add_argument("--st-pages", type=int, default=6, help="Stocktwits pages (30 posts each) to read per ticker")
     sub.add_parser("sentiment", help="put/call history, VIX, Stocktwits and QQQ options snapshot")
     a = p.parse_args(argv)
 
@@ -33,7 +34,7 @@ def main(argv=None):
         screener.run(force=a.force, limit=a.limit)
     elif a.cmd == "shorts":
         from . import shorts
-        shorts.run()
+        shorts.run(st_pages=a.st_pages)
     elif a.cmd == "sentiment":
         from . import sentiment
         sentiment.run()

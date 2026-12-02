@@ -56,6 +56,71 @@ def stocktwits(sym, pages=2):
             "bullShare": common.rnd(bull / (bull + bear) * 100, 0) if bull + bear else None}
 
 
+ST_FILE = common.DATA / "shorts" / "stocktwits.json"
+
+
+def stocktwits_collect(syms, pages=6, keep_days=90):
+    """Add newly seen tagged Stocktwits posts to a rolling store: {sym: [[id, created_at, +1/-1], ...]}.
+    Paging stops once it reaches posts already stored. No message text is kept."""
+    store = common.read_json(ST_FILE, {}) or {}
+    msgs = store.get("messages", {})
+    cutoff = (pd.Timestamp.utcnow() - pd.Timedelta(days=keep_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for s in syms:
+        have = msgs.get(s, [])
+        known = {m[0] for m in have}
+        newest = max(known) if known else 0
+        max_id, got = None, 0
+        for _ in range(pages):
+            url = f"https://api.stocktwits.com/api/2/streams/symbol/{s}.json" + (f"?max={max_id}" if max_id else "")
+            try:
+                batch = common.http_get(url, timeout=20, retries=1).json().get("messages", [])
+            except Exception as e:  # noqa: BLE001
+                log(f"{s} stocktwits page failed: {e}")
+                break
+            if not batch:
+                break
+            for m in batch:
+                tag = ((m.get("entities") or {}).get("sentiment") or {}).get("basic")
+                if tag in ("Bullish", "Bearish") and m["id"] not in known:
+                    have.append([m["id"], m["created_at"], 1 if tag == "Bullish" else -1])
+                    known.add(m["id"])
+                    got += 1
+            max_id = min(m["id"] for m in batch) - 1
+            if max_id < newest:
+                break
+            time.sleep(0.5)
+        msgs[s] = sorted([m for m in have if m[1] >= cutoff], key=lambda m: m[0])
+        log(f"  {s} stocktwits: +{got} tagged posts, {len(msgs[s])} stored since {msgs[s][0][1][:10] if msgs[s] else '-'}")
+    common.write_json(ST_FILE, {"updatedAt": common.utc_now_iso(), "messages": msgs}, compact=True)
+    return msgs
+
+
+def sentiment_series(msgs, syms, min_tagged=5):
+    """Daily % bullish per ticker (ET dates) and an equal-weight blend across tickers."""
+    daily = {}
+    for s in syms:
+        rows = msgs.get(s, [])
+        if not rows:
+            daily[s] = []
+            continue
+        df = pd.DataFrame(rows, columns=["id", "t", "tag"])
+        df["date"] = pd.to_datetime(df["t"], utc=True).dt.tz_convert(common.ET).dt.date
+        g = df.groupby("date")["tag"].agg(bull=lambda x: int((x > 0).sum()), bear=lambda x: int((x < 0).sum()))
+        daily[s] = [{"date": d.isoformat(), "bull": int(r.bull), "bear": int(r.bear),
+                     "share": common.rnd(r.bull / (r.bull + r.bear) * 100, 1) if r.bull + r.bear >= min_tagged else None}
+                    for d, r in g.iterrows()]
+    dates = sorted({x["date"] for v in daily.values() for x in v})
+    blended = []
+    for d in dates:
+        vals = [x["share"] for s in syms for x in daily[s] if x["date"] == d and x["share"] is not None]
+        if len(vals) >= 2:
+            blended.append({"date": d, "share": common.rnd(float(np.mean(vals)), 1), "tickers": len(vals)})
+    return {"daily": daily, "blended": blended, "minTagged": min_tagged,
+            "method": "Share of Bullish among Bullish+Bearish tagged Stocktwits posts per ET day (days with fewer than "
+                      f"{min_tagged} tagged posts are left blank). Blended = equal-weight average across tickers with data, "
+                      "shown only on days with at least 2."}
+
+
 def burry_posts(positions, limit=12):
     feed = common.http_get(BURRY_FEED, timeout=30).text
     posts = []
@@ -79,7 +144,7 @@ def burry_posts(positions, limit=12):
     return posts
 
 
-def run():
+def run(st_pages=6):
     cfg = common.read_json(POS_FILE)
     positions = cfg["positions"]
     syms = [p["symbol"] for p in positions]
@@ -160,6 +225,11 @@ def run():
     port_pnl = sum(w[r["symbol"]] * r["pnlPct"] for r in rows) if rows else None
 
     try:
+        sent = sentiment_series(stocktwits_collect(syms, pages=st_pages), syms)
+    except Exception as e:  # noqa: BLE001
+        log(f"stocktwits history failed: {e}")
+        sent = None
+    try:
         posts = burry_posts(positions)
     except Exception as e:  # noqa: BLE001
         log(f"burry feed failed: {e}")
@@ -172,6 +242,7 @@ def run():
                       "series": [{"t": t, "pnl": v} for t, v in port]},
         "series": {s: [{"t": t, "pnl": v} for t, v in pts] for s, pts in series.items()},
         "positions": rows,
+        "sentiment": sent,
         "burry": {"feed": BURRY_FEED, "posts": posts},
     }
     common.write_json(OUT, out)

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T21:14:08Z",
+  "generatedAt": "2026-12-03T22:56:17Z",
   "asOf": "2026-12-03",
   "weighting": "equal weight",
   "portfolio": {
@@ -124,7 +124,7 @@
       },
       {
         "t": "2026-12-03T15:30",
-        "pnl": 0.629
+        "pnl": 0.631
       }
     ]
   },
@@ -736,7 +736,7 @@
       },
       {
         "t": "2026-12-03T15:30",
-        "pnl": 1.835
+        "pnl": 1.845
       }
     ]
   },
@@ -752,8 +752,8 @@
       "dayPct": -1.17,
       "pnlPct": 3.17,
       "aboveWater": true,
-      "volume": 31271975.0,
-      "relVolume": 0.72,
+      "volume": 33063171.0,
+      "relVolume": 0.77,
       "shortPctFloat": 0.99,
       "daysToCover": 3.04,
       "shortInterestDate": "2026-11-13",
@@ -790,9 +790,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 10,
-        "bearish": 13,
-        "bullShare": 43.0
+        "bullish": 9,
+        "bearish": 10,
+        "bullShare": 47.0
       },
       "news": [
         {
@@ -1716,8 +1716,8 @@
       "dayPct": 0.46,
       "pnlPct": -0.04,
       "aboveWater": false,
-      "volume": 1920122.0,
-      "relVolume": 0.78,
+      "volume": 1978343.0,
+      "relVolume": 0.8,
       "shortPctFloat": 2.12,
       "daysToCover": 3.94,
       "shortInterestDate": "2026-11-13",
@@ -1754,9 +1754,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 14,
+        "bullish": 13,
         "bearish": 10,
-        "bullShare": 58.0
+        "bullShare": 57.0
       },
       "news": [
         {
@@ -2680,8 +2680,8 @@
       "dayPct": -0.47,
       "pnlPct": 4.55,
       "aboveWater": true,
-      "volume": 14220385.0,
-      "relVolume": 0.62,
+      "volume": 14574257.0,
+      "relVolume": 0.63,
       "shortPctFloat": 1.89,
       "daysToCover": 3.76,
       "shortInterestDate": "2026-11-13",
@@ -2724,6 +2724,12 @@
       },
       "news": [
         {
+          "title": "The Average S&P 500 Stock Is Up 6% This Quarter. The Index Is Down. These Are the Best and Worst Performers",
+          "date": "Dec 3, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/average-sp-500-stock-6-quarter-index-down-these-are-best-and-worst-performers"
+        },
+        {
           "title": "Costco's November Sales Surge as Its Value Strategy Pays Off",
           "date": "Dec 3, 2026",
           "publisher": "Zacks",
@@ -2742,6 +2748,12 @@
           "url": "https://www.nasdaq.com/articles/prediction-these-3-dividend-stocks-will-raise-their-payouts-early-2027-heres-why-all-3-are"
         },
         {
+          "title": "Walmart Sees Marketplace as Biggest Growth Opportunity, With Stores Speeding Delivery",
+          "date": "Dec 2, 2026",
+          "publisher": "MarketBeat",
+          "url": "https://www.nasdaq.com/articles/walmart-sees-marketplace-biggest-growth-opportunity-stores-speeding-delivery"
+        },
+        {
           "title": "What's Kroger's Probability of an Earnings Beat This Season?",
           "date": "Dec 2, 2026",
           "publisher": "Zacks",
@@ -2758,18 +2770,6 @@
           "date": "Dec 2, 2026",
           "publisher": "Zacks",
           "url": "https://www.nasdaq.com/articles/target-walmart-and-bjs-capex-plans-through-warren-buffetts-lens"
-        },
-        {
-          "title": "Walmart’s Core E-Commerce Breaks Even as CEO Bets on AI and Faster Delivery",
-          "date": "Dec 1, 2026",
-          "publisher": "MarketBeat",
-          "url": "https://www.nasdaq.com/articles/walmarts-core-e-commerce-breaks-even-ceo-bets-ai-and-faster-delivery"
-        },
-        {
-          "title": "Can Target Deliver on Its Raised 6% Full-Year Sales Outlook?",
-          "date": "Dec 1, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/can-target-deliver-its-raised-6-full-year-sales-outlook"
         }
       ],
       "exit": {
@@ -3644,8 +3644,8 @@
       "dayPct": -1.13,
       "pnlPct": -6.44,
       "aboveWater": false,
-      "volume": 13415623.0,
-      "relVolume": 0.57,
+      "volume": 15267815.0,
+      "relVolume": 0.64,
       "shortPctFloat": 2.5,
       "daysToCover": 2.18,
       "shortInterestDate": "2026-11-13",
@@ -3682,9 +3682,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 14,
-        "bearish": 0,
-        "bullShare": 100.0
+        "bullish": 13,
+        "bearish": 3,
+        "bullShare": 81.0
       },
       "news": [
         {
@@ -3799,7 +3799,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "warn",
-            "detail": "97% bullish and rising (prior avg 87%): euphoria can fuel squeezes, though extremes often precede reversals"
+            "detail": "90% bullish and rising (prior avg 87%): euphoria can fuel squeezes, though extremes often precede reversals"
           },
           {
             "name": "Analysts",
@@ -4604,12 +4604,12 @@
       "entryDate": "2026-11-27",
       "entryPrice": 101.35,
       "entryIsClose": false,
-      "price": 99.49,
-      "dayPct": -1.42,
-      "pnlPct": 1.84,
+      "price": 99.48,
+      "dayPct": -1.43,
+      "pnlPct": 1.85,
       "aboveWater": true,
-      "volume": 2145019.0,
-      "relVolume": 0.66,
+      "volume": 3699747.0,
+      "relVolume": 1.14,
       "shortPctFloat": 1.75,
       "daysToCover": 3.47,
       "shortInterestDate": "2026-11-13",
@@ -4640,8 +4640,8 @@
         },
         {
           "date": "2026-12-03",
-          "close": 99.49,
-          "pnlPct": 1.84
+          "close": 99.48,
+          "pnlPct": 1.85
         }
       ],
       "stocktwits": {
@@ -4705,30 +4705,30 @@
         "fails": 0,
         "warns": 1,
         "lossBudgetUsedPct": 0.0,
-        "stop": 105.73,
+        "stop": 105.72,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 2.5,
         "atrPct": 2.51,
         "levels": {
           "entry": 101.35,
-          "stop": 105.73,
+          "stop": 105.72,
           "ma20": 100.33,
           "ma50": 99.16,
           "ma200": 87.46,
           "high52": 102.96,
-          "lowSinceEntry": 99.49,
-          "last": 99.49
+          "lowSinceEntry": 99.48,
+          "last": 99.48
         },
         "checks": [
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$6.24 below the $105.73 stop (2.5 normal days' moves)"
+            "detail": "$6.24 below the $105.72 stop (2.5 normal days' moves)"
           },
           {
             "name": "Loss budget",
             "status": "ok",
-            "detail": "In profit; stopping out at $105.73 would cost 4.3% from entry"
+            "detail": "In profit; stopping out at $105.72 would cost 4.3% from entry"
           },
           {
             "name": "Recent move against you",
@@ -5549,7 +5549,7 @@
           ],
           [
             "2026-12-03",
-            99.49,
+            99.48,
             99.16,
             87.46
           ]
@@ -5922,9 +5922,9 @@
         },
         {
           "date": "2026-12-03",
-          "bull": 29,
-          "bear": 1,
-          "share": 96.7
+          "bull": 35,
+          "bear": 4,
+          "share": 89.7
         }
       ],
       "MET": [
@@ -6075,7 +6075,7 @@
       },
       {
         "date": "2026-12-03",
-        "share": 67.3,
+        "share": 65.6,
         "tickers": 4
       }
     ],

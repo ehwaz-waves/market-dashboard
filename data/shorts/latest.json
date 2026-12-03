@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T22:56:17Z",
+  "generatedAt": "2026-12-03T23:07:22Z",
   "asOf": "2026-12-03",
   "weighting": "equal weight",
   "portfolio": {
@@ -791,8 +791,8 @@
       "stocktwits": {
         "messages": 60,
         "bullish": 9,
-        "bearish": 10,
-        "bullShare": 47.0
+        "bearish": 12,
+        "bullShare": 43.0
       },
       "news": [
         {
@@ -907,7 +907,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "63% bullish (prior avg 58%)"
+            "detail": "61% bullish (prior avg 58%)"
           },
           {
             "name": "Analysts",
@@ -5593,8 +5593,8 @@
         {
           "date": "2026-12-03",
           "bull": 46,
-          "bear": 27,
-          "share": 63.0
+          "bear": 29,
+          "share": 61.3
         }
       ],
       "COST": [
@@ -6075,7 +6075,7 @@
       },
       {
         "date": "2026-12-03",
-        "share": 65.6,
+        "share": 65.2,
         "tickers": 4
       }
     ],

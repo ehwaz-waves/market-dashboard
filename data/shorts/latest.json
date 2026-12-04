@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:01:07Z",
+  "generatedAt": "2026-12-04T22:19:01Z",
   "asOf": "2026-12-04",
   "weighting": "equal weight",
   "portfolio": {
@@ -3028,7 +3028,7 @@
           {
             "name": "Burry",
             "status": "info",
-            "detail": "Mentioned in \"Big, Safe Stocks? Ranking the Stock Market’s Generals\" (2026-11-30)"
+            "detail": "Not mentioned in his recent posts"
           }
         ],
         "thesis": null,
@@ -3870,9 +3870,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 14,
+        "bullish": 12,
         "bearish": 7,
-        "bullShare": 67.0
+        "bullShare": 63.0
       },
       "news": [
         {
@@ -6306,105 +6306,6 @@
   },
   "burry": {
     "feed": "https://michaeljburry.substack.com/feed",
-    "posts": [
-      {
-        "title": "Build-A-Bear Part III: After the Fall, My Analysis",
-        "date": "2026-12-04",
-        "url": "https://michaeljburry.substack.com/p/build-a-bear-part-iii-after-the-fall",
-        "snippet": "Not taking an L Just Yet",
-        "mentions": [],
-        "paywalled": false
-      },
-      {
-        "title": "CU Universe Valuation Master Ranking with Complete All Map Update, December 3, 2026",
-        "date": "2026-12-03",
-        "url": "https://michaeljburry.substack.com/p/cu-universe-valuation-master-ranking",
-        "snippet": "Where Stocks Discusssed on CU during its First Year Rank Against Each Other Today",
-        "mentions": [],
-        "paywalled": true
-      },
-      {
-        "title": "NYC, City of Icons - Artist Lauren Karp Brings 24 Original Artworks & Murals to JFK’s New Terminal 6",
-        "date": "2026-12-01",
-        "url": "https://michaeljburry.substack.com/p/nyc-city-of-icons-artist-lauren-karp",
-        "snippet": "This story is close to my heart.",
-        "mentions": [],
-        "paywalled": false
-      },
-      {
-        "title": "Big, Safe Stocks? Ranking the Stock Market’s Generals",
-        "date": "2026-11-30",
-        "url": "https://michaeljburry.substack.com/p/big-safe-stocks-ranking-the-stock",
-        "snippet": "Foundations: A Forensic Ranking & Examination of the U.S. Market’s Most Respected Stocks",
-        "mentions": [
-          "WMT"
-        ],
-        "paywalled": false
-      },
-      {
-        "title": "Portpourri November 25, 2026",
-        "date": "2026-11-25",
-        "url": "https://michaeljburry.substack.com/p/portpourri-november-25-2026",
-        "snippet": "Welcome to the Second Edition of Portpourri, CU's Portfolio Review Feature",
-        "mentions": [],
-        "paywalled": true
-      },
-      {
-        "title": "Short Thoughts & Trading Post November 24, 2026",
-        "date": "2026-11-24",
-        "url": "https://michaeljburry.substack.com/p/short-thoughts-and-trading-post-november",
-        "snippet": "Jonathan Krinsky is my favorite technical analyst in part because he really likes history.",
-        "mentions": [],
-        "paywalled": false
-      },
-      {
-        "title": "Cassandra Unchained Reaches #1 Bestseller in Finance",
-        "date": "2026-11-24",
-        "url": "https://michaeljburry.substack.com/p/cassandra-unchained-reaches-1-bestseller",
-        "snippet": "Today, November 23rd 2026, is also the 1 year anniversary of CU",
-        "mentions": [],
-        "paywalled": true
-      },
-      {
-        "title": "Trading Post November 20, 2026 - Turn! Turn! Turn! -- Now a Free Post!",
-        "date": "2026-11-20",
-        "url": "https://michaeljburry.substack.com/p/trading-post-november-20-2026-turn",
-        "snippet": "A Time to Cast Away Stones, A Time to Gather Stones Together",
-        "mentions": [],
-        "paywalled": true
-      },
-      {
-        "title": "Trading Post November 19, 2026",
-        "date": "2026-11-19",
-        "url": "https://michaeljburry.substack.com/p/trading-post-november-19-2026",
-        "snippet": "Quickly, let’s run through these.Consider subscribing to Cassandra Unchained for Trading Posts like this one as well as Feature articles including the Heretic’s Guide to AI, History Rhymes, Foundations articles, Short Thoughts and the best chat discussions around.",
-        "mentions": [],
-        "paywalled": true
-      },
-      {
-        "title": "Trading Post November 16, 2026",
-        "date": "2026-11-16",
-        "url": "https://michaeljburry.substack.com/p/trading-post-november-16-2026",
-        "snippet": "Adobe (ADBE), Oracle (ORCL), Caterpillar (CAT), lululemon (LULU), Alphabet (GOOG, GOOGL) and more.",
-        "mentions": [],
-        "paywalled": true
-      },
-      {
-        "title": "How NVIDIA’s Changed Asian Revenue Reporting “Disappeared” Singapore - and What Else?",
-        "date": "2026-11-15",
-        "url": "https://michaeljburry.substack.com/p/how-nvidias-changed-asian-revenue",
-        "snippet": "Short Thoughts November 15, 2026 A Farewell to Arms",
-        "mentions": [],
-        "paywalled": false
-      },
-      {
-        "title": "Medicinal Whiskey Charity: Making Whiskey Pay in the Fight Against Childhood Illness",
-        "date": "2026-11-15",
-        "url": "https://michaeljburry.substack.com/p/medicinal-whiskey-charity-making",
-        "snippet": "Cassandra Unchained November 2026 Charity of the Month",
-        "mentions": [],
-        "paywalled": false
-      }
-    ]
+    "posts": []
   }
 }

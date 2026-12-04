@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-04T21:00:38Z",
+  "generatedAt": "2026-12-04T22:01:07Z",
   "asOf": "2026-12-04",
   "weighting": "equal weight",
   "portfolio": {
-    "pnlPct": 0.81,
+    "pnlPct": 0.82,
     "aboveWater": true,
     "series": [
       {
@@ -152,7 +152,7 @@
       },
       {
         "t": "2026-12-04T15:30",
-        "pnl": 0.792
+        "pnl": 0.854
       }
     ]
   },
@@ -304,7 +304,7 @@
       },
       {
         "t": "2026-12-04T15:30",
-        "pnl": 3.314
+        "pnl": 3.49
       }
     ],
     "COST": [
@@ -454,7 +454,7 @@
       },
       {
         "t": "2026-12-04T15:30",
-        "pnl": -0.949
+        "pnl": -0.947
       }
     ],
     "WMT": [
@@ -754,7 +754,7 @@
       },
       {
         "t": "2026-12-04T15:30",
-        "pnl": -4.222
+        "pnl": -4.128
       }
     ],
     "MET": [
@@ -904,7 +904,7 @@
       },
       {
         "t": "2026-12-04T15:30",
-        "pnl": 1.786
+        "pnl": 1.825
       }
     ]
   },
@@ -916,12 +916,12 @@
       "entryDate": "2026-11-27",
       "entryPrice": 358.19,
       "entryIsClose": false,
-      "price": 345.78,
-      "dayPct": -0.31,
-      "pnlPct": 3.46,
+      "price": 345.87,
+      "dayPct": -0.28,
+      "pnlPct": 3.44,
       "aboveWater": true,
-      "volume": 23545261.0,
-      "relVolume": 0.54,
+      "volume": 33524654.0,
+      "relVolume": 0.78,
       "shortPctFloat": 0.99,
       "daysToCover": 3.04,
       "shortInterestDate": "2026-11-13",
@@ -957,17 +957,23 @@
         },
         {
           "date": "2026-12-04",
-          "close": 345.78,
-          "pnlPct": 3.46
+          "close": 345.87,
+          "pnlPct": 3.44
         }
       ],
       "stocktwits": {
         "messages": 60,
         "bullish": 7,
-        "bearish": 11,
-        "bullShare": 39.0
+        "bearish": 8,
+        "bullShare": 47.0
       },
       "news": [
+        {
+          "title": "Apple Says Over 400,000 Apps Are Optimized For IPhone Duo",
+          "date": "Dec 4, 2026",
+          "publisher": "RTTNews",
+          "url": "https://www.nasdaq.com/articles/apple-says-over-400000-apps-are-optimized-iphone-duo"
+        },
         {
           "title": "Warren Buffett's Greatest Lesson to Investors Powered His Biggest-Ever Win -- and Still Rings True Today",
           "date": "Dec 4, 2026",
@@ -1009,12 +1015,6 @@
           "date": "Dec 4, 2026",
           "publisher": "Zacks",
           "url": "https://www.nasdaq.com/articles/grab-these-4-etfs-own-apple-warren-buffett"
-        },
-        {
-          "title": "1 Stat That Makes Apple Hard to Ignore This December",
-          "date": "Dec 4, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/1-stat-makes-apple-hard-ignore-december"
         }
       ],
       "exit": {
@@ -1022,35 +1022,35 @@
         "fails": 0,
         "warns": 1,
         "lossBudgetUsedPct": 0.0,
-        "stop": 364.13,
+        "stop": 364.22,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 7.34,
         "atrPct": 2.12,
         "levels": {
           "entry": 358.19,
-          "stop": 364.13,
-          "ma20": 351.11,
+          "stop": 364.22,
+          "ma20": 351.12,
           "ma50": 344.52,
           "ma200": 306.61,
           "high52": 358.54,
-          "lowSinceEntry": 345.78,
-          "last": 345.78
+          "lowSinceEntry": 345.87,
+          "last": 345.87
         },
         "checks": [
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$18.35 below the $364.13 stop (2.5 normal days' moves)"
+            "detail": "$18.35 below the $364.22 stop (2.5 normal days' moves)"
           },
           {
             "name": "Loss budget",
             "status": "ok",
-            "detail": "In profit; stopping out at $364.13 would cost 1.7% from entry"
+            "detail": "In profit; stopping out at $364.22 would cost 1.7% from entry"
           },
           {
             "name": "Recent move against you",
             "status": "ok",
-            "detail": "Down -3.6% over 5 days"
+            "detail": "Down -3.5% over 5 days"
           },
           {
             "name": "New 52-week high",
@@ -1065,7 +1065,7 @@
           {
             "name": "Strength vs QQQ (20 days)",
             "status": "ok",
-            "detail": "Lagging QQQ by -0.7%"
+            "detail": "Lagging QQQ by -0.6%"
           },
           {
             "name": "Earnings",
@@ -1871,7 +1871,7 @@
           ],
           [
             "2026-12-04",
-            345.78,
+            345.87,
             344.52,
             306.61
           ]
@@ -1885,19 +1885,19 @@
       "entryDate": "2026-11-27",
       "entryPrice": 1094.77,
       "entryIsClose": false,
-      "price": 1105.34,
-      "dayPct": 0.92,
-      "pnlPct": -0.97,
+      "price": 1105.04,
+      "dayPct": 0.89,
+      "pnlPct": -0.94,
       "aboveWater": false,
-      "volume": 1678529.0,
-      "relVolume": 0.68,
+      "volume": 2293318.0,
+      "relVolume": 0.93,
       "shortPctFloat": 2.12,
       "daysToCover": 3.94,
       "shortInterestDate": "2026-11-13",
       "fiftyTwoWeekHigh": 1123.67,
       "fiftyTwoWeekLow": 844.06,
       "targetMeanPrice": 1095.58,
-      "trailingPE": 52.7,
+      "trailingPE": 53.4,
       "daily": [
         {
           "date": "2026-11-27",
@@ -1926,8 +1926,8 @@
         },
         {
           "date": "2026-12-04",
-          "close": 1105.34,
-          "pnlPct": -0.97
+          "close": 1105.04,
+          "pnlPct": -0.94
         }
       ],
       "stocktwits": {
@@ -1990,7 +1990,7 @@
         "status": "exit signal",
         "fails": 1,
         "warns": 6,
-        "lossBudgetUsedPct": 44.1,
+        "lossBudgetUsedPct": 42.8,
         "stop": 1118.76,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 17.73,
@@ -1998,23 +1998,23 @@
         "levels": {
           "entry": 1094.77,
           "stop": 1118.76,
-          "ma20": 1072.63,
-          "ma50": 997.3,
-          "ma200": 955.26,
+          "ma20": 1072.62,
+          "ma50": 997.29,
+          "ma200": 955.25,
           "high52": 1097.81,
           "lowSinceEntry": 1077.06,
-          "last": 1105.34
+          "last": 1105.04
         },
         "checks": [
           {
             "name": "Stop level",
             "status": "warn",
-            "detail": "Only $13.42 below the $1118.76 stop, less than one normal day's move ($17.73)"
+            "detail": "Only $13.72 below the $1118.76 stop, less than one normal day's move ($17.73)"
           },
           {
             "name": "Loss budget",
             "status": "warn",
-            "detail": "Down 1.0% of a 2.2% maximum: 44% of the loss budget used"
+            "detail": "Down 0.9% of a 2.2% maximum: 43% of the loss budget used"
           },
           {
             "name": "Recent move against you",
@@ -2029,7 +2029,7 @@
           {
             "name": "Trend (50-day avg)",
             "status": "warn",
-            "detail": "Above a rising 50-day average ($997.30): uptrend intact"
+            "detail": "Above a rising 50-day average ($997.29): uptrend intact"
           },
           {
             "name": "Strength vs QQQ (20 days)",
@@ -2840,9 +2840,9 @@
           ],
           [
             "2026-12-04",
-            1105.34,
-            997.3,
-            955.26
+            1105.04,
+            997.29,
+            955.25
           ]
         ]
       }
@@ -2854,19 +2854,19 @@
       "entryDate": "2026-11-27",
       "entryPrice": 132.05,
       "entryIsClose": false,
-      "price": 126.79,
-      "dayPct": 0.6,
-      "pnlPct": 3.98,
+      "price": 126.76,
+      "dayPct": 0.57,
+      "pnlPct": 4.01,
       "aboveWater": true,
-      "volume": 11490185.0,
-      "relVolume": 0.5,
+      "volume": 19418879.0,
+      "relVolume": 0.85,
       "shortPctFloat": 1.89,
       "daysToCover": 3.76,
       "shortInterestDate": "2026-11-13",
       "fiftyTwoWeekHigh": 135.16,
       "fiftyTwoWeekLow": 102.15,
       "targetMeanPrice": 136.8,
-      "trailingPE": 48.0,
+      "trailingPE": 45.9,
       "daily": [
         {
           "date": "2026-11-27",
@@ -2895,8 +2895,8 @@
         },
         {
           "date": "2026-12-04",
-          "close": 126.79,
-          "pnlPct": 3.98
+          "close": 126.76,
+          "pnlPct": 4.01
         }
       ],
       "stocktwits": {
@@ -2972,13 +2972,13 @@
           "ma200": 118.72,
           "high52": 133.88,
           "lowSinceEntry": 126.04,
-          "last": 126.79
+          "last": 126.76
         },
         "checks": [
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$6.26 below the $133.05 stop (2.2 normal days' moves)"
+            "detail": "$6.29 below the $133.05 stop (2.2 normal days' moves)"
           },
           {
             "name": "Loss budget",
@@ -3028,7 +3028,7 @@
           {
             "name": "Burry",
             "status": "info",
-            "detail": "Not mentioned in his recent posts"
+            "detail": "Mentioned in \"Big, Safe Stocks? Ranking the Stock Market’s Generals\" (2026-11-30)"
           }
         ],
         "thesis": null,
@@ -3809,7 +3809,7 @@
           ],
           [
             "2026-12-04",
-            126.79,
+            126.76,
             120.44,
             118.72
           ]
@@ -3823,19 +3823,19 @@
       "entryDate": "2026-11-27",
       "entryPrice": 170.77,
       "entryIsClose": false,
-      "price": 177.94,
-      "dayPct": -2.11,
-      "pnlPct": -4.2,
+      "price": 177.92,
+      "dayPct": -2.12,
+      "pnlPct": -4.19,
       "aboveWater": false,
-      "volume": 11530095.0,
-      "relVolume": 0.5,
+      "volume": 14616261.0,
+      "relVolume": 0.63,
       "shortPctFloat": 2.5,
       "daysToCover": 2.18,
       "shortInterestDate": "2026-11-13",
       "fiftyTwoWeekHigh": 212.94,
       "fiftyTwoWeekLow": 106.37,
       "targetMeanPrice": 223.06,
-      "trailingPE": 117.0,
+      "trailingPE": 119.4,
       "daily": [
         {
           "date": "2026-11-27",
@@ -3864,15 +3864,15 @@
         },
         {
           "date": "2026-12-04",
-          "close": 177.94,
-          "pnlPct": -4.2
+          "close": 177.92,
+          "pnlPct": -4.19
         }
       ],
       "stocktwits": {
         "messages": 60,
         "bullish": 14,
-        "bearish": 6,
-        "bullShare": 70.0
+        "bearish": 7,
+        "bullShare": 67.0
       },
       "news": [
         {
@@ -3928,7 +3928,7 @@
         "status": "under pressure",
         "fails": 0,
         "warns": 1,
-        "lossBudgetUsedPct": 35.9,
+        "lossBudgetUsedPct": 35.8,
         "stop": 190.72,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 9.29,
@@ -3941,13 +3941,13 @@
           "ma200": 155.62,
           "high52": 209.05,
           "lowSinceEntry": 168.39,
-          "last": 177.94
+          "last": 177.92
         },
         "checks": [
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$12.78 below the $190.72 stop (1.4 normal days' moves)"
+            "detail": "$12.80 below the $190.72 stop (1.4 normal days' moves)"
           },
           {
             "name": "Loss budget",
@@ -3957,7 +3957,7 @@
           {
             "name": "Recent move against you",
             "status": "info",
-            "detail": "-2.1% last day, +3.4% over 5 days (normal day about 5.2%)"
+            "detail": "-2.1% last day, +3.3% over 5 days (normal day about 5.2%)"
           },
           {
             "name": "New 52-week high",
@@ -3972,7 +3972,7 @@
           {
             "name": "Strength vs QQQ (20 days)",
             "status": "warn",
-            "detail": "Beating QQQ by +13.4%: buyers still favor it"
+            "detail": "Beating QQQ by +13.5%: buyers still favor it"
           },
           {
             "name": "Earnings",
@@ -3987,7 +3987,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "ok",
-            "detail": "Bullishness fading: 72% vs 88% before"
+            "detail": "Bullishness fading: 71% vs 88% before"
           },
           {
             "name": "Analysts",
@@ -4778,7 +4778,7 @@
           ],
           [
             "2026-12-04",
-            177.94,
+            177.92,
             181.7,
             155.62
           ]
@@ -4796,15 +4796,15 @@
       "dayPct": 0.05,
       "pnlPct": 1.8,
       "aboveWater": true,
-      "volume": 1591038.0,
-      "relVolume": 0.49,
+      "volume": 2544240.0,
+      "relVolume": 0.78,
       "shortPctFloat": 1.75,
       "daysToCover": 3.47,
       "shortInterestDate": "2026-11-13",
       "fiftyTwoWeekHigh": 106.72,
       "fiftyTwoWeekLow": 67.33,
       "targetMeanPrice": 111.71,
-      "trailingPE": 12.8,
+      "trailingPE": 13.0,
       "daily": [
         {
           "date": "2026-11-27",
@@ -4941,7 +4941,7 @@
           {
             "name": "Strength vs QQQ (20 days)",
             "status": "ok",
-            "detail": "Lagging QQQ by -1.4%"
+            "detail": "Lagging QQQ by -1.3%"
           },
           {
             "name": "Earnings",
@@ -5791,9 +5791,9 @@
         },
         {
           "date": "2026-12-04",
-          "bull": 41,
+          "bull": 42,
           "bear": 38,
-          "share": 51.9
+          "share": 52.5
         }
       ],
       "COST": [
@@ -6140,8 +6140,8 @@
         {
           "date": "2026-12-04",
           "bull": 34,
-          "bear": 13,
-          "share": 72.3
+          "bear": 14,
+          "share": 70.8
         }
       ],
       "MET": [
@@ -6297,7 +6297,7 @@
       },
       {
         "date": "2026-12-04",
-        "share": 67.5,
+        "share": 67.3,
         "tickers": 4
       }
     ],
@@ -6306,6 +6306,105 @@
   },
   "burry": {
     "feed": "https://michaeljburry.substack.com/feed",
-    "posts": []
+    "posts": [
+      {
+        "title": "Build-A-Bear Part III: After the Fall, My Analysis",
+        "date": "2026-12-04",
+        "url": "https://michaeljburry.substack.com/p/build-a-bear-part-iii-after-the-fall",
+        "snippet": "Not taking an L Just Yet",
+        "mentions": [],
+        "paywalled": false
+      },
+      {
+        "title": "CU Universe Valuation Master Ranking with Complete All Map Update, December 3, 2026",
+        "date": "2026-12-03",
+        "url": "https://michaeljburry.substack.com/p/cu-universe-valuation-master-ranking",
+        "snippet": "Where Stocks Discusssed on CU during its First Year Rank Against Each Other Today",
+        "mentions": [],
+        "paywalled": true
+      },
+      {
+        "title": "NYC, City of Icons - Artist Lauren Karp Brings 24 Original Artworks & Murals to JFK’s New Terminal 6",
+        "date": "2026-12-01",
+        "url": "https://michaeljburry.substack.com/p/nyc-city-of-icons-artist-lauren-karp",
+        "snippet": "This story is close to my heart.",
+        "mentions": [],
+        "paywalled": false
+      },
+      {
+        "title": "Big, Safe Stocks? Ranking the Stock Market’s Generals",
+        "date": "2026-11-30",
+        "url": "https://michaeljburry.substack.com/p/big-safe-stocks-ranking-the-stock",
+        "snippet": "Foundations: A Forensic Ranking & Examination of the U.S. Market’s Most Respected Stocks",
+        "mentions": [
+          "WMT"
+        ],
+        "paywalled": false
+      },
+      {
+        "title": "Portpourri November 25, 2026",
+        "date": "2026-11-25",
+        "url": "https://michaeljburry.substack.com/p/portpourri-november-25-2026",
+        "snippet": "Welcome to the Second Edition of Portpourri, CU's Portfolio Review Feature",
+        "mentions": [],
+        "paywalled": true
+      },
+      {
+        "title": "Short Thoughts & Trading Post November 24, 2026",
+        "date": "2026-11-24",
+        "url": "https://michaeljburry.substack.com/p/short-thoughts-and-trading-post-november",
+        "snippet": "Jonathan Krinsky is my favorite technical analyst in part because he really likes history.",
+        "mentions": [],
+        "paywalled": false
+      },
+      {
+        "title": "Cassandra Unchained Reaches #1 Bestseller in Finance",
+        "date": "2026-11-24",
+        "url": "https://michaeljburry.substack.com/p/cassandra-unchained-reaches-1-bestseller",
+        "snippet": "Today, November 23rd 2026, is also the 1 year anniversary of CU",
+        "mentions": [],
+        "paywalled": true
+      },
+      {
+        "title": "Trading Post November 20, 2026 - Turn! Turn! Turn! -- Now a Free Post!",
+        "date": "2026-11-20",
+        "url": "https://michaeljburry.substack.com/p/trading-post-november-20-2026-turn",
+        "snippet": "A Time to Cast Away Stones, A Time to Gather Stones Together",
+        "mentions": [],
+        "paywalled": true
+      },
+      {
+        "title": "Trading Post November 19, 2026",
+        "date": "2026-11-19",
+        "url": "https://michaeljburry.substack.com/p/trading-post-november-19-2026",
+        "snippet": "Quickly, let’s run through these.Consider subscribing to Cassandra Unchained for Trading Posts like this one as well as Feature articles including the Heretic’s Guide to AI, History Rhymes, Foundations articles, Short Thoughts and the best chat discussions around.",
+        "mentions": [],
+        "paywalled": true
+      },
+      {
+        "title": "Trading Post November 16, 2026",
+        "date": "2026-11-16",
+        "url": "https://michaeljburry.substack.com/p/trading-post-november-16-2026",
+        "snippet": "Adobe (ADBE), Oracle (ORCL), Caterpillar (CAT), lululemon (LULU), Alphabet (GOOG, GOOGL) and more.",
+        "mentions": [],
+        "paywalled": true
+      },
+      {
+        "title": "How NVIDIA’s Changed Asian Revenue Reporting “Disappeared” Singapore - and What Else?",
+        "date": "2026-11-15",
+        "url": "https://michaeljburry.substack.com/p/how-nvidias-changed-asian-revenue",
+        "snippet": "Short Thoughts November 15, 2026 A Farewell to Arms",
+        "mentions": [],
+        "paywalled": false
+      },
+      {
+        "title": "Medicinal Whiskey Charity: Making Whiskey Pay in the Fight Against Childhood Illness",
+        "date": "2026-11-15",
+        "url": "https://michaeljburry.substack.com/p/medicinal-whiskey-charity-making",
+        "snippet": "Cassandra Unchained November 2026 Charity of the Month",
+        "mentions": [],
+        "paywalled": false
+      }
+    ]
   }
 }

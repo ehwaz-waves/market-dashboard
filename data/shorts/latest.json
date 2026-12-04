@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-04T19:20:02Z",
+  "generatedAt": "2026-12-04T21:00:38Z",
   "asOf": "2026-12-04",
   "weighting": "equal weight",
   "portfolio": {
-    "pnlPct": 0.64,
+    "pnlPct": 0.81,
     "aboveWater": true,
     "series": [
       {
@@ -144,7 +144,15 @@
       },
       {
         "t": "2026-12-04T13:30",
-        "pnl": 0.645
+        "pnl": 0.722
+      },
+      {
+        "t": "2026-12-04T14:30",
+        "pnl": 1.067
+      },
+      {
+        "t": "2026-12-04T15:30",
+        "pnl": 0.792
       }
     ]
   },
@@ -288,7 +296,15 @@
       },
       {
         "t": "2026-12-04T13:30",
-        "pnl": 3.373
+        "pnl": 3.467
+      },
+      {
+        "t": "2026-12-04T14:30",
+        "pnl": 3.8
+      },
+      {
+        "t": "2026-12-04T15:30",
+        "pnl": 3.314
       }
     ],
     "COST": [
@@ -430,7 +446,15 @@
       },
       {
         "t": "2026-12-04T13:30",
-        "pnl": -0.77
+        "pnl": -0.667
+      },
+      {
+        "t": "2026-12-04T14:30",
+        "pnl": -0.732
+      },
+      {
+        "t": "2026-12-04T15:30",
+        "pnl": -0.949
       }
     ],
     "WMT": [
@@ -572,7 +596,15 @@
       },
       {
         "t": "2026-12-04T13:30",
-        "pnl": 4.051
+        "pnl": 4.127
+      },
+      {
+        "t": "2026-12-04T14:30",
+        "pnl": 4.017
+      },
+      {
+        "t": "2026-12-04T15:30",
+        "pnl": 4.029
       }
     ],
     "PLTR": [
@@ -714,7 +746,15 @@
       },
       {
         "t": "2026-12-04T13:30",
-        "pnl": -5.229
+        "pnl": -5.171
+      },
+      {
+        "t": "2026-12-04T14:30",
+        "pnl": -3.707
+      },
+      {
+        "t": "2026-12-04T15:30",
+        "pnl": -4.222
       }
     ],
     "MET": [
@@ -856,7 +896,15 @@
       },
       {
         "t": "2026-12-04T13:30",
-        "pnl": 1.801
+        "pnl": 1.855
+      },
+      {
+        "t": "2026-12-04T14:30",
+        "pnl": 1.959
+      },
+      {
+        "t": "2026-12-04T15:30",
+        "pnl": 1.786
       }
     ]
   },
@@ -868,12 +916,12 @@
       "entryDate": "2026-11-27",
       "entryPrice": 358.19,
       "entryIsClose": false,
-      "price": 346.14,
-      "dayPct": -0.2,
-      "pnlPct": 3.36,
+      "price": 345.78,
+      "dayPct": -0.31,
+      "pnlPct": 3.46,
       "aboveWater": true,
-      "volume": 16874433.0,
-      "relVolume": 0.39,
+      "volume": 23545261.0,
+      "relVolume": 0.54,
       "shortPctFloat": 0.99,
       "daysToCover": 3.04,
       "shortInterestDate": "2026-11-13",
@@ -909,17 +957,23 @@
         },
         {
           "date": "2026-12-04",
-          "close": 346.14,
-          "pnlPct": 3.36
+          "close": 345.78,
+          "pnlPct": 3.46
         }
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 10,
-        "bearish": 8,
-        "bullShare": 56.0
+        "bullish": 7,
+        "bearish": 11,
+        "bullShare": 39.0
       },
       "news": [
+        {
+          "title": "Warren Buffett's Greatest Lesson to Investors Powered His Biggest-Ever Win -- and Still Rings True Today",
+          "date": "Dec 4, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/warren-buffetts-greatest-lesson-investors-powered-his-biggest-ever-win-and-still-rings"
+        },
         {
           "title": "Apple IPhone 18, 18e Rumored To Share A20 Chipset And 9GB RAM",
           "date": "Dec 4, 2026",
@@ -961,12 +1015,6 @@
           "date": "Dec 4, 2026",
           "publisher": "The Motley Fool",
           "url": "https://www.nasdaq.com/articles/1-stat-makes-apple-hard-ignore-december"
-        },
-        {
-          "title": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets",
-          "date": "Dec 3, 2026",
-          "publisher": "Barchart",
-          "url": "https://www.nasdaq.com/articles/stocks-pressured-bitcoin-rout-spurs-risk-asset-markets"
         }
       ],
       "exit": {
@@ -974,50 +1022,50 @@
         "fails": 0,
         "warns": 1,
         "lossBudgetUsedPct": 0.0,
-        "stop": 364.22,
+        "stop": 364.13,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
-        "atr": 7.23,
-        "atrPct": 2.09,
+        "atr": 7.34,
+        "atrPct": 2.12,
         "levels": {
           "entry": 358.19,
-          "stop": 364.22,
-          "ma20": 351.13,
-          "ma50": 344.53,
+          "stop": 364.13,
+          "ma20": 351.11,
+          "ma50": 344.52,
           "ma200": 306.61,
           "high52": 358.54,
-          "lowSinceEntry": 346.14,
-          "last": 346.14
+          "lowSinceEntry": 345.78,
+          "last": 345.78
         },
         "checks": [
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$18.08 below the $364.22 stop (2.5 normal days' moves)"
+            "detail": "$18.35 below the $364.13 stop (2.5 normal days' moves)"
           },
           {
             "name": "Loss budget",
             "status": "ok",
-            "detail": "In profit; stopping out at $364.22 would cost 1.7% from entry"
+            "detail": "In profit; stopping out at $364.13 would cost 1.7% from entry"
           },
           {
             "name": "Recent move against you",
             "status": "ok",
-            "detail": "Down -3.5% over 5 days"
+            "detail": "Down -3.6% over 5 days"
           },
           {
             "name": "New 52-week high",
             "status": "ok",
-            "detail": "3.6% below the 52-week high of $358.54 (2026-11-27)"
+            "detail": "3.7% below the 52-week high of $358.54 (2026-11-27)"
           },
           {
             "name": "Trend (50-day avg)",
             "status": "warn",
-            "detail": "Above a rising 50-day average ($344.53): uptrend intact"
+            "detail": "Above a rising 50-day average ($344.52): uptrend intact"
           },
           {
             "name": "Strength vs QQQ (20 days)",
             "status": "ok",
-            "detail": "Lagging QQQ by -0.9%"
+            "detail": "Lagging QQQ by -0.7%"
           },
           {
             "name": "Earnings",
@@ -1032,7 +1080,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "56% bullish (prior avg 50%)"
+            "detail": "52% bullish (prior avg 50%)"
           },
           {
             "name": "Analysts",
@@ -1823,8 +1871,8 @@
           ],
           [
             "2026-12-04",
-            346.14,
-            344.53,
+            345.78,
+            344.52,
             306.61
           ]
         ]
@@ -1837,19 +1885,19 @@
       "entryDate": "2026-11-27",
       "entryPrice": 1094.77,
       "entryIsClose": false,
-      "price": 1103.2,
-      "dayPct": 0.72,
-      "pnlPct": -0.77,
+      "price": 1105.34,
+      "dayPct": 0.92,
+      "pnlPct": -0.97,
       "aboveWater": false,
-      "volume": 1195255.0,
-      "relVolume": 0.49,
+      "volume": 1678529.0,
+      "relVolume": 0.68,
       "shortPctFloat": 2.12,
       "daysToCover": 3.94,
       "shortInterestDate": "2026-11-13",
       "fiftyTwoWeekHigh": 1123.67,
       "fiftyTwoWeekLow": 844.06,
       "targetMeanPrice": 1095.58,
-      "trailingPE": 53.3,
+      "trailingPE": 52.7,
       "daily": [
         {
           "date": "2026-11-27",
@@ -1878,15 +1926,15 @@
         },
         {
           "date": "2026-12-04",
-          "close": 1103.2,
-          "pnlPct": -0.77
+          "close": 1105.34,
+          "pnlPct": -0.97
         }
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 16,
+        "bullish": 15,
         "bearish": 4,
-        "bullShare": 80.0
+        "bullShare": 79.0
       },
       "news": [
         {
@@ -1941,37 +1989,37 @@
       "exit": {
         "status": "exit signal",
         "fails": 1,
-        "warns": 4,
-        "lossBudgetUsedPct": 35.1,
+        "warns": 6,
+        "lossBudgetUsedPct": 44.1,
         "stop": 1118.76,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 17.73,
-        "atrPct": 1.61,
+        "atrPct": 1.6,
         "levels": {
           "entry": 1094.77,
           "stop": 1118.76,
-          "ma20": 1072.53,
-          "ma50": 997.26,
-          "ma200": 955.25,
+          "ma20": 1072.63,
+          "ma50": 997.3,
+          "ma200": 955.26,
           "high52": 1097.81,
           "lowSinceEntry": 1077.06,
-          "last": 1103.2
+          "last": 1105.34
         },
         "checks": [
           {
             "name": "Stop level",
             "status": "warn",
-            "detail": "Only $15.56 below the $1118.76 stop, less than one normal day's move ($17.73)"
+            "detail": "Only $13.42 below the $1118.76 stop, less than one normal day's move ($17.73)"
           },
           {
             "name": "Loss budget",
-            "status": "info",
-            "detail": "Down 0.8% of a 2.2% maximum (35% used)"
+            "status": "warn",
+            "detail": "Down 1.0% of a 2.2% maximum: 44% of the loss budget used"
           },
           {
             "name": "Recent move against you",
             "status": "info",
-            "detail": "+0.7% last day, +0.5% over 5 days (normal day about 1.6%)"
+            "detail": "+0.9% last day, +0.7% over 5 days (normal day about 1.6%)"
           },
           {
             "name": "New 52-week high",
@@ -1981,12 +2029,12 @@
           {
             "name": "Trend (50-day avg)",
             "status": "warn",
-            "detail": "Above a rising 50-day average ($997.26): uptrend intact"
+            "detail": "Above a rising 50-day average ($997.30): uptrend intact"
           },
           {
             "name": "Strength vs QQQ (20 days)",
-            "status": "info",
-            "detail": "Roughly in line with QQQ (+4.8%)"
+            "status": "warn",
+            "detail": "Beating QQQ by +5.4%: buyers still favor it"
           },
           {
             "name": "Earnings",
@@ -2792,9 +2840,9 @@
           ],
           [
             "2026-12-04",
-            1103.2,
-            997.26,
-            955.25
+            1105.34,
+            997.3,
+            955.26
           ]
         ]
       }
@@ -2806,19 +2854,19 @@
       "entryDate": "2026-11-27",
       "entryPrice": 132.05,
       "entryIsClose": false,
-      "price": 126.7,
-      "dayPct": 0.52,
-      "pnlPct": 4.05,
+      "price": 126.79,
+      "dayPct": 0.6,
+      "pnlPct": 3.98,
       "aboveWater": true,
-      "volume": 7017766.0,
-      "relVolume": 0.31,
+      "volume": 11490185.0,
+      "relVolume": 0.5,
       "shortPctFloat": 1.89,
       "daysToCover": 3.76,
       "shortInterestDate": "2026-11-13",
       "fiftyTwoWeekHigh": 135.16,
       "fiftyTwoWeekLow": 102.15,
       "targetMeanPrice": 136.8,
-      "trailingPE": 45.9,
+      "trailingPE": 48.0,
       "daily": [
         {
           "date": "2026-11-27",
@@ -2847,8 +2895,8 @@
         },
         {
           "date": "2026-12-04",
-          "close": 126.7,
-          "pnlPct": 4.05
+          "close": 126.79,
+          "pnlPct": 3.98
         }
       ],
       "stocktwits": {
@@ -2858,6 +2906,12 @@
         "bullShare": 62.0
       },
       "news": [
+        {
+          "title": "Prediction: Walmart Will Beat the S&P 500 for the Fourth Consecutive Year in 2027",
+          "date": "Dec 4, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/prediction-walmart-will-beat-sp-500-fourth-consecutive-year-2027"
+        },
         {
           "title": "Alibaba or Walmart? Two Retail Giants, Two Very Different Bets for 2027",
           "date": "Dec 4, 2026",
@@ -2899,12 +2953,6 @@
           "date": "Dec 3, 2026",
           "publisher": "Zacks",
           "url": "https://www.nasdaq.com/articles/costcos-november-sales-surge-its-value-strategy-pays"
-        },
-        {
-          "title": "XLP, YRAM: Big ETF Inflows",
-          "date": "Dec 3, 2026",
-          "publisher": "BNK Invest",
-          "url": "https://www.nasdaq.com/articles/xlp-yram-big-etf-inflows"
         }
       ],
       "exit": {
@@ -2919,18 +2967,18 @@
         "levels": {
           "entry": 132.05,
           "stop": 133.05,
-          "ma20": 127.88,
+          "ma20": 127.89,
           "ma50": 120.44,
           "ma200": 118.72,
           "high52": 133.88,
           "lowSinceEntry": 126.04,
-          "last": 126.7
+          "last": 126.79
         },
         "checks": [
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$6.35 below the $133.05 stop (2.2 normal days' moves)"
+            "detail": "$6.26 below the $133.05 stop (2.2 normal days' moves)"
           },
           {
             "name": "Loss budget",
@@ -2945,7 +2993,7 @@
           {
             "name": "New 52-week high",
             "status": "ok",
-            "detail": "5.7% below the 52-week high of $133.88 (2026-05-19)"
+            "detail": "5.6% below the 52-week high of $133.88 (2026-05-19)"
           },
           {
             "name": "Trend (50-day avg)",
@@ -2955,7 +3003,7 @@
           {
             "name": "Strength vs QQQ (20 days)",
             "status": "ok",
-            "detail": "Lagging QQQ by -2.4%"
+            "detail": "Lagging QQQ by -1.9%"
           },
           {
             "name": "Earnings",
@@ -3761,7 +3809,7 @@
           ],
           [
             "2026-12-04",
-            126.7,
+            126.79,
             120.44,
             118.72
           ]
@@ -3775,19 +3823,19 @@
       "entryDate": "2026-11-27",
       "entryPrice": 170.77,
       "entryIsClose": false,
-      "price": 179.75,
-      "dayPct": -1.11,
-      "pnlPct": -5.26,
+      "price": 177.94,
+      "dayPct": -2.11,
+      "pnlPct": -4.2,
       "aboveWater": false,
-      "volume": 8182206.0,
-      "relVolume": 0.35,
+      "volume": 11530095.0,
+      "relVolume": 0.5,
       "shortPctFloat": 2.5,
       "daysToCover": 2.18,
       "shortInterestDate": "2026-11-13",
       "fiftyTwoWeekHigh": 212.94,
       "fiftyTwoWeekLow": 106.37,
       "targetMeanPrice": 223.06,
-      "trailingPE": 120.6,
+      "trailingPE": 117.0,
       "daily": [
         {
           "date": "2026-11-27",
@@ -3816,15 +3864,15 @@
         },
         {
           "date": "2026-12-04",
-          "close": 179.75,
-          "pnlPct": -5.26
+          "close": 177.94,
+          "pnlPct": -4.2
         }
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 17,
-        "bearish": 7,
-        "bullShare": 71.0
+        "bullish": 14,
+        "bearish": 6,
+        "bullShare": 70.0
       },
       "news": [
         {
@@ -3879,52 +3927,52 @@
       "exit": {
         "status": "under pressure",
         "fails": 0,
-        "warns": 2,
-        "lossBudgetUsedPct": 45.0,
+        "warns": 1,
+        "lossBudgetUsedPct": 35.9,
         "stop": 190.72,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
-        "atr": 9.27,
-        "atrPct": 5.16,
+        "atr": 9.29,
+        "atrPct": 5.22,
         "levels": {
           "entry": 170.77,
           "stop": 190.72,
-          "ma20": 166.59,
-          "ma50": 181.74,
-          "ma200": 155.63,
+          "ma20": 166.5,
+          "ma50": 181.7,
+          "ma200": 155.62,
           "high52": 209.05,
           "lowSinceEntry": 168.39,
-          "last": 179.75
+          "last": 177.94
         },
         "checks": [
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$10.97 below the $190.72 stop (1.2 normal days' moves)"
+            "detail": "$12.78 below the $190.72 stop (1.4 normal days' moves)"
           },
           {
             "name": "Loss budget",
-            "status": "warn",
-            "detail": "Down 5.3% of a 11.7% maximum: 45% of the loss budget used"
+            "status": "info",
+            "detail": "Down 4.2% of a 11.7% maximum (36% used)"
           },
           {
             "name": "Recent move against you",
             "status": "info",
-            "detail": "-1.1% last day, +4.4% over 5 days (normal day about 5.2%)"
+            "detail": "-2.1% last day, +3.4% over 5 days (normal day about 5.2%)"
           },
           {
             "name": "New 52-week high",
             "status": "ok",
-            "detail": "16.3% below the 52-week high of $209.05 (2026-10-09)"
+            "detail": "17.5% below the 52-week high of $209.05 (2026-10-09)"
           },
           {
             "name": "Trend (50-day avg)",
             "status": "ok",
-            "detail": "Below a falling 50-day average ($181.74): downtrend intact"
+            "detail": "Below a falling 50-day average ($181.70): downtrend intact"
           },
           {
             "name": "Strength vs QQQ (20 days)",
             "status": "warn",
-            "detail": "Beating QQQ by +14.1%: buyers still favor it"
+            "detail": "Beating QQQ by +13.4%: buyers still favor it"
           },
           {
             "name": "Earnings",
@@ -3944,7 +3992,7 @@
           {
             "name": "Analysts",
             "status": "info",
-            "detail": "Average target $223 (+24% vs price)"
+            "detail": "Average target $223 (+25% vs price)"
           },
           {
             "name": "Burry",
@@ -4730,9 +4778,9 @@
           ],
           [
             "2026-12-04",
-            179.75,
-            181.74,
-            155.63
+            177.94,
+            181.7,
+            155.62
           ]
         ]
       }
@@ -4748,15 +4796,15 @@
       "dayPct": 0.05,
       "pnlPct": 1.8,
       "aboveWater": true,
-      "volume": 795419.0,
-      "relVolume": 0.24,
+      "volume": 1591038.0,
+      "relVolume": 0.49,
       "shortPctFloat": 1.75,
       "daysToCover": 3.47,
       "shortInterestDate": "2026-11-13",
       "fiftyTwoWeekHigh": 106.72,
       "fiftyTwoWeekLow": 67.33,
       "targetMeanPrice": 111.71,
-      "trailingPE": 13.0,
+      "trailingPE": 12.8,
       "daily": [
         {
           "date": "2026-11-27",
@@ -4883,7 +4931,7 @@
           {
             "name": "New 52-week high",
             "status": "ok",
-            "detail": "3.5% below the 52-week high of $102.96 (2026-10-22)"
+            "detail": "3.4% below the 52-week high of $102.96 (2026-10-22)"
           },
           {
             "name": "Trend (50-day avg)",
@@ -4893,7 +4941,7 @@
           {
             "name": "Strength vs QQQ (20 days)",
             "status": "ok",
-            "detail": "Lagging QQQ by -1.8%"
+            "detail": "Lagging QQQ by -1.4%"
           },
           {
             "name": "Earnings",
@@ -5743,9 +5791,9 @@
         },
         {
           "date": "2026-12-04",
-          "bull": 38,
-          "bear": 30,
-          "share": 55.9
+          "bull": 41,
+          "bear": 38,
+          "share": 51.9
         }
       ],
       "COST": [
@@ -6091,9 +6139,9 @@
         },
         {
           "date": "2026-12-04",
-          "bull": 29,
-          "bear": 11,
-          "share": 72.5
+          "bull": 34,
+          "bear": 13,
+          "share": 72.3
         }
       ],
       "MET": [
@@ -6249,7 +6297,7 @@
       },
       {
         "date": "2026-12-04",
-        "share": 68.6,
+        "share": 67.5,
         "tickers": 4
       }
     ],

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T23:07:22Z",
+  "generatedAt": "2026-12-04T13:59:44Z",
   "asOf": "2026-12-03",
   "weighting": "equal weight",
   "portfolio": {
@@ -752,15 +752,15 @@
       "dayPct": -1.17,
       "pnlPct": 3.17,
       "aboveWater": true,
-      "volume": 33063171.0,
-      "relVolume": 0.77,
+      "volume": 33510000.0,
+      "relVolume": 0.78,
       "shortPctFloat": 0.99,
       "daysToCover": 3.04,
       "shortInterestDate": "2026-11-13",
       "fiftyTwoWeekHigh": 360.83,
       "fiftyTwoWeekLow": 243.42,
       "targetMeanPrice": 347.36,
-      "trailingPE": 38.6,
+      "trailingPE": 39.1,
       "daily": [
         {
           "date": "2026-11-27",
@@ -790,11 +790,29 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 9,
-        "bearish": 12,
-        "bullShare": 43.0
+        "bullish": 14,
+        "bearish": 6,
+        "bullShare": 70.0
       },
       "news": [
+        {
+          "title": "Apple and Nvidia Can't Make Their Chips Without This Foundry Company. Here's Why Its Stock Could Soar.",
+          "date": "Dec 4, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/apple-and-nvidia-cant-make-their-chips-without-foundry-company-heres-why-its-stock-could"
+        },
+        {
+          "title": "Grab These 4 ETFs to Own Apple Like Warren Buffett",
+          "date": "Dec 4, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/grab-these-4-etfs-own-apple-warren-buffett"
+        },
+        {
+          "title": "1 Stat That Makes Apple Hard to Ignore This December",
+          "date": "Dec 4, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/1-stat-makes-apple-hard-ignore-december"
+        },
         {
           "title": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets",
           "date": "Dec 3, 2026",
@@ -824,24 +842,6 @@
           "date": "Dec 3, 2026",
           "publisher": "Zacks",
           "url": "https://www.nasdaq.com/articles/can-mps-strategic-partnerships-fuel-its-rare-earth-ambitions"
-        },
-        {
-          "title": "My Top 5 AI Stocks to Buy Before 2027",
-          "date": "Dec 3, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/my-top-5-ai-stocks-buy-2027"
-        },
-        {
-          "title": "Only Two \"Magnificent Seven\" Stocks Are Beating the S&P 500 This Year. Are the Losers Smart Buys Now?",
-          "date": "Dec 2, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/only-two-magnificent-seven-stocks-are-beating-sp-500-year-are-losers-smart-buys-now"
-        },
-        {
-          "title": "Remembering Warren Buffett: Invaluable Lessons Every Investor Can Carry Into 2027",
-          "date": "Dec 2, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/remembering-warren-buffett-invaluable-lessons-every-investor-can-carry-2027"
         }
       ],
       "exit": {
@@ -907,7 +907,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "61% bullish (prior avg 58%)"
+            "detail": "82% bullish (prior avg 50%)"
           },
           {
             "name": "Analysts",
@@ -1716,14 +1716,14 @@
       "dayPct": 0.46,
       "pnlPct": -0.04,
       "aboveWater": false,
-      "volume": 1978343.0,
-      "relVolume": 0.8,
+      "volume": 2010600.0,
+      "relVolume": 0.82,
       "shortPctFloat": 2.12,
       "daysToCover": 3.94,
       "shortInterestDate": "2026-11-13",
       "fiftyTwoWeekHigh": 1123.67,
       "fiftyTwoWeekLow": 844.06,
-      "targetMeanPrice": 1095.5,
+      "targetMeanPrice": 1095.58,
       "trailingPE": 52.9,
       "daily": [
         {
@@ -1754,11 +1754,23 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 13,
+        "bullish": 16,
         "bearish": 10,
-        "bullShare": 57.0
+        "bullShare": 62.0
       },
       "news": [
+        {
+          "title": "My Top 5 “Safe” Stocks to Buy Before 2027",
+          "date": "Dec 4, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/my-top-5-safe-stocks-buy-2027"
+        },
+        {
+          "title": "The Zacks Analyst Blog Highlights Costco, Walmart and BJ's Wholesale Club",
+          "date": "Dec 4, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/zacks-analyst-blog-highlights-costco-walmart-and-bjs-wholesale-club"
+        },
         {
           "title": "Costco's November Sales Surge as Its Value Strategy Pays Off",
           "date": "Dec 3, 2026",
@@ -1794,18 +1806,6 @@
           "date": "Dec 3, 2026",
           "publisher": "RTTNews",
           "url": "https://www.nasdaq.com/articles/costco-wholesale-sales-comps-rise-november-q1"
-        },
-        {
-          "title": "Tech Stocks Took a Beating in November—These 3 Consumer Staples Stocks Thrived",
-          "date": "Dec 2, 2026",
-          "publisher": "MarketBeat",
-          "url": "https://www.nasdaq.com/articles/tech-stocks-took-beating-november-these-3-consumer-staples-stocks-thrived"
-        },
-        {
-          "title": "Walmart's Advertising Business Booms: Can It Sustain the Momentum?",
-          "date": "Dec 2, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/walmarts-advertising-business-booms-can-it-sustain-momentum"
         }
       ],
       "exit": {
@@ -1861,7 +1861,7 @@
           {
             "name": "Earnings",
             "status": "warn",
-            "detail": "Reports 2026-12-10 (in 7 days): overnight gap risk"
+            "detail": "Reports 2026-12-10 (in 6 days): overnight gap risk"
           },
           {
             "name": "Short-squeeze fuel",
@@ -1871,7 +1871,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "67% bullish (prior avg 70%)"
+            "detail": "65% bullish (prior avg 70%)"
           },
           {
             "name": "Analysts",
@@ -2680,8 +2680,8 @@
       "dayPct": -0.47,
       "pnlPct": 4.55,
       "aboveWater": true,
-      "volume": 14574257.0,
-      "relVolume": 0.63,
+      "volume": 14902300.0,
+      "relVolume": 0.65,
       "shortPctFloat": 1.89,
       "daysToCover": 3.76,
       "shortInterestDate": "2026-11-13",
@@ -2718,11 +2718,23 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 11,
-        "bearish": 9,
-        "bullShare": 55.0
+        "bullish": 13,
+        "bearish": 5,
+        "bullShare": 72.0
       },
       "news": [
+        {
+          "title": "Walmart Reportedly Plans Flipkart Employee Share Buyback As Rohit Bhagat Named Unit CEO",
+          "date": "Dec 4, 2026",
+          "publisher": "RTTNews",
+          "url": "https://www.nasdaq.com/articles/walmart-reportedly-plans-flipkart-employee-share-buyback-rohit-bhagat-named-unit-ceo"
+        },
+        {
+          "title": "The Zacks Analyst Blog Highlights Costco, Walmart and BJ's Wholesale Club",
+          "date": "Dec 4, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/zacks-analyst-blog-highlights-costco-walmart-and-bjs-wholesale-club"
+        },
         {
           "title": "The Average S&P 500 Stock Is Up 6% This Quarter. The Index Is Down. These Are the Best and Worst Performers",
           "date": "Dec 3, 2026",
@@ -2758,18 +2770,6 @@
           "date": "Dec 2, 2026",
           "publisher": "Zacks",
           "url": "https://www.nasdaq.com/articles/whats-krogers-probability-earnings-beat-season"
-        },
-        {
-          "title": "Walmart's Advertising Business Booms: Can It Sustain the Momentum?",
-          "date": "Dec 2, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/walmarts-advertising-business-booms-can-it-sustain-momentum"
-        },
-        {
-          "title": "Target, Walmart and BJ's Capex Plans Through Warren Buffett's Lens",
-          "date": "Dec 2, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/target-walmart-and-bjs-capex-plans-through-warren-buffetts-lens"
         }
       ],
       "exit": {
@@ -2834,8 +2834,8 @@
           },
           {
             "name": "Crowd (Stocktwits)",
-            "status": "ok",
-            "detail": "Bullishness fading: 43% vs 59% before"
+            "status": "info",
+            "detail": "56% bullish (prior avg 59%)"
           },
           {
             "name": "Analysts",
@@ -3644,8 +3644,8 @@
       "dayPct": -1.13,
       "pnlPct": -6.44,
       "aboveWater": false,
-      "volume": 15267815.0,
-      "relVolume": 0.64,
+      "volume": 15373000.0,
+      "relVolume": 0.65,
       "shortPctFloat": 2.5,
       "daysToCover": 2.18,
       "shortInterestDate": "2026-11-13",
@@ -3682,11 +3682,23 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 13,
-        "bearish": 3,
-        "bullShare": 81.0
+        "bullish": 10,
+        "bearish": 6,
+        "bullShare": 62.0
       },
       "news": [
+        {
+          "title": "Stocks Recover from Bitcoin Selloff as Cybersecurity Stocks and Chipmakers Rally",
+          "date": "Dec 4, 2026",
+          "publisher": "Barchart",
+          "url": "https://www.nasdaq.com/articles/stocks-recover-bitcoin-selloff-cybersecurity-stocks-and-chipmakers-rally"
+        },
+        {
+          "title": "Is Palantir Still a Millionaire-Maker Stock?",
+          "date": "Dec 4, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/palantir-still-millionaire-maker-stock"
+        },
         {
           "title": "Palantir Is Down 13% From Its High. Here's the Price at Which I'd Buy",
           "date": "Dec 3, 2026",
@@ -3722,24 +3734,12 @@
           "date": "Dec 2, 2026",
           "publisher": "Zacks",
           "url": "https://www.nasdaq.com/articles/palantir-stock-nearly-flat-over-year-pltr-worth-buying-now"
-        },
-        {
-          "title": "Why Is Palantir Technologies (PLTR) Up 2.9% Since Last Earnings Report?",
-          "date": "Dec 2, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/why-palantir-technologies-pltr-29-last-earnings-report"
-        },
-        {
-          "title": "Palantir Technologies vs. Synopsys: Which Technology Stock Is a Better Buy for 2027?",
-          "date": "Dec 1, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/palantir-technologies-vs-synopsys-which-technology-stock-better-buy-2027"
         }
       ],
       "exit": {
         "status": "under pressure",
         "fails": 0,
-        "warns": 5,
+        "warns": 4,
         "lossBudgetUsedPct": 55.1,
         "stop": 190.72,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
@@ -3798,8 +3798,8 @@
           },
           {
             "name": "Crowd (Stocktwits)",
-            "status": "warn",
-            "detail": "90% bullish and rising (prior avg 87%): euphoria can fuel squeezes, though extremes often precede reversals"
+            "status": "ok",
+            "detail": "Bullishness fading: 67% vs 88% before"
           },
           {
             "name": "Analysts",
@@ -4608,7 +4608,7 @@
       "dayPct": -1.43,
       "pnlPct": 1.85,
       "aboveWater": true,
-      "volume": 3699747.0,
+      "volume": 3699900.0,
       "relVolume": 1.14,
       "shortPctFloat": 1.75,
       "daysToCover": 3.47,
@@ -5592,9 +5592,15 @@
         },
         {
           "date": "2026-12-03",
-          "bull": 46,
-          "bear": 29,
-          "share": 61.3
+          "bull": 49,
+          "bear": 34,
+          "share": 59.0
+        },
+        {
+          "date": "2026-12-04",
+          "bull": 14,
+          "bear": 3,
+          "share": 82.4
         }
       ],
       "COST": [
@@ -5762,9 +5768,15 @@
         },
         {
           "date": "2026-12-03",
-          "bull": 10,
-          "bear": 5,
-          "share": 66.7
+          "bull": 13,
+          "bear": 7,
+          "share": 65.0
+        },
+        {
+          "date": "2026-12-04",
+          "bull": 3,
+          "bear": 1,
+          "share": null
         }
       ],
       "WMT": [
@@ -5872,9 +5884,15 @@
         },
         {
           "date": "2026-12-03",
-          "bull": 3,
+          "bull": 5,
           "bear": 4,
-          "share": 42.9
+          "share": 55.6
+        },
+        {
+          "date": "2026-12-04",
+          "bull": 1,
+          "bear": 0,
+          "share": null
         }
       ],
       "PLTR": [
@@ -5922,9 +5940,15 @@
         },
         {
           "date": "2026-12-03",
-          "bull": 35,
-          "bear": 4,
-          "share": 89.7
+          "bull": 42,
+          "bear": 9,
+          "share": 82.4
+        },
+        {
+          "date": "2026-12-04",
+          "bull": 6,
+          "bear": 3,
+          "share": 66.7
         }
       ],
       "MET": [
@@ -6075,8 +6099,13 @@
       },
       {
         "date": "2026-12-03",
-        "share": 65.2,
+        "share": 65.5,
         "tickers": 4
+      },
+      {
+        "date": "2026-12-04",
+        "share": 74.6,
+        "tickers": 2
       }
     ],
     "minTagged": 5,

@@ -14,10 +14,15 @@ from email.utils import parsedate_to_datetime
 import numpy as np
 import pandas as pd
 
-from . import common, sources
+from . import common, options, sources
 
 POS_FILE = common.DATA / "positions.json"
 OUT = common.DATA / "shorts" / "latest.json"
+# Real option fills and sizes stay on your machine: positions.private.json is gitignored, and the sized output
+# goes to latest.private.json (also gitignored), which the page loads when it exists. The public repo and site
+# only ever get the unsized view (estimated premium, figures per 1 contract).
+PRIVATE_POS = common.DATA / "positions.private.json"
+PRIVATE_OUT = common.DATA / "shorts" / "latest.private.json"
 BURRY_FEED = "https://michaeljburry.substack.com/feed"
 
 
@@ -144,12 +149,30 @@ def burry_posts(positions, limit=12):
     return posts
 
 
-def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date):
+FIFTHS = ["most bearish 20%", "20-40%", "middle 20%", "60-80%", "most benign 20%"]
+
+
+def market_state():
+    """Today's risk composite and where it sits among past readings (from the risk pipeline's files)."""
+    latest = common.read_json(common.DATA / "latest.json") or {}
+    blend = ((common.read_json(common.DATA / "history" / "altdata.json") or {}).get("blends") or {}).get("composite") or {}
+    score = (latest.get("composite") or {}).get("score")
+    q = blend.get("currentQuintile")
+    if score is None or not blend.get("enough") or not q:
+        return None
+    b = blend["buckets"][q - 1]
+    return {"score": score, "asOf": latest.get("asOf"), "fifth": q, "lo": b["lo"], "hi": b["hi"],
+            "avg60d": b["avg60d"], "up60d": b["up60d"], "since": blend.get("since")}
+
+
+def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date, market=None):
     """Rules for judging whether a short is still working.
 
-    status: "exit signal" (any hard rule broken), "under pressure" (2+ warnings, or any warning while
-    the short is losing money), else "holding".
-    Hard rules: a close at/above the stop, or a new 52-week high. Everything else is a warning or context.
+    status: "exit signal" (any hard rule broken), "take profit" (closed at/below the take-profit target),
+    "under pressure" (2+ warnings, or any warning while the short is losing money), else "holding".
+    Hard rules: a close at/above the stop, or a confirmed new 52-week high (a close more than 1 ATR above the
+    prior high, or two closes in a row above it). Everything else is a warning or context.
+    Take-profit target: only for positions with takeProfitAtr or targetPrice in positions.json.
     """
     if p.get("side", "short") != "short" or len(cs) < 60:
         return None
@@ -182,10 +205,30 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date)
             if pd.notna(a):
                 cands.append(run_low + 2.5 * float(a))
         stop = min(cands) if cands else entry + 2.5 * atr
+    # Take-profit target. Tested on QQQ shorts opened while the risk composite was in its most bearish fifth
+    # (Dec 2023 - Dec 2026): banking the gain at 2x the normal daily move beat holding for more, because
+    # sharp rebounds kept erasing the gains. A small sample (a few episodes), so it is opt-in per position.
+    target, target_src = None, None
+    if p.get("targetPrice"):
+        target, target_src = float(p["targetPrice"]), "your targetPrice"
+    elif p.get("takeProfitAtr"):
+        k = float(p["takeProfitAtr"])
+        a_entry = atr_s.loc[:ed].dropna()
+        a0 = float(a_entry.iloc[-1]) if len(a_entry) else atr
+        target = entry - k * a0
+        target_src = f"automatic: {k:g}x the normal daily move at entry (${a0:.2f}) below the entry price; it stays fixed"
     checks = []
 
     def add(name, status, detail):
         checks.append({"name": name, "status": status, "detail": detail})
+
+    if target:
+        gain_at = (1 - target / entry) * 100
+        if last <= target:
+            add("Take-profit target", "profit", f"Closed at ${last:.2f}, at or below the ${target:.2f} target (+{gain_at:.1f}% from entry): "
+                                                "bank the gain before a rebound takes it back")
+        else:
+            add("Take-profit target", "info", f"${last - target:.2f} above the ${target:.2f} target, which would lock in +{gain_at:.1f}% from entry")
 
     room = stop - last
     if last >= stop:
@@ -215,8 +258,19 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date)
         add("Recent move against you", "ok", f"Down {r5:.1f}% over 5 days")
     else:
         add("Recent move against you", "info", f"{d1:+.1f}% last day, {r5:+.1f}% over 5 days (normal day about {atr_pct:.1f}%)")
-    if last >= hi52:
-        add("New 52-week high", "fail", f"Closed above the 52-week high of ${hi52:.2f}: the clearest sign a short is wrong")
+    # A breakout only counts once it's decisive: a close more than one normal day's move (ATR) above the
+    # prior high, or two closes in a row above it. A marginal poke above the high is a warning.
+    prior_prev = cs.iloc[:-2].iloc[-252:]
+    two_days = len(cs) > 2 and float(cs.iloc[-2]) >= float(prior_prev.max()) and last >= hi52
+    if last >= hi52 + atr or two_days:
+        why = (f"{last - hi52:.2f} above it, more than a normal day's move (${atr:.2f})" if last >= hi52 + atr
+               else "the second close in a row above it")
+        add("New 52-week high", "fail", f"Closed at ${last:.2f}, above the 52-week high of ${hi52:.2f} ({why}): "
+                                        "a confirmed breakout, the clearest sign a short is wrong")
+    elif last >= hi52:
+        add("New 52-week high", "warn", f"Closed ${last - hi52:.2f} above the 52-week high of ${hi52:.2f}, less than a normal "
+                                        f"day's move (${atr:.2f}): not confirmed yet. Exit signal if it closes above "
+                                        f"${hi52 + atr:.2f}, or above the high again next session")
     else:
         add("New 52-week high", "ok", f"{(hi52 / last - 1) * 100:.1f}% below the 52-week high of ${hi52:.2f} ({common.iso(hi52_date)})")
     if ma50 and ma50_prev:
@@ -229,7 +283,7 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date)
             add("Trend (50-day avg)", "ok", f"Below a falling 50-day average (${ma50:.2f}): downtrend intact")
         else:
             add("Trend (50-day avg)", "info", f"Below the 50-day average (${ma50:.2f}), which is still rising")
-    q = qqq.dropna() if qqq is not None else None
+    q = qqq.dropna() if qqq is not None and p["symbol"] != "QQQ" else None  # QQQ vs itself says nothing
     if q is not None and len(q) > 21 and len(cs) > 21:
         r20 = ((cs.iloc[-1] / cs.iloc[-21]) / (q.iloc[-1] / q.iloc[-21]) - 1) * 100
         if r20 > 5:
@@ -238,7 +292,9 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date)
             add("Strength vs QQQ (20 days)", "ok", f"Lagging QQQ by {r20:.1f}%")
         else:
             add("Strength vs QQQ (20 days)", "info", f"Roughly in line with QQQ ({r20:+.1f}%)")
-    if earn_date:
+    if info.get("quoteType") == "ETF":
+        add("Earnings", "info", "ETF: no earnings date of its own, but its largest holdings' reports still move it")
+    elif earn_date:
         days = (pd.Timestamp(earn_date) - pd.Timestamp(common.now_et().date())).days
         if 0 <= days <= 14:
             add("Earnings", "warn", f"Reports {earn_date} (in {days} days): overnight gap risk")
@@ -263,6 +319,27 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date)
             add("Crowd (Stocktwits)", "ok", f"Bullishness fading: {cur:.0f}% vs {avg:.0f}% before")
         else:
             add("Crowd (Stocktwits)", "info", f"{cur:.0f}% bullish (prior avg {avg:.0f}%)")
+    # Market washout: for an index short, the risk composite is about the very thing you're short.
+    if p["symbol"] == "QQQ" and market:
+        m = market
+        rng = f"{m['lo']:+.2f} to {m['hi']:+.2f}"
+        if m["fifth"] == 1:
+            add("Market washout zone", "warn",
+                f"Risk composite {m['score']:+.2f} is in its most bearish 20% of days ({rng}). Since {m['since'][:4]}, readings this low "
+                f"were followed by QQQ averaging {m['avg60d']:+.1f}% over the next 60 trading days (up {m['up60d']:.0f}% of the time), "
+                "driven by a few sharp rebounds: protect gains rather than count on more downside")
+        else:
+            add("Market washout zone", "info",
+                f"Risk composite {m['score']:+.2f} ({FIFTHS[m['fifth'] - 1]} of days, {rng}); readings like this were followed by "
+                f"QQQ {m['avg60d']:+.1f}% over 60 trading days on average")
+    # Gap risk: stops act on closes, so an overnight jump goes straight past them.
+    # (A position held as a put can't lose more than the premium: its option checklist says so instead.)
+    r1 = cs.pct_change().dropna()
+    if len(r1) and not p.get("option"):
+        jump, jump_t = float(r1.max()), r1.idxmax()
+        add("Gap risk", "info", f"Biggest one-day jump in the last {len(r1) / 252:.0f} years: {jump * 100:+.1f}% ({common.iso(jump_t)}). "
+                                f"One like that from here would mean {(last * (1 + jump) / entry - 1) * 100:.1f}% lost from entry, "
+                                "straight past the stop: size the position so that's survivable")
     tgt = info.get("targetMeanPrice")
     if tgt:
         add("Analysts", "info", f"Average target ${tgt:.0f} ({(tgt / last - 1) * 100:+.0f}% vs price)")
@@ -271,27 +348,40 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date)
     fails = sum(x["status"] == "fail" for x in checks)
     warns = sum(x["status"] == "warn" for x in checks)
     losing = last > entry
+    took = any(x["status"] == "profit" for x in checks)
     # Any warning counts when the short is already losing money; otherwise it takes two.
-    status = "exit signal" if fails else ("under pressure" if warns >= 2 or (losing and warns >= 1) else "holding")
+    status = ("exit signal" if fails else "take profit" if took else
+              "under pressure" if warns >= 2 or (losing and warns >= 1) else "holding")
     hist = cs.iloc[-130:]
     m50 = cs.rolling(50).mean().reindex(hist.index)
     m200 = cs.rolling(200).mean().reindex(hist.index)
     return {
         "status": status, "fails": fails, "warns": warns, "lossBudgetUsedPct": rnd(used, 1),
         "stop": rnd(stop, 2), "stopSource": "your stopPrice" if user_stop else "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
-        "atr": rnd(atr, 2), "atrPct": rnd(atr / last * 100, 2),
-        "levels": {"entry": rnd(entry, 2), "stop": rnd(stop, 2), "ma20": rnd(ma20, 2), "ma50": rnd(ma50, 2), "ma200": rnd(ma200, 2),
+        "atr": rnd(atr, 2), "atrPct": rnd(atr / last * 100, 2), "targetSource": target_src,
+        "levels": {"entry": rnd(entry, 2), "stop": rnd(stop, 2), "target": rnd(target, 2),
+                   "ma20": rnd(ma20, 2), "ma50": rnd(ma50, 2), "ma200": rnd(ma200, 2),
                    "high52": rnd(hi52, 2), "lowSinceEntry": rnd(low_since, 2), "last": rnd(last, 2)},
         "checks": checks, "thesis": p.get("thesis") or None,
         "chart": [[common.iso(t), rnd(x, 2), rnd(m50.loc[t], 2), rnd(m200.loc[t], 2)] for t, x in hist.items()],
     }
 
 
+def options_total(legs):
+    if not legs:
+        return None
+    cost = sum(o["costDollars"] for o in legs)
+    pnl_usd = sum(o["pnlDollars"] for o in legs)
+    return {"legs": len(legs), "costDollars": common.rnd(cost, 0), "pnlDollars": common.rnd(pnl_usd, 0),
+            "pnlPct": common.rnd(pnl_usd / cost * 100, 2) if cost else None,
+            "contractsAssumed": any(not o["contracts"] for o in legs)}
+
+
 def run(st_pages=6):
     cfg = common.read_json(POS_FILE)
     positions = cfg["positions"]
     syms = [p["symbol"] for p in positions]
-    daily = sources.yahoo_download(syms + ["QQQ"], period="2y", fields=("Close", "High", "Low", "Volume"))
+    daily = sources.yahoo_download(syms + ["QQQ", "^IRX"], period="2y", fields=("Close", "High", "Low", "Volume"))
     c, v, hi_px, lo_px = daily["Close"], daily["Volume"], daily["High"], daily["Low"]
     import yfinance as yf
 
@@ -316,10 +406,16 @@ def run(st_pages=6):
         log(f"burry feed failed: {e}")
         posts = []
     try:
-        earn = sources.earnings_dates(syms)
+        earn = sources.earnings_dates([s for s in syms if info.get(s, {}).get("quoteType") != "ETF"])
     except Exception as e:  # noqa: BLE001
         log(f"earnings dates failed: {e}")
         earn = {}
+    market = market_state()
+    irx = c["^IRX"].dropna() if "^IRX" in c.columns else pd.Series(dtype=float)
+    rate = float(irx.iloc[-1]) / 100 if len(irx) else 0.04  # 13-week T-bill as the risk-free rate
+    opt_store = options.load_store()
+    private = (common.read_json(PRIVATE_POS, {}) or {}).get("options") or {}
+    private_legs = {}
 
     rows, series = [], {}
     weights = {}
@@ -372,9 +468,21 @@ def run(st_pages=6):
         try:
             row["exit"] = exit_plan(p, entry, ed, cs, hi_px[s].reindex(cs.index), lo_px[s].reindex(cs.index),
                                     c["QQQ"] if "QQQ" in c.columns else None, i,
-                                    (sent or {}).get("daily", {}).get(s), posts, earn.get(s))
+                                    (sent or {}).get("daily", {}).get(s), posts, earn.get(s), market)
         except Exception as e:  # noqa: BLE001
             log(f"{s} exit plan failed: {type(e).__name__}: {e}")
+        if p.get("option"):
+            try:
+                ex = row.get("exit") or {}
+                r1 = cs.pct_change().dropna()
+                kw = dict(stop=ex.get("stop"), target=(ex.get("levels") or {}).get("target"),
+                          jump=float(r1.max()) if len(r1) else None)
+                row["option"] = options.analyze(p, cs, i, rate, opt_store, common.iso(c.index[-1]), **kw)
+                if private.get(s):
+                    sized = {**p, "option": {**p["option"], **private[s]}}
+                    private_legs[s] = options.analyze(sized, cs, i, rate, opt_store, common.iso(c.index[-1]), **kw)
+            except Exception as e:  # noqa: BLE001
+                log(f"{s} option failed: {type(e).__name__}: {e}")
         rows.append(row)
 
     # Portfolio line: weighted by position value if shares are given, else equal weight.
@@ -389,6 +497,9 @@ def run(st_pages=6):
                 lastv[s] = lookup[s][t]
         port.append((t, round(sum(w[s] * lastv[s] for s in series), 3)))
     port_pnl = sum(w[r["symbol"]] * r["pnlPct"] for r in rows) if rows else None
+    if any(r.get("option") for r in rows):
+        options.save_store(opt_store)
+    puts_total = options_total([r["option"] for r in rows if r.get("option")])
 
     out = {
         "generatedAt": common.utc_now_iso(),
@@ -398,14 +509,25 @@ def run(st_pages=6):
                       "series": [{"t": t, "pnl": v} for t, v in port]},
         "series": {s: [{"t": t, "pnl": v} for t, v in pts] for s, pts in series.items()},
         "positions": rows,
+        "options": puts_total,
         "sentiment": sent,
         "burry": {"feed": BURRY_FEED, "posts": posts},
     }
     common.write_json(OUT, out)
+    if private_legs:
+        prows = [{**r, "option": private_legs.get(r["symbol"], r.get("option"))} for r in rows]
+        common.write_json(PRIVATE_OUT, {**out, "positions": prows, "private": True,
+                                        "options": options_total([r["option"] for r in prows if r.get("option")])})
+        log(f"  private sizes from {PRIVATE_POS.name} -> {PRIVATE_OUT.name} (gitignored)")
+        rows = prows
     log(f"{out['asOf']}: portfolio {out['portfolio']['pnlPct']}% ({out['weighting']})")
     for r in rows:
         ex = r.get("exit") or {}
         log(f"  {r['symbol']:<5} entry {r['entryPrice']} -> {r['price']}  P&L {r['pnlPct']:+.2f}%  "
             f"exit plan: {ex.get('status')} (stop {ex.get('stop')})")
+        o = r.get("option")
+        if o:
+            log(f"        put {o['contract']}: paid {o['premium']} -> {o['value']} ({o['valueSource']})  {o['pnlPct']:+.1f}%  "
+                f"IV {o['iv']} (was {o['ivAtPurchase']})  delta {o['delta']}  theta/day {o['thetaPerDay']}  at stop {o['atStop']}")
     log(f"  burry posts: {len(posts)}, mentioning positions: {[p['title'] for p in posts if p['mentions']]}")
     return out

@@ -237,20 +237,22 @@
     $("#r-table").innerHTML = `<thead><tr><th class="l">Category</th><th class="l">Indicator</th><th>State</th><th>Value</th><th>Weight</th><th class="l">Reading</th><th class="l">Source</th></tr></thead><tbody>${rows || '<tr><td class="l" colspan="7">No indicators match these filters.</td></tr>'}</tbody>`;
   }
 
-  function renderHistory() {
+  function renderHistory(extra = 0) {
     const h = state.hist;
     const el = $("#r-hist");
     if (!h || !h.rows.length) { el.textContent = ""; return; }
     const qrows = ((state.qqq && state.qqq.rows) || []).filter((q) => q.close != null);
     const qmap = new Map(qrows.map((q) => [q.date, q.close]));
     const smap = new Map(qrows.filter((q) => q.sma200 != null).map((q) => [q.date, q.sma200]));
+    const vmap = new Map(qrows.filter((q) => q.vwap != null).map((q) => [q.date, q.vwap]));
+    const vwN = (state.qqq && state.qqq.vwapWindow) || 20;
     let pts = h.rows.filter((x) => x.composite != null).map((x) => ({
-      d: new Date(x.date + "T12:00:00"), date: x.date, c: x.composite, f: x.forward, q: qmap.get(x.date), ma: smap.get(x.date) }));
+      d: new Date(x.date + "T12:00:00"), date: x.date, c: x.composite, f: x.forward, q: qmap.get(x.date), ma: smap.get(x.date), vw: vmap.get(x.date) }));
     // QQQ trend score: how far QQQ is above/below its own 200-day average, on the blends' -1..+1 scale
     // (+20% above = +1, 20% below = -1, capped). Uses only past prices, so it doesn't depend on the chart
     // window or on later data, and it has no built-in uptrend. Distance = how far apart that line and a blend are.
     const qs = pts.filter((p) => p.q != null);
-    const qmin = d3.min(qs, (p) => p.q), qmax = d3.max(qs, (p) => p.q);
+    const qmin = d3.min(qs, (p) => Math.min(p.q, p.vw ?? p.q)), qmax = d3.max(qs, (p) => Math.max(p.q, p.vw ?? p.q));
     const TREND_FULL = 0.20;
     pts = pts.map((p) => {
       const dev = p.q != null && p.ma ? p.q / p.ma - 1 : null;
@@ -260,7 +262,7 @@
     const hidden = state.histHidden || (state.histHidden = new Set(["gf"]));
     const gapOn = !hidden.has("gc") || !hidden.has("gf");
     const W = el.clientWidth - 12 || 600, m = { l: 34, r: 48, t: 8, b: 18 };
-    const mainH = 170, gapH = gapOn ? 96 : 0, H = m.t + mainH + gapH + m.b;
+    const mainH = 170 + extra, gapH = gapOn ? 96 : 0, H = m.t + mainH + gapH + m.b;
     const x = d3.scaleTime(d3.extent(pts, (p) => p.d), [m.l, W - m.r]);
     const y = d3.scaleLinear([-1, 1], [m.t + mainH - 4, m.t]);
     const yq = d3.scaleLinear([qmin, qmax], [m.t + mainH - 4, m.t]);
@@ -271,6 +273,7 @@
     svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#444");
     const line = (k, sc) => d3.line().defined((p) => p[k] != null).x((p) => x(p.d)).y((p) => sc(p[k]));
     if (!hidden.has("ma")) svg.append("path").datum(pts.filter((p) => p.ma != null && p.ma >= qmin && p.ma <= qmax)).attr("fill", "none").attr("stroke", "#fb923c").attr("stroke-width", 1.4).attr("d", line("ma", yq));
+    if (!hidden.has("vw")) svg.append("path").datum(pts.filter((p) => p.vw != null)).attr("fill", "none").attr("stroke", "#60a5fa").attr("stroke-width", 1.4).attr("d", line("vw", yq));
     if (!hidden.has("q")) svg.append("path").datum(qs).attr("fill", "none").attr("stroke", "#d1d5db").attr("stroke-width", 1.3).attr("stroke-dasharray", "4 2").attr("d", line("q", yq));
     if (!hidden.has("c")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#f2c94c").attr("stroke-width", 1.5).attr("d", line("c", y));
     if (!hidden.has("f")) svg.append("path").datum(pts).attr("fill", "none").attr("stroke", "#22d3ee").attr("stroke-width", 1.5).attr("d", line("f", y));
@@ -290,7 +293,7 @@
     const legend = document.createElement("div");
     legend.className = "hist-legend";
     legend.innerHTML = [["c", "Risk composite", "#f2c94c", ""], ["f", "Forward blend", "#22d3ee", ""], ["q", "QQQ (right axis)", "#d1d5db", "dash"],
-      ["ma", "QQQ 200-day avg", "#fb923c", ""], ["t", "QQQ vs its 200-day (−1…+1)", "#86efac", ""], ["gc", "Distance: QQQ vs composite", "#c084fc", ""], ["gf", "Distance: QQQ vs forward", "#f472b6", ""]]
+      ["ma", "QQQ 200-day avg", "#fb923c", ""], ["vw", `QQQ ${vwN}-day VWAP`, "#60a5fa", ""], ["t", "QQQ vs its 200-day (−1…+1)", "#86efac", ""], ["gc", "Distance: QQQ vs composite", "#c084fc", ""], ["gf", "Distance: QQQ vs forward", "#f472b6", ""]]
       .map(([k, label, color, dash]) => `<button type="button" class="tog${hidden.has(k) ? " off" : ""}" data-k="${k}" aria-pressed="${!hidden.has(k)}" title="Click to ${hidden.has(k) ? "show" : "hide"}">
         <i class="sw ${dash}" style="${dash ? "" : "background:" + color}"></i>${label}</button>`).join("") +
       `<span class="fine">Click to show/hide · Green line = how far QQQ is above or below its own 200-day average (+20% = +1, −20% = −1). Distance = how far apart the green line and the blend line are. Both use only past data.</span>`;
@@ -313,6 +316,7 @@
           (hidden.has("q") ? "" : `<div class="row"><span><i class="sw dash"></i>QQQ</span><span>$${fmt(p.q, 2)}</span></div>`) +
           (p.dev == null ? "" : `<div class="row"><span><i class="sw" style="background:#86efac"></i>QQQ vs 200-day</span><span>${sgn(p.dev * 100)} → ${signed(p.qn)}</span></div>`) +
           (hidden.has("ma") || p.ma == null ? "" : `<div class="row"><span><i class="sw" style="background:#fb923c"></i>200-day avg</span><span>$${fmt(p.ma, 2)}${p.q ? ` (QQQ ${sgn((p.q / p.ma - 1) * 100)})` : ""}</span></div>`) +
+          (hidden.has("vw") || p.vw == null ? "" : `<div class="row"><span><i class="sw" style="background:#60a5fa"></i>${vwN}-day VWAP</span><span>$${fmt(p.vw, 2)}${p.q ? ` (QQQ ${sgn((p.q / p.vw - 1) * 100)})` : ""}</span></div>`) +
           `<div class="row"><span><i class="sw" style="background:#c084fc"></i>Distance: QQQ vs composite</span><span><b>${fmt(p.gc, 2)}</b></span></div>` +
           `<div class="row"><span><i class="sw" style="background:#f472b6"></i>Distance: QQQ vs forward</span><span><b>${fmt(p.gf, 2)}</b></span></div>`;
         t.hidden = false;
@@ -321,9 +325,17 @@
       })
       .on("mouseleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
     el.replaceChildren(legend, svg.node());
+    // Side by side with the gauges + category tiles: grow the chart to the left column's height, no empty gap.
+    const left = document.querySelector(".risk-left");
+    if (!extra && left && Math.abs(left.getBoundingClientRect().top - el.getBoundingClientRect().top) < 4) {
+      const short = left.offsetHeight - el.offsetHeight;
+      if (short > 4) renderHistory(short);
+    }
   }
 
-  // Positioning & alt-data cards: reading, 3-year sparkline, forward-return test by quintile.
+  // Fifths of the readings, named in words ("Q1" read like a calendar quarter).
+  const FIFTH = ["lowest 20%", "20–40%", "middle 20%", "60–80%", "highest 20%"];
+  // Positioning & alt-data cards: reading, 3-year sparkline, forward-return test by fifths of the readings.
   function renderAlt() {
     const alt = state.alt, r = state.risk;
     const el = $("#r-alt");
@@ -335,7 +347,7 @@
       let tline = "Not enough history yet to test (recorded daily from now on).";
       if (t && t.enough) {
         const b = t.buckets;
-        tline = `QQQ next 60 days: lowest 20% of readings ${sgn(b[0].avg60d)}, highest 20% ${sgn(b[4].avg60d)} (since ${t.since.slice(0, 4)}). Today: Q${t.currentQuintile}.`;
+        tline = `QQQ next 60 days: lowest 20% of readings ${sgn(b[0].avg60d)}, highest 20% ${sgn(b[4].avg60d)} (since ${t.since.slice(0, 4)}). Today: ${FIFTH[t.currentQuintile - 1]} of readings.`;
       }
       return `<div class="alt-card"><div class="hdr"><span class="ttl">${esc(a.label)}</span><span class="chip ${i.state || "unavailable"}">${esc(i.state || "unavailable")}</span></div>
         <div class="rd">${esc(i.note || "")}</div>
@@ -375,9 +387,10 @@
       vals.forEach((v, k) => {
         svg.append("rect").attr("x", 4 + k * 16).attr("width", 12).attr("y", Math.min(y(v), y(0))).attr("height", Math.abs(y(v) - y(0)))
           .attr("fill", v >= 0 ? "#2fa65a" : "#e5484d").attr("stroke", k + 1 === t.currentQuintile ? "#fff" : "none").attr("stroke-width", 1.5)
-          .append("title").text(`Q${k + 1} (${fmt(t.buckets[k].lo, 2)} to ${fmt(t.buckets[k].hi, 2)}): QQQ next 60d ${sgn(v)}, up ${t.buckets[k].up60d}% of the time`);
-        svg.append("text").attr("x", 10 + k * 16).attr("y", H - 2).attr("text-anchor", "middle").attr("fill", "#666").attr("font-size", 9).text("Q" + (k + 1));
+          .append("title").text(`${FIFTH[k][0].toUpperCase() + FIFTH[k].slice(1)} of readings (${fmt(t.buckets[k].lo, 2)} to ${fmt(t.buckets[k].hi, 2)}): QQQ next 60d ${sgn(v)}, up ${t.buckets[k].up60d}% of the time`);
       });
+      svg.append("text").attr("x", 4).attr("y", H - 2).attr("fill", "#666").attr("font-size", 9).text("low");
+      svg.append("text").attr("x", W - 4).attr("y", H - 2).attr("text-anchor", "end").attr("fill", "#666").attr("font-size", 9).text("high");
       box.replaceChildren(svg.node());
     });
   }
@@ -385,14 +398,16 @@
   function renderBlendTest() {
     const b = state.alt && state.alt.blends;
     const el = $("#r-blendtest");
-    if (!b) { el.innerHTML = ""; return; }
+    if (!b) { el.innerHTML = ""; $("#r-blendnote").textContent = ""; return; }
     const rows = [["forward", "Forward blend"], ["composite", "Risk composite"]].filter(([k]) => b[k] && b[k].enough);
     if (!rows.length) { el.innerHTML = "<tbody><tr><td class='l'>Not enough history yet.</td></tr></tbody>"; return; }
-    el.innerHTML = `<thead><tr><th class="l">QQQ over the next 60 trading days when the blend was…</th>${[1, 2, 3, 4, 5].map((q) => `<th>Q${q}${q === 1 ? " (most bearish)" : q === 5 ? " (most benign)" : ""}</th>`).join("")}<th>Rank correlation</th></tr></thead><tbody>` +
-      rows.map(([k, label]) => { const t = b[k]; return `<tr><td class="l">${label} <span style="color:var(--muted)">(${t.days} days since ${t.since})</span></td>` +
-        t.buckets.map((x, i) => `<td class="${cls(x.avg60d)}"${i + 1 === t.currentQuintile ? ' style="outline:1px solid #f2c94c"' : ""}>${sgn(x.avg60d)} <span style="color:var(--muted)">(${x.up60d}% up)</span></td>`).join("") +
-        `<td>${fmt(t.spearman60d, 2)}</td></tr>`; }).join("") + `</tbody>` +
-      `<caption class="fine" style="caption-side:bottom;text-align:left;padding:6px">If a blend works, returns should rise from Q1 to Q5 and the rank correlation should be clearly positive. Outlined cell = today. Only ~3 years with overlapping windows, so treat this as a sanity check, not proof.</caption>`;
+    const today = { forward: state.risk?.forward?.score, composite: state.risk?.composite?.score };
+    const signed = (v) => (v == null ? "–" : (v > 0 ? "+" : "") + Number(v).toFixed(2));
+    el.innerHTML = `<thead><tr><th class="l">QQQ over the next 60 trading days, after days when the blend (−1 bearish … +1 benign) was in its…</th>${["Most bearish 20% of days", "20–40%", "Middle 20%", "60–80%", "Most benign 20% of days"].map((h) => `<th>${h}</th>`).join("")}<th>Rank correlation</th></tr></thead><tbody>` +
+      rows.map(([k, label]) => { const t = b[k]; return `<tr><td class="l">${label} <span style="color:var(--muted)">(today ${signed(today[k])}; ${t.days} days since ${t.since})</span></td>` +
+        t.buckets.map((x, i) => `<td class="${cls(x.avg60d)}"${i + 1 === t.currentQuintile ? ' style="outline:1px solid #f2c94c"' : ""}>${sgn(x.avg60d)} <span style="color:var(--muted)">(${x.up60d}% up)</span><div class="fine" style="color:var(--muted)">blend ${signed(x.lo)} to ${signed(x.hi)}</div></td>`).join("") +
+        `<td>${fmt(t.spearman60d, 2)}</td></tr>`; }).join("") + `</tbody>`;
+    $("#r-blendnote").textContent = "Each column is one fifth of all days, ranked by that day's blend reading (the range of readings is under each number); the cell is QQQ's average return over the following 60 trading days (about 3 months) and how often it was up. If a blend works, returns should rise from left to right and the rank correlation should be clearly positive. Outlined cell = today. Only ~3 years with overlapping windows, so treat this as a sanity check, not proof.";
   }
 
   // ---------- options & sentiment ----------
@@ -504,7 +519,8 @@
   }
 
   // ---------- my shorts ----------
-  const POS_COLORS = ["#60a5fa", "#f472b6", "#a78bfa", "#fb923c", "#34d399", "#facc15", "#22d3ee", "#e879f9"];
+  // No yellow: that's the Stocktwits blended line on the shorts charts.
+  const POS_COLORS = ["#60a5fa", "#f472b6", "#a78bfa", "#fb923c", "#34d399", "#a3e635", "#22d3ee", "#e879f9"];
   function renderShorts() {
     const p = state.shorts;
     if (!p) { $("#p-cards").textContent = "No positions published yet."; return; }
@@ -513,10 +529,12 @@
     const pnlCls = (v) => (v == null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "");
     $("#p-cards").innerHTML = `<div class="card total"><div class="lbl">All shorts (${esc(p.weighting)})</div>
         <div class="num ${pnlCls(p.portfolio.pnlPct)}">${sgn(p.portfolio.pnlPct, 2)}</div>
-        <div class="lbl">${p.portfolio.pnlPct > 0 ? "Above water" : "Under water"} since ${esc(p.positions[0]?.entryDate)}</div></div>` +
+        <div class="lbl">${p.portfolio.pnlPct > 0 ? "Above water" : "Under water"} since ${esc(p.positions[0]?.entryDate)}</div>
+        ${p.options ? `<div class="lbl putline">Puts <b class="${pnlCls(p.options.pnlPct)}">${sgn(p.options.pnlPct, 1)}</b> ${usd(p.options.pnlDollars)} on $${p.options.costDollars.toLocaleString()}</div>` : ""}</div>` +
       p.positions.map((r) => `<div class="card" style="border-top:3px solid ${color[r.symbol]}"><div class="lbl"><b style="color:var(--text)">${esc(r.symbol)}</b> short</div>
         <div class="num ${pnlCls(r.pnlPct)}">${sgn(r.pnlPct, 2)}</div>
-        <div class="lbl">$${fmt(r.entryPrice, 2)} → $${fmt(r.price, 2)}</div></div>`).join("");
+        <div class="lbl">$${fmt(r.entryPrice, 2)} → $${fmt(r.price, 2)}</div>
+        ${r.option ? `<div class="lbl putline">$${fmt(r.option.strike, 0)} put <b class="${pnlCls(r.option.pnlPct)}">${sgn(r.option.pnlPct, 1)}</b></div>` : ""}</div>`).join("");
 
     // Above/below-water chart: hourly P&L, x = bar index so nights and weekends don't leave gaps.
     const box = $("#p-chart");
@@ -586,6 +604,7 @@
     box.replaceChildren(svg.node());
     renderExitPlans(p, color);
     renderShortSentiment(p, color);
+    renderPutsTable(p);
 
     $("#p-table").innerHTML = `<thead><tr><th class="l">Symbol</th><th>Entry</th><th>Price</th><th>Today</th><th>P&amp;L</th><th>Volume vs 50d</th>
       <th>Short % float</th><th>Days to cover</th><th>Stocktwits bullish</th><th>Analyst target</th><th>52-week range</th><th>P/E</th></tr></thead><tbody>` +
@@ -605,20 +624,107 @@
 
     $("#p-news").innerHTML = p.positions.map((r) => `<div class="panel" style="border-top:3px solid ${color[r.symbol]}"><h3>${esc(r.symbol)} news</h3>
       ${r.news && r.news.length ? "<ul>" + r.news.map((n) => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a> <span style="color:var(--muted)">${esc(n.date || "")} · ${esc(n.publisher || "")}</span></li>`).join("") + "</ul>" : "<div class='fine'>No news.</div>"}</div>`).join("");
-    $("#p-fine").textContent = `P&L is measured from the entry price; positive = the short is profitable. * Entry = close on the entry date (edit data/positions.json to use your real fill prices and share counts). Chart is hourly; the summary uses the latest close. Updated ${p.generatedAt}. Information, not financial advice.`;
+    $("#p-fine").textContent = `The big P&L numbers show the stock's move since entry, as if short the stock (positive = the thesis is working); "Put" lines show the option you actually hold, measured from what you paid. * Entry = close on the entry date (edit data/positions.json to use your real fill prices and share counts). Chart is hourly; the summary uses the latest close. Updated ${p.generatedAt}.${p.private ? " Showing your real option sizes from data/positions.private.json (this computer only; the public site shows per-contract estimates)." : ""} Information, not financial advice.`;
+  }
+
+
+  // "Your put" box inside an exit card: what the put is worth vs what you paid, IV, Greeks, stop/target in put terms.
+  const ivp = (x) => (x == null ? "–" : fmt(x * 100, 1) + "%");
+  const usd = (v) => (v == null ? "–" : (v < 0 ? "−" : "+") + "$" + Math.abs(Math.round(v)).toLocaleString());
+  function putBox(r) {
+    const o = r.option;
+    if (!o) return "";
+    const est = o.premiumSource !== "your fill";
+    const icon = { ok: "✅", warn: "⚠️", fail: "⛔", info: "ℹ️" };
+    const vsPaid = (v) => (v == null ? "" : ` (${sgn((v / o.premium - 1) * 100, 0)})`);
+    return `<div class="put">
+      <div class="put-hdr"><span><b>Your put</b> $${fmt(o.strike, 0)} strike · expires ${esc(o.expiry)} · ${o.daysLeft} days left</span>
+        <span class="${o.pnlPct >= 0 ? "pos" : "neg"}"><b>${sgn(o.pnlPct, 1)}</b> ${usd(o.pnlDollars)}${o.contracts ? "" : " per contract"}</span></div>
+      <div class="lv">
+        <span>Paid <b>$${fmt(o.premium, 2)}</b>${est ? "*" : ""}</span>
+        <span>Now <b>$${fmt(o.value, 2)}</b> <span class="muted">(bid ${fmt(o.bid, 2)} / ask ${fmt(o.ask, 2)})</span></span>
+        <span>IV <b>${ivp(o.iv)}</b> <span class="muted">(${ivp(o.ivAtPurchase)} when bought)</span></span>
+        <span>Delta <b>${fmt(o.delta, 2)}</b></span>
+        <span>Time decay <b>${o.thetaPerDay == null ? "–" : "−$" + fmt(-o.thetaPerDay, 2)}</b>/day</span>
+        <span>Breakeven <b>$${fmt(o.breakeven, 2)}</b> at expiry</span>
+        ${o.atStop != null ? `<span>At your stop ≈ <b style="color:#ff8a8d">$${fmt(o.atStop, 2)}</b>${vsPaid(o.atStop)}</span>` : ""}
+        ${o.atTarget != null ? `<span>At your target ≈ <b style="color:#6fdc95">$${fmt(o.atTarget, 2)}</b>${vsPaid(o.atTarget)}</span>` : ""}
+      </div>
+      <div class="put-chart" data-sym="${esc(r.symbol)}"></div>
+      <ul class="checks">${o.checks.map((c) => `<li><span>${icon[c.status] || ""}</span><span class="nm">${esc(c.name)}</span><span>${esc(c.detail)}</span></li>`).join("")}</ul>
+      <div class="fine">Paid: ${esc(o.premiumSource)}${est ? " (* add your real fill to data/positions.json as premiumPaid)" : ""}. Now: ${esc(o.valueSource)}.
+        IV and Greeks are Black-Scholes estimates (${fmt(o.rate * 100, 2)}% T-bill rate); "at your stop/target" assumes IV stays the same.</div></div>`;
+  }
+
+  // Put value since purchase, with what you paid as a dashed line.
+  function putChart(box, r) {
+    const o = r.option;
+    const pts = o.series.filter((d) => d[1] != null).map(([d, v, st, iv]) => ({ d: new Date(d + "T12:00:00"), date: d, v, st, iv }));
+    if (pts.length < 2) { box.innerHTML = `<div class="fine">Price history builds up daily from here (${pts.length} day so far).</div>`; return; }
+    const W = box.clientWidth || 340, H = 96, m = { l: 44, r: 60, t: 6, b: 18 };
+    const x = d3.scaleTime(d3.extent(pts, (q) => q.d), [m.l, W - m.r]);
+    const y = d3.scaleLinear(d3.extent(pts.map((q) => q.v).concat([o.premium])), [H - m.b, m.t]).nice();
+    const svg = d3.create("svg").attr("width", W).attr("height", H);
+    svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(4).tickSizeOuter(0)).attr("color", "#666");
+    svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(3).tickFormat((v) => "$" + v)).attr("color", "#666");
+    svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(o.premium)).attr("y2", y(o.premium)).attr("stroke", "#60a5fa").attr("stroke-dasharray", "2 2");
+    svg.append("text").attr("x", W - m.r + 4).attr("y", y(o.premium) + 3).attr("fill", "#60a5fa").attr("font-size", 10).text("Paid");
+    const up = o.value >= o.premium;
+    svg.append("path").datum(pts).attr("fill", "none").attr("stroke", up ? "#6fdc95" : "#ff8a8d").attr("stroke-width", 1.6)
+      .attr("d", d3.line().x((q) => x(q.d)).y((q) => y(q.v)));
+    svg.append("g").selectAll("circle").data(pts).join("circle").attr("cx", (q) => x(q.d)).attr("cy", (q) => y(q.v)).attr("r", 2.2).attr("fill", up ? "#6fdc95" : "#ff8a8d");
+    svg.append("text").attr("x", W - m.r + 4).attr("y", y(o.value) + 3).attr("fill", up ? "#6fdc95" : "#ff8a8d").attr("font-size", 10).text("Put");
+    const cross = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#888").attr("visibility", "hidden");
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
+      .on("mousemove", (ev) => {
+        const q = pts[d3.bisector((z) => z.d).center(pts, x.invert(d3.pointer(ev)[0]))];
+        cross.attr("x1", x(q.d)).attr("x2", x(q.d)).attr("visibility", "visible");
+        const t = $("#tip");
+        t.innerHTML = `<b>${esc(r.symbol)} put ${q.date}</b>
+          <div class="row"><span>Put</span><span>$${fmt(q.v, 2)} (${sgn((q.v / o.premium - 1) * 100, 1)})</span></div>
+          <div class="row"><span>${esc(r.symbol)}</span><span>$${fmt(q.st, 2)}</span></div>
+          <div class="row"><span>IV</span><span>${ivp(q.iv)}</span></div>`;
+        t.hidden = false;
+        t.style.left = Math.min(ev.clientX + 14, window.innerWidth - t.offsetWidth - 8) + "px";
+        t.style.top = ev.clientY + 14 + "px";
+      })
+      .on("mouseleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
+    box.replaceChildren(svg.node());
+  }
+
+  function renderPutsTable(p) {
+    const legs = p.positions.filter((r) => r.option);
+    const el = $("#p-puts");
+    if (!legs.length) { el.innerHTML = ""; $("#p-puts-sec").hidden = true; return; }
+    $("#p-puts-sec").hidden = false;
+    el.innerHTML = `<thead><tr><th class="l">Put</th><th>Days left</th><th>Paid</th><th>Now (bid / ask)</th><th>P&amp;L</th><th>$ P&amp;L</th>
+      <th>IV now (bought)</th><th>Delta</th><th>Decay / day</th><th>Per IV point</th><th>Breakeven</th><th>Chance ITM</th><th>At your stop</th><th>Spread</th></tr></thead><tbody>` +
+      legs.map((r) => { const o = r.option; return `<tr><td class="l"><b>${esc(r.symbol)}</b> $${fmt(o.strike, 0)} put <span class="muted">${esc(o.expiry)}</span></td>
+        <td>${o.daysLeft}</td><td>$${fmt(o.premium, 2)}${o.premiumSource === "your fill" ? "" : "*"}</td>
+        <td>$${fmt(o.value, 2)} <span class="muted">(${fmt(o.bid, 2)} / ${fmt(o.ask, 2)})</span></td>
+        <td class="${cls(o.pnlPct)}"><b>${sgn(o.pnlPct, 1)}</b></td><td class="${cls(o.pnlDollars)}">${usd(o.pnlDollars)}</td>
+        <td>${ivp(o.iv)} <span class="muted">(${ivp(o.ivAtPurchase)})</span></td><td>${fmt(o.delta, 2)}</td>
+        <td>${o.thetaPerDay == null ? "–" : "−$" + fmt(-o.thetaPerDay, 2)}</td><td>${o.vegaPerPoint == null ? "–" : "$" + fmt(o.vegaPerPoint, 0)}</td>
+        <td>$${fmt(o.breakeven, 2)}</td><td>${fmt(o.probItm, 0)}%</td>
+        <td>${o.atStop == null ? "–" : "$" + fmt(o.atStop, 2) + ` <span class="${cls(o.atStop - o.premium)}">(${sgn((o.atStop / o.premium - 1) * 100, 0)})</span>`}</td>
+        <td class="${o.spreadPct > 10 ? "neg" : ""}">${fmt(o.spreadPct, 0)}%</td></tr>`; }).join("") + "</tbody>";
+    const t = p.options;
+    $("#p-puts-note").textContent = `${t ? `All puts: ${usd(t.pnlDollars)} on $${t.costDollars.toLocaleString()} paid (${sgn(t.pnlPct, 1)})${t.contractsAssumed ? ", counting 1 contract each" : ""}. ` : ""}` +
+      `$ figures are per 100 shares (1 contract) unless you set contracts in data/positions.json. * Paid = estimated from the contract's closing trade on the purchase day; add premiumPaid for your real fill. ` +
+      `Decay / day = value lost to time; Per IV point = value change if implied volatility moves 1 point; Chance ITM = the market's implied odds the put finishes in the money.`;
   }
 
   // Exit-plan cards: status, key levels, price chart with entry/stop/50-day/200-day/52-week high, checklist.
   function renderExitPlans(p, color) {
     const el = $("#p-exit");
-    const order = { "exit signal": 0, "under pressure": 1, holding: 2 };
+    const order = { "exit signal": 0, "take profit": 1, "under pressure": 2, holding: 3 };
     const rows = p.positions.filter((r) => r.exit).sort((a, b) => (order[a.exit.status] - order[b.exit.status]) ||
       ((b.exit.lossBudgetUsedPct || 0) - (a.exit.lossBudgetUsedPct || 0)) || (a.pnlPct - b.pnlPct));
     if (!rows.length) { el.innerHTML = "<div class='fine'>No exit-plan data yet.</div>"; return; }
-    const icon = { ok: "✅", warn: "⚠️", fail: "⛔", info: "ℹ️" };
-    const stCls = { holding: "holding", "under pressure": "pressure", "exit signal": "exit" };
+    const icon = { ok: "✅", warn: "⚠️", fail: "⛔", info: "ℹ️", profit: "🎯" };
+    const stCls = { holding: "holding", "under pressure": "pressure", "exit signal": "exit", "take profit": "profit" };
     // Status describes the exit rules, not profit: a short can be losing money and still have no exit signal.
-    const stLabel = { holding: "No exit signal", "under pressure": "Warning signs", "exit signal": "Exit signal" };
+    const stLabel = { holding: "No exit signal", "under pressure": "Warning signs", "exit signal": "Exit signal", "take profit": "Take profit" };
     el.innerHTML = rows.map((r) => {
       const e = r.exit, L = e.levels;
       const maxLoss = (L.stop / L.entry - 1) * 100;          // loss if stopped out, % of entry
@@ -633,18 +739,21 @@
         <div class="budget">${budget}<div class="bar"><i style="width:${used ?? 0}%;background:${(used ?? 0) >= 75 ? "#e5484d" : (used ?? 0) >= 40 ? "#f2c94c" : "#2fa65a"}"></i></div></div>
         <div class="lv"><span>Price <b>$${fmt(L.last, 2)}</b></span><span>Entry <b>$${fmt(L.entry, 2)}</b></span>
           <span>Stop <b style="color:#ff8a8d">$${fmt(L.stop, 2)}</b> (${sgn((L.stop / L.last - 1) * 100)} away)</span>
+          ${L.target ? `<span>Target <b style="color:#6fdc95">$${fmt(L.target, 2)}</b> (${sgn((L.target / L.last - 1) * 100)} away)</span>` : ""}
           <span>50-day <b>$${fmt(L.ma50, 2)}</b></span><span>200-day <b>$${fmt(L.ma200, 2)}</b></span><span>52-wk high <b>$${fmt(L.high52, 2)}</b></span>
           <span>Normal daily move <b>$${fmt(e.atr, 2)}</b> (${fmt(e.atrPct, 1)}%)</span></div>
+        ${putBox(r)}
         <div class="exit-chart" data-sym="${esc(r.symbol)}"></div>
         <ul class="checks">${e.checks.map((c) => `<li><span>${icon[c.status] || ""}</span><span class="nm">${esc(c.name)}</span><span>${esc(c.detail)}</span></li>`).join("")}</ul>
         <div class="thesis">${e.thesis ? "<b>Your thesis:</b> " + esc(e.thesis) : "No thesis written yet: add one sentence (why you're short, and what would prove you wrong) to data/positions.json."}</div>
-        <div class="fine">Stop: ${esc(e.stopSource)}.</div></div>`;
+        <div class="fine">Stop: ${esc(e.stopSource)}.${e.targetSource ? ` Target: ${esc(e.targetSource)}.` : ""}</div></div>`;
     }).join("");
+    el.querySelectorAll(".put-chart").forEach((box) => putChart(box, rows.find((x) => x.symbol === box.dataset.sym)));
     el.querySelectorAll(".exit-chart").forEach((box) => {
       const r = rows.find((x) => x.symbol === box.dataset.sym), e = r.exit, L = e.levels;
       const pts = e.chart.map(([d, c, m50, m200]) => ({ d: new Date(d + "T12:00:00"), date: d, c, m50, m200 }));
       const W = box.clientWidth || 340, H = 150, m = { l: 44, r: 60, t: 6, b: 18 };
-      const lvls = [["Stop", L.stop, "#ff8a8d", "5 3"], ["Entry", L.entry, "#60a5fa", "2 2"], ["52-wk high", L.high52, "#f2c94c", "1 3"]];
+      const lvls = [["Stop", L.stop, "#ff8a8d", "5 3"], ["Entry", L.entry, "#60a5fa", "2 2"], ["52-wk high", L.high52, "#f2c94c", "1 3"], ["Target", L.target, "#6fdc95", "4 2"]];
       const vals = pts.flatMap((p0) => [p0.c, p0.m50, p0.m200]).concat(lvls.map((l) => l[1])).filter((v) => v != null);
       const x = d3.scaleTime(d3.extent(pts, (p0) => p0.d), [m.l, W - m.r]);
       const y = d3.scaleLinear(d3.extent(vals), [H - m.b, m.t]).nice();
@@ -746,7 +855,9 @@
   async function boot() {
     const [screen, risk, hist, pc, sent, shorts] = await Promise.allSettled([getJSON("data/screener/latest.json"), getJSON("data/latest.json"),
       getJSON("data/history/indicators.json"), getJSON("data/history/putcall.json"), getJSON("data/history/sentiment.json"), getJSON("data/shorts/latest.json")]);
-    state.shorts = shorts.value || null;
+    // Your real option sizes live only in a local, gitignored file; the public site doesn't have it and uses latest.json.
+    const priv = await getJSON("data/shorts/latest.private.json").catch(() => null);
+    state.shorts = priv || shorts.value || null;
     const [alt, qqqHist] = await Promise.allSettled([getJSON("data/history/altdata.json"), getJSON("data/history/qqq.json")]);
     state.alt = alt.value || null;
     state.qqq = qqqHist.value || null;

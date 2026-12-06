@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 *.tmp
 .DS_Store
+# Local-only position sizes and the dollar figures computed from them
+data/positions.private.json
+data/shorts/latest.private.json

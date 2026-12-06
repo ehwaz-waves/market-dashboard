@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Market Radar</title>
-<link rel="stylesheet" href="assets/style.css?v=12">
+<link rel="stylesheet" href="assets/style.css?v=17">
 </head>
 <body>
 <header class="top">
@@ -72,9 +72,11 @@
 
   <section id="tab-risk" class="tab" hidden>
     <div class="risk-head">
-      <div class="gauges" id="r-gauge"></div>
-      <div class="risk-summary">
+      <div class="risk-left">
+        <div class="gauges" id="r-gauge"></div>
         <div id="r-cats" class="cats"></div>
+      </div>
+      <div class="risk-summary">
         <div id="r-hist" class="hist"></div>
       </div>
     </div>
@@ -85,10 +87,11 @@
       <div class="panel" id="r-note"></div>
     </div>
     <h2 class="sec">Positioning &amp; alternative data</h2>
-    <p class="fine">Forward-looking signals: who is positioned where, money flows, liquidity, and assets that often turn before stocks. Each card shows the last 3 years and a test of what QQQ did over the next 60 trading days after the lowest-to-highest 20% of readings (bars Q1→Q5; the outlined bar is today's bucket).</p>
+    <p class="fine">Forward-looking signals: who is positioned where, money flows, liquidity, and assets that often turn before stocks. Each card shows the last 3 years and a test of what QQQ did over the next 60 trading days after the lowest-to-highest 20% of readings (bars from the lowest fifth of readings on the left to the highest on the right; the outlined bar is where today's reading falls).</p>
     <div class="alt-grid" id="r-alt"></div>
     <h2 class="sec">Do the blends predict anything?</h2>
     <div class="table-wrap"><table id="r-blendtest"></table></div>
+    <p class="fine" id="r-blendnote"></p>
     <h2 class="sec">Indicators</h2>
     <div class="controls">
       <label>Show
@@ -148,11 +151,14 @@
     <div class="cards" id="p-cards"></div>
     <div class="chartbox" id="p-chart"></div>
     <h2 class="sec">Exit plan: is each short still working?</h2>
-    <p class="fine">Two hard rules: exit if the stock <b>closes above your stop</b> or <b>makes a new 52-week high</b>. Everything else is a warning (⚠) or context (ℹ). "Warning signs" = 2+ warnings, or any warning while the short is losing money. The status describes the exit rules, not profit: a losing short can still show "No exit signal". Set your own stop and one-sentence thesis in data/positions.json; otherwise the stop is 2.5× the stock's average daily range above its lowest close since entry, and it trails down as the short works.</p>
+    <p class="fine">Two hard rules: exit if the stock <b>closes above your stop</b> or <b>breaks out to a new 52-week high</b> (a close more than one normal day's move above the old high, or two closes in a row above it; a smaller poke above the high is a warning). Everything else is a warning (⚠) or context (ℹ). A short with a take-profit target (QQQ) shows <b>Take profit</b> 🎯 when it closes at or below the target: tested on QQQ since 2023, banking gains at 2× the normal daily move beat holding on, because sharp rebounds kept erasing them. "Warning signs" = 2+ warnings, or any warning while the short is losing money. The status describes the exit rules, not profit: a losing short can still show "No exit signal". Each card's blue <b>Your put</b> box shows the put you hold: what it's worth vs what you paid, implied volatility, time decay, and what it would be worth if the stock hit your stop or target. Set your own stop and one-sentence thesis in data/positions.json; otherwise the stop is 2.5× the stock's average daily range above its lowest close since entry, and it trails down as the short works.</p>
     <div class="exit-grid" id="p-exit"></div>
     <div class="controls" style="margin:12px 0 6px"><b>Stocktwits sentiment trend</b> <span class="fine">% of tagged posts that are bullish, per day. Click a ticker to show/hide it.</span><div class="legend" id="p-sent-legend"></div></div>
     <div class="chartbox" id="p-sent"></div>
     <div class="table-wrap" style="margin-top:12px"><table id="p-table"></table></div>
+    <div id="p-puts-sec"><h2 class="sec">Your puts</h2>
+    <div class="table-wrap"><table id="p-puts"></table></div>
+    <p class="fine" id="p-puts-note"></p></div>
     <div class="panels" style="margin-top:12px">
       <div class="panel" id="p-burry"></div>
     </div>
@@ -163,6 +169,6 @@
 
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="assets/app.js?v=23"></script>
+<script src="assets/app.js?v=32"></script>
 </body>
 </html>

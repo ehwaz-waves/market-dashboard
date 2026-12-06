@@ -15,11 +15,15 @@ This is information to help you decide, not financial advice.
 |---|---|
 | `data/latest.json` | Today's QQQ risk snapshot |
 | `data/history/indicators.json` | One row per trading day (composite + every indicator) |
-| `data/history/qqq.json` | QQQ with 50/200-day averages, Krinsky signal dates, $550 reference level |
+| `data/history/qqq.json` | QQQ with 50/200-day averages, 20-day VWAP, Krinsky signal dates, $550 reference level |
 | `data/screener/latest.json` | Full-market weekly screen (every stock + flags) |
 | `data/screener/archive/YYYY-MM-DD.json` | Top unusual stocks for each day |
 | `data/notes/YYYY-MM-DD.md` | Daily commentary (written by the Claude task) |
 | `data/manual.json` | Hand-entered inputs: Burry posture, NAAIM, overrides |
+| `data/positions.json` | Tracked positions, their exit-plan settings and the put held for each |
+| `data/shorts/latest.json` | Positions page: P&L, exit plans, put value / IV / Greeks (per contract, estimated premium) |
+| `data/shorts/options.json` | Daily history of each put: price, IV, delta |
+| `data/positions.private.json` | **Local only, gitignored.** Real option fills and contract counts; locally the pipeline also writes `data/shorts/latest.private.json` (gitignored), which the page prefers |
 
 Angular: copy `angular/market-data.service.ts` and `market-data.models.ts` into your app.
 

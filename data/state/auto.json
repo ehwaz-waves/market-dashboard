@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-04",
-  "generatedAt": "2026-12-04T22:18:13Z",
+  "generatedAt": "2026-12-05T00:01:06Z",
   "indicators": [
     {
       "id": "qqq_trend",
@@ -22,6 +22,33 @@
       },
       "asOf": "2026-12-04",
       "source": "Yahoo Finance",
+      "state": "bearish"
+    },
+    {
+      "id": "qqq_vwap",
+      "category": "trend",
+      "label": "QQQ vs VWAP (20-day + anchored)",
+      "weight": 0.5,
+      "forward": false,
+      "value": -0.02,
+      "score": -1,
+      "note": "QQQ 654.41: -0.0% vs 20-day VWAP $654.56 (falling), +1.7% vs VWAP from the 2026-11-20 low ($643.77), -3.9% vs VWAP from the 2026-10-06 high ($680.98); below a falling 20-day VWAP and the average price paid since the 2026-10-06 high: sellers in control. Last session closed -0.32% vs its intraday VWAP ($656.63)",
+      "details": {
+        "close": 654.41,
+        "vwap": 654.56,
+        "vwapWindow": 20,
+        "vwapRising": false,
+        "avwapLow": 643.77,
+        "avwapLowAnchor": "2026-11-20",
+        "pctVsAvwapLow": 1.65,
+        "avwapHigh": 680.98,
+        "avwapHighAnchor": "2026-10-06",
+        "pctVsAvwapHigh": -3.9,
+        "sessionVwap": 656.63,
+        "sessionPctVsVwap": -0.32
+      },
+      "asOf": "2026-12-04",
+      "source": "Yahoo Finance (daily bars; 5-min bars for the session VWAP)",
       "state": "bearish"
     },
     {
@@ -505,13 +532,13 @@
       "label": "Dealer gamma (S&P 500 GEX)",
       "weight": 0.75,
       "forward": true,
-      "value": 2.87,
+      "value": 2.6,
       "score": 0,
-      "note": "Dealers modestly long gamma (GEX +2.9B vs 1-year median 5.5B)",
+      "note": "Dealers modestly long gamma (GEX +2.6B vs 1-year median 5.5B)",
       "details": {
-        "median1y": 5.55
+        "median1y": 5.52
       },
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "source": "SqueezeMetrics (S&P 500 options)",
       "state": "neutral"
     },
@@ -521,13 +548,13 @@
       "label": "Dark-pool buying (DIX)",
       "weight": 0.5,
       "forward": true,
-      "value": 45.01,
+      "value": 45.2,
       "score": 1,
-      "note": "Dark-pool buying share (DIX) 45.0% (5-day avg); above 45% has leaned bullish",
+      "note": "Dark-pool buying share (DIX) 45.2% (5-day avg); above 45% has leaned bullish",
       "details": {
-        "latest": 45.42
+        "latest": 43.51
       },
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "source": "SqueezeMetrics",
       "state": "bullish"
     },
@@ -573,13 +600,13 @@
       "label": "QQQ short-sale volume (FINRA)",
       "weight": 0.3,
       "forward": true,
-      "value": 52.46,
+      "value": 52.07,
       "score": -1,
-      "note": "Short sales 52.5% of QQQ volume (10-day avg), 6th percentile of the past year (heavy shorting has tended to be contrarian-bullish)",
+      "note": "Short sales 52.1% of QQQ volume (10-day avg), 4th percentile of the past year (heavy shorting has tended to be contrarian-bullish)",
       "details": {
-        "percentile1y": 6.0
+        "percentile1y": 4.0
       },
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "source": "FINRA Reg SHO daily short volume",
       "state": "bearish"
     },
@@ -654,13 +681,13 @@
       "label": "Yen carry trade (USD/JPY)",
       "weight": 0.3,
       "forward": true,
-      "value": 160.71,
+      "value": 160.58,
       "score": 0,
-      "note": "USD/JPY 160.7, +2.0% in 20 days",
+      "note": "USD/JPY 160.6, +1.4% in 20 days",
       "details": {
-        "change20dPct": 2.04
+        "change20dPct": 1.4
       },
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-03",
       "source": "Yahoo",
       "state": "neutral"
     },
@@ -670,14 +697,14 @@
       "label": "Bitcoin risk appetite",
       "weight": 0.3,
       "forward": true,
-      "value": 48012.0,
+      "value": 52761.0,
       "score": -1,
-      "note": "Bitcoin $48,012: -32.0% vs 50-day, -25.1% in 20 days",
+      "note": "Bitcoin $52,761: -26.0% vs 50-day, -22.7% in 20 days",
       "details": {
-        "vs50dPct": -32.0,
-        "change20dPct": -25.1
+        "vs50dPct": -26.0,
+        "change20dPct": -22.7
       },
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-03",
       "source": "Yahoo",
       "state": "bearish"
     },

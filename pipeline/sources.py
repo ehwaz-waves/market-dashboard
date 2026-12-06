@@ -110,6 +110,27 @@ def drop_partial_session(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def session_vwap(symbol: str) -> dict:
+    """VWAP of the latest regular session (9:30-16:00 ET) from 5-minute bars:
+    {"date", "vwap", "close", "bars"}. Yahoo keeps intraday bars for ~60 days only, so this is live-only."""
+    import yfinance as yf
+
+    df = yf.download(symbol, period="5d", interval="5m", auto_adjust=False, prepost=False,
+                     progress=False, multi_level_index=False)
+    if df is None or df.empty:
+        raise RuntimeError(f"no intraday bars for {symbol}")
+    if df.index.tz is not None:
+        df.index = df.index.tz_convert(common.ET)
+    day = df.index[-1].date()
+    s = df[df.index.date == day].between_time("09:30", "15:59")
+    s = s[s["Volume"] > 0]
+    if s.empty:
+        raise RuntimeError(f"no regular-session volume for {symbol} on {day}")
+    tp = (s["High"] + s["Low"] + s["Close"]) / 3
+    return {"date": day.isoformat(), "vwap": float((tp * s["Volume"]).sum() / s["Volume"].sum()),
+            "close": float(s["Close"].iloc[-1]), "bars": len(s)}
+
+
 # ---- FRED ------------------------------------------------------------------------------
 
 def fred_series(ids, start="2016-01-01"):

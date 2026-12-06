@@ -43,6 +43,14 @@
       "label": "QQQ vs 50/200-day MA",
       "weight": 1.5
     },
+    "qqq_vwap": {
+      "category": "trend",
+      "label": "QQQ vs VWAP (20-day + anchored)",
+      "weight": 0.5,
+      "window": 20,
+      "anchorLookback": 126,
+      "slopeDays": 5
+    },
     "ndx_breadth_200d": {
       "category": "breadth",
       "label": "% of NDX stocks above 200-day",

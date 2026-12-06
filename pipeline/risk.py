@@ -43,6 +43,8 @@ def pct(x, n=1):
 class Data:
     def __init__(self):
         self.px = None
+        self.qqq_bars = None      # QQQ daily High / Low / Volume (for VWAP), aligned to px
+        self.session_vwap = None  # latest session's intraday VWAP (live runs only)
         self.ndx_long = None
         self.members = []
         self.members_px = None
@@ -78,12 +80,17 @@ def load(cfg) -> Data:
             log(f"{name}: FAILED {d.errors[name]}")
             return None
 
-    px = attempt("yahoo core", lambda: sources.yahoo_download(CORE, period="5y")["Close"])
+    core = attempt("yahoo core", lambda: sources.yahoo_download(CORE, period="5y", fields=("Close", "High", "Low", "Volume")))
+    px = (core or {}).get("Close")
     if px is None or "QQQ" not in px.columns or px["QQQ"].dropna().empty:
         raise SystemExit("Could not download core prices; aborting without writing data.")
     d.px = px
     d.px = d.px.loc[: d.close("QQQ").index[-1]]
     d.px = sources.drop_partial_session(d.px)
+    hlv = {f: core[f]["QQQ"] for f in ("High", "Low", "Volume") if "QQQ" in core[f].columns}
+    if len(hlv) == 3:
+        d.qqq_bars = pd.DataFrame(hlv).reindex(d.px.index)
+    d.session_vwap = attempt("qqq session vwap", lambda: sources.session_vwap("QQQ"))
     ndx = attempt("yahoo NDX full history", lambda: sources.yahoo_download(["^NDX"], period="max")["Close"])
     if ndx is not None and "^NDX" in ndx.columns:
         d.ndx_long = sources.drop_partial_session(ndx[["^NDX"]].dropna())["^NDX"]
@@ -168,6 +175,81 @@ def ind_qqq_trend(d, asof, c):
     return res(common.rnd((C / b - 1) * 100, 2), score, note,
                {"close": common.rnd(C, 2), "sma50": common.rnd(a, 2), "sma200": common.rnd(b, 2),
                 "lastCross": last_cross}, s.index[-1], "Yahoo Finance")
+
+
+def vwap_bars(d):
+    """QQQ daily bars with typical price x volume ((H+L+C)/3 x V), the building block of every VWAP."""
+    if "vwap_bars" not in d.cache:
+        b, c = d.qqq_bars, d.close("QQQ")
+        if b is None or c is None:
+            d.cache["vwap_bars"] = None
+        else:
+            df = b.assign(Close=c).dropna()
+            df = df[df["Volume"] > 0]
+            df["tpv"] = (df["High"] + df["Low"] + df["Close"]) / 3 * df["Volume"]
+            d.cache["vwap_bars"] = df
+    return d.cache["vwap_bars"]
+
+
+def rolling_vwap(b, n):
+    return b["tpv"].rolling(n).sum() / b["Volume"].rolling(n).sum()
+
+
+def ind_qqq_vwap(d, asof, c):
+    """QQQ vs volume-weighted average prices: a rolling N-day VWAP and two anchored VWAPs (the average
+    price paid since the lowest low and since the highest high of the lookback window).
+    Bearish: below the VWAP from the low (the rally's average buyer is underwater), or below a falling
+    N-day VWAP and the VWAP from the high (sellers in control). Bullish: above a rising N-day VWAP and
+    the VWAP from the high (or at a fresh high). Everything else, e.g. a shallow dip in an uptrend, is neutral."""
+    b = vwap_bars(d)
+    if b is None:
+        return None
+    b = b.loc[:asof]
+    n, look, slope = c["window"], c["anchorLookback"], c["slopeDays"]
+    if len(b) < max(look, n + slope) + 1:
+        return None
+    roll = rolling_vwap(b, n)
+    C, v, v_prev = b["Close"].iloc[-1], roll.iloc[-1], roll.iloc[-1 - slope]
+    rising = bool(v > v_prev)
+    w = b.iloc[-look:]
+    lo_t, hi_t = w["Low"].idxmin(), w["High"].idxmax()
+
+    def anchored(t):
+        s = b.loc[t:]
+        return s["tpv"].sum() / s["Volume"].sum()
+
+    a_lo, a_hi = anchored(lo_t), anchored(hi_t)
+    # A high set in the last few sessions anchors a VWAP of just those days; price at/near a fresh high has
+    # no overhead supply to clear, so that test counts as passed.
+    fresh_high = len(b.loc[hi_t:]) <= slope
+
+    def vs(x):
+        return (C / x - 1) * 100
+
+    lo_d, hi_d = common.iso(lo_t), common.iso(hi_t)
+    if C < a_lo:
+        score, why = -1, f"below the average price paid since the {lo_d} low: the rally's buyers are underwater"
+    elif C < v and not rising and C < a_hi:
+        score, why = -1, f"below a falling {n}-day VWAP and the average price paid since the {hi_d} high: sellers in control"
+    elif C > v and rising and (C > a_hi or fresh_high):
+        score, why = 1, (f"above a rising {n}-day VWAP" +
+                         (f", near the {hi_d} high" if fresh_high else " and both anchored VWAPs"))
+    else:
+        score, why = 0, "mixed"
+    note = (f"QQQ {C:.2f}: {vs(v):+.1f}% vs {n}-day VWAP ${v:.2f} ({'rising' if rising else 'falling'}), "
+            f"{vs(a_lo):+.1f}% vs VWAP from the {lo_d} low (${a_lo:.2f}), "
+            f"{vs(a_hi):+.1f}% vs VWAP from the {hi_d} high (${a_hi:.2f})")
+    if score:
+        note += f"; {why}"
+    details = {"close": common.rnd(C, 2), "vwap": common.rnd(v, 2), "vwapWindow": n, "vwapRising": rising,
+               "avwapLow": common.rnd(a_lo, 2), "avwapLowAnchor": lo_d, "pctVsAvwapLow": common.rnd(vs(a_lo), 2),
+               "avwapHigh": common.rnd(a_hi, 2), "avwapHighAnchor": hi_d, "pctVsAvwapHigh": common.rnd(vs(a_hi), 2)}
+    sv = d.session_vwap
+    if sv and sv["date"] == common.iso(asof):
+        sp = (sv["close"] / sv["vwap"] - 1) * 100
+        note += f". Last session closed {sp:+.2f}% vs its intraday VWAP (${sv['vwap']:.2f})"
+        details.update(sessionVwap=common.rnd(sv["vwap"], 2), sessionPctVsVwap=common.rnd(sp, 2))
+    return res(common.rnd(vs(v), 2), score, note, details, b.index[-1], "Yahoo Finance (daily bars; 5-min bars for the session VWAP)")
 
 
 def breadth_series(d):
@@ -748,7 +830,7 @@ def ind_semis(d, asof, c):
 
 
 INDICATORS = [
-    ("qqq_trend", ind_qqq_trend), ("ndx_breadth_200d", ind_breadth), ("qqew_qqq", ind_qqew_qqq),
+    ("qqq_trend", ind_qqq_trend), ("qqq_vwap", ind_qqq_vwap), ("ndx_breadth_200d", ind_breadth), ("qqew_qqq", ind_qqew_qqq),
     ("weekly_rsi", ind_weekly_rsi), ("weekly_macd", ind_weekly_macd), ("vix_term", ind_vix_term),
     ("vvix", ind_vvix), ("hy_oas", ind_hy_oas), ("hyg_ief", ind_hyg_ief), ("real_10y", ind_real_10y),
     ("curve_2s10s", ind_curve), ("nfci", ind_nfci), ("dxy", ind_dxy), ("aaii", ind_aaii),
@@ -817,6 +899,10 @@ def write_price_history(d, cfg):
     df = pd.DataFrame({"close": q, "sma50": q.rolling(50).mean(), "sma200": q.rolling(200).mean()})
     if d.close("^NDX") is not None:
         df["ndx"] = d.close("^NDX")
+    vw_n = cfg["indicators"]["qqq_vwap"]["window"]
+    b = vwap_bars(d)
+    if b is not None:
+        df["vwap"] = rolling_vwap(b, vw_n).reindex(df.index)
     df = df.iloc[-800:]
     rows = [{"date": common.iso(t), **{k: common.rnd(v, 2) for k, v in r.items()}} for t, r in df.iterrows()]
     st = krinsky_state(d, cfg)
@@ -828,7 +914,8 @@ def write_price_history(d, cfg):
                 for s in st["signals"] if s["date"] >= start]
     common.write_json(common.DATA / "history" / "qqq.json",
                       {"generatedAt": common.utc_now_iso(), "referenceLevel": cfg["krinsky"]["referenceLevel"],
-                       "referenceSymbol": cfg["krinsky"]["referenceSymbol"], "krinskySignals": sigs, "rows": rows},
+                       "referenceSymbol": cfg["krinsky"]["referenceSymbol"], "krinskySignals": sigs,
+                       "vwapWindow": vw_n, "rows": rows},
                       compact=True)
 
 

@@ -527,14 +527,29 @@
     const color = {};
     p.positions.forEach((r, i) => (color[r.symbol] = POS_COLORS[i % POS_COLORS.length]));
     const pnlCls = (v) => (v == null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "");
-    $("#p-cards").innerHTML = `<div class="card total"><div class="lbl">All shorts (${esc(p.weighting)})</div>
+    const tog = (sym) => `data-sym="${esc(sym)}" role="button" tabindex="0" aria-pressed="${!hiddenLines.has(sym)}" title="Click to show or hide this line on the chart"`;
+    $("#p-cards").innerHTML = `<div class="card total toggle${hiddenLines.has("ALL") ? " off" : ""}" ${tog("ALL")}><div class="lbl">All shorts (${esc(p.weighting)})</div>
         <div class="num ${pnlCls(p.portfolio.pnlPct)}">${sgn(p.portfolio.pnlPct, 2)}</div>
         <div class="lbl">${p.portfolio.pnlPct > 0 ? "Above water" : "Under water"} since ${esc(p.positions[0]?.entryDate)}</div>
         ${p.options ? `<div class="lbl putline">Puts <b class="${pnlCls(p.options.pnlPct)}">${sgn(p.options.pnlPct, 1)}</b> ${usd(p.options.pnlDollars)} on $${p.options.costDollars.toLocaleString()}</div>` : ""}</div>` +
-      p.positions.map((r) => `<div class="card" style="border-top:3px solid ${color[r.symbol]}"><div class="lbl"><b style="color:var(--text)">${esc(r.symbol)}</b> short</div>
+      p.positions.map((r) => `<div class="card toggle${hiddenLines.has(r.symbol) ? " off" : ""}" ${tog(r.symbol)} style="border-top:3px solid ${color[r.symbol]}"><div class="lbl"><b style="color:var(--text)">${esc(r.symbol)}</b> short</div>
         <div class="num ${pnlCls(r.pnlPct)}">${sgn(r.pnlPct, 2)}</div>
         <div class="lbl">$${fmt(r.entryPrice, 2)} → $${fmt(r.price, 2)}</div>
         ${r.option ? `<div class="lbl putline">$${fmt(r.option.strike, 0)} put <b class="${pnlCls(r.option.pnlPct)}">${sgn(r.option.pnlPct, 1)}</b></div>` : ""}</div>`).join("");
+
+    const toggleLine = (card) => {
+      const sym = card.dataset.sym;
+      if (hiddenLines.has(sym)) hiddenLines.delete(sym); else hiddenLines.add(sym);
+      const off = hiddenLines.has(sym);
+      card.classList.toggle("off", off);
+      card.setAttribute("aria-pressed", String(!off));
+      $("#p-chart").querySelectorAll(`[data-sym="${CSS.escape(sym)}"]`).forEach((n) => n.setAttribute("display", off ? "none" : "inline"));
+    };
+    $("#p-cards").onclick = (ev) => { const c = ev.target.closest(".card.toggle"); if (c) toggleLine(c); };
+    $("#p-cards").onkeydown = (ev) => {
+      const c = ev.target.closest(".card.toggle");
+      if (c && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); toggleLine(c); }
+    };
 
     // Above/below-water chart: hourly P&L, x = bar index so nights and weekends don't leave gaps.
     const box = $("#p-chart");
@@ -558,13 +573,15 @@
     const line = d3.line().x((d) => x(idx.get(d.t))).y((d) => y(d.pnl));
     for (const [sym, pts] of Object.entries(p.series)) {
       const ok = pts.filter((d) => idx.has(d.t));
-      svg.append("path").datum(ok).attr("fill", "none").attr("stroke", color[sym]).attr("stroke-width", 1.4).attr("opacity", 0.85).attr("d", line);
+      const hide = hiddenLines.has(sym) ? "none" : null;
+      svg.append("path").datum(ok).attr("data-sym", sym).attr("display", hide).attr("fill", "none").attr("stroke", color[sym]).attr("stroke-width", 1.4).attr("opacity", 0.85).attr("d", line);
       const last = ok[ok.length - 1];
-      if (last) svg.append("text").attr("x", x(idx.get(last.t)) + 4).attr("y", y(last.pnl) + 4).attr("fill", color[sym]).attr("font-size", 11).text(sym);
+      if (last) svg.append("text").attr("data-sym", sym).attr("display", hide).attr("x", x(idx.get(last.t)) + 4).attr("y", y(last.pnl) + 4).attr("fill", color[sym]).attr("font-size", 11).text(sym);
     }
     const area = d3.area().x((d) => x(idx.get(d.t))).y0(y(0)).y1((d) => y(d.pnl));
-    svg.append("path").datum(p.portfolio.series).attr("fill", "rgba(255,255,255,.08)").attr("d", area);
-    svg.append("path").datum(p.portfolio.series).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", 2.6).attr("d", line);
+    const hideAll = hiddenLines.has("ALL") ? "none" : null;
+    svg.append("path").datum(p.portfolio.series).attr("data-sym", "ALL").attr("display", hideAll).attr("fill", "rgba(255,255,255,.08)").attr("d", area);
+    svg.append("path").datum(p.portfolio.series).attr("data-sym", "ALL").attr("display", hideAll).attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", 2.6).attr("d", line);
     // Blended Stocktwits % bullish on the right axis, one point at each day's last bar.
     const SENT = "#fde047";
     const yS = d3.scaleLinear([0, 100], [H - m.b, m.t]);
@@ -583,7 +600,7 @@
     function y0s(v) { return yS(v); }
     svg.append("text").attr("x", W - m.r - 4).attr("y", m.t + 12).attr("text-anchor", "end").attr("fill", SENT).attr("font-size", 11).text("- - Stocktwits blended % bullish (right axis)");
     const lp = p.portfolio.series[p.portfolio.series.length - 1];
-    svg.append("text").attr("x", x(times.length - 1) + 4).attr("y", y(lp.pnl) - 8).attr("fill", "#fff").attr("font-size", 11).attr("font-weight", 700).text("All");
+    svg.append("text").attr("data-sym", "ALL").attr("display", hideAll).attr("x", x(times.length - 1) + 4).attr("y", y(lp.pnl) - 8).attr("fill", "#fff").attr("font-size", 11).attr("font-weight", 700).text("All");
     const cross = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#888").attr("visibility", "hidden");
     svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
       .on("mousemove", (ev) => {
@@ -593,8 +610,8 @@
         const val = (sym) => { const pts = p.series[sym].filter((d) => d.t <= t); return pts.length ? pts[pts.length - 1].pnl : null; };
         const tip = $("#tip");
         tip.innerHTML = `<b>${t.replace("T", " ")} ET</b>
-          <div class="row"><span><i class="sw" style="background:#fff"></i>All shorts</span><span class="${pnlCls(p.portfolio.series[i].pnl)}">${sgn(p.portfolio.series[i].pnl, 2)}</span></div>` +
-          p.positions.map((r) => { const v = val(r.symbol); return `<div class="row"><span><i class="sw" style="background:${color[r.symbol]}"></i>${esc(r.symbol)}</span><span class="${pnlCls(v)}">${sgn(v, 2)}</span></div>`; }).join("") +
+          ${hiddenLines.has("ALL") ? "" : `<div class="row"><span><i class="sw" style="background:#fff"></i>All shorts</span><span class="${pnlCls(p.portfolio.series[i].pnl)}">${sgn(p.portfolio.series[i].pnl, 2)}</span></div>`}` +
+          p.positions.filter((r) => !hiddenLines.has(r.symbol)).map((r) => { const v = val(r.symbol); return `<div class="row"><span><i class="sw" style="background:${color[r.symbol]}"></i>${esc(r.symbol)}</span><span class="${pnlCls(v)}">${sgn(v, 2)}</span></div>`; }).join("") +
           (blendBy.get(t.slice(0, 10)) ? `<div class="row"><span><i class="sw" style="background:${SENT}"></i>Stocktwits blended (day)</span><span>${fmt(blendBy.get(t.slice(0, 10)).share, 0)}% bullish</span></div>` : "");
         tip.hidden = false;
         tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8) + "px";
@@ -660,6 +677,7 @@
 
   // Flip cards: which symbols are showing their back (stock) side survives re-renders (resize, tab switch).
   const flippedCards = new Set();
+  const hiddenLines = new Set(); // P&L chart lines toggled off from the cards above it ("ALL" = the all-shorts line)
   function sizeFlip(f) {
     const face = f.querySelector(f.classList.contains("flipped") ? ".face.back" : ".face.front");
     f.querySelector(".flip-inner").style.height = face.offsetHeight + "px";

@@ -42,6 +42,10 @@ select, input[type=search] { background: var(--panel); color: var(--text); borde
 .card .lbl { color: var(--muted); font-size: 12px; }
 .card .num { font-size: 22px; font-weight: 700; line-height: 1.2; }
 .card.total { border-color: #555; }
+.card.toggle { cursor: pointer; user-select: none; transition: opacity .15s; }
+.card.toggle:hover { border-color: #777; }
+.card.toggle:focus-visible { outline: 2px solid #60a5fa; outline-offset: 1px; }
+.card.toggle.off { opacity: .4; }
 .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin-top: 12px; }
 .news-grid ul, .panel ul { margin: 0; padding-left: 16px; }
 .news-grid li, .panel li { margin: 0 0 6px; }

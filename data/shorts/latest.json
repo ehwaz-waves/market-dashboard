@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T08:12:06Z",
+  "generatedAt": "2026-12-06T08:23:59Z",
   "asOf": "2026-12-04",
   "weighting": "equal weight",
   "portfolio": {
@@ -4361,7 +4361,7 @@
         "levels": {
           "entry": 170.77,
           "stop": 190.72,
-          "target": 100.0,
+          "target": 64.0,
           "trail": null,
           "ma20": 166.5,
           "ma50": 181.7,
@@ -4374,7 +4374,7 @@
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$77.92 above the $100.00 target (+41.4% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
+            "detail": "$113.92 above the $64.00 target (+62.5% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
@@ -5250,7 +5250,7 @@
         "breakeven": 126.17,
         "stock": 177.92,
         "atStop": 21.65,
-        "atTarget": 58.69,
+        "atTarget": 85.84,
         "afterGap": 14.2,
         "halfPremiumAt": 228.9,
         "rate": 0.0422,
@@ -5290,7 +5290,7 @@
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $100.00 take-profit level, the put would be worth about $58.69 (+104% vs what you paid)"
+            "detail": "At the $64.00 take-profit level, the put would be worth about $85.84 (+198% vs what you paid)"
           },
           {
             "name": "Half-premium level",
@@ -7371,7 +7371,7 @@
         "delta": -0.245,
         "gamma": 0.00298,
         "thetaPerDay": -14.08,
-        "vegaPerPoint": 109.6,
+        "vegaPerPoint": 109.59,
         "probItm": 29.9,
         "intrinsic": 0.0,
         "breakeven": 588.25,

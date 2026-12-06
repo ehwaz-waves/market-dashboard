@@ -631,15 +631,17 @@
   // "Your put" box inside an exit card: what the put is worth vs what you paid, IV, Greeks, stop/target in put terms.
   const ivp = (x) => (x == null ? "–" : fmt(x * 100, 1) + "%");
   const usd = (v) => (v == null ? "–" : (v < 0 ? "−" : "+") + "$" + Math.abs(Math.round(v)).toLocaleString());
-  function putBox(r) {
+  function putFace(r, statusPill, color) {
     const o = r.option;
-    if (!o) return "";
     const est = o.premiumSource !== "your fill";
     const icon = { ok: "✅", warn: "⚠️", fail: "⛔", info: "ℹ️" };
     const vsPaid = (v) => (v == null ? "" : ` (${sgn((v / o.premium - 1) * 100, 0)})`);
-    return `<div class="put">
-      <div class="put-hdr"><span><b>Your put</b> $${fmt(o.strike, 0)} strike · expires ${esc(o.expiry)} · ${o.daysLeft} days left</span>
-        <span class="${o.pnlPct >= 0 ? "pos" : "neg"}"><b>${sgn(o.pnlPct, 1)}</b> ${usd(o.pnlDollars)}${o.contracts ? "" : " per contract"}</span></div>
+    const n = o.contracts ? `${o.contracts} contract${o.contracts > 1 ? "s" : ""}` : "per contract";
+    return `<div class="exit-card face front" style="border-top:3px solid ${color}">
+      <div class="hdr"><span><b style="font-size:15px">${esc(r.symbol)}</b> $${fmt(o.strike, 0)} put
+          <span class="${o.pnlPct >= 0 ? "pos" : "neg"}"><b>${sgn(o.pnlPct, 1)}</b> ${usd(o.pnlDollars)}</span></span>
+        <span class="hdr-r"><button type="button" class="flipbtn" aria-label="Flip to the ${esc(r.symbol)} stock exit plan" title="Show the stock exit plan">↻ Stock</button>${statusPill}</span></div>
+      <div class="sub">Expires ${esc(o.expiry)} · ${o.daysLeft} days left · ${n} · ${esc(r.symbol)} at $${fmt(r.price, 2)}</div>
       <div class="lv">
         <span>Paid <b>$${fmt(o.premium, 2)}</b>${est ? "*" : ""}</span>
         <span>Now <b>$${fmt(o.value, 2)}</b> <span class="muted">(bid ${fmt(o.bid, 2)} / ask ${fmt(o.ask, 2)})</span></span>
@@ -652,8 +654,15 @@
       </div>
       <div class="put-chart" data-sym="${esc(r.symbol)}"></div>
       <ul class="checks">${o.checks.map((c) => `<li><span>${icon[c.status] || ""}</span><span class="nm">${esc(c.name)}</span><span>${esc(c.detail)}</span></li>`).join("")}</ul>
-      <div class="fine">Paid: ${esc(o.premiumSource)}${est ? " (* add your real fill to data/positions.json as premiumPaid)" : ""}. Now: ${esc(o.valueSource)}.
+      <div class="fine">Paid: ${esc(o.premiumSource)}${est ? " (* real fills go in data/positions.private.json)" : ""}. Now: ${esc(o.valueSource)}.
         IV and Greeks are Black-Scholes estimates (${fmt(o.rate * 100, 2)}% T-bill rate); "at your stop/target" assumes IV stays the same.</div></div>`;
+  }
+
+  // Flip cards: which symbols are showing their back (stock) side survives re-renders (resize, tab switch).
+  const flippedCards = new Set();
+  function sizeFlip(f) {
+    const face = f.querySelector(f.classList.contains("flipped") ? ".face.back" : ".face.front");
+    f.querySelector(".flip-inner").style.height = face.offsetHeight + "px";
   }
 
   // Put value since purchase, with what you paid as a dashed line.
@@ -661,7 +670,7 @@
     const o = r.option;
     const pts = o.series.filter((d) => d[1] != null).map(([d, v, st, iv]) => ({ d: new Date(d + "T12:00:00"), date: d, v, st, iv }));
     if (pts.length < 2) { box.innerHTML = `<div class="fine">Price history builds up daily from here (${pts.length} day so far).</div>`; return; }
-    const W = box.clientWidth || 340, H = 96, m = { l: 44, r: 60, t: 6, b: 18 };
+    const W = box.clientWidth || 340, H = 120, m = { l: 44, r: 60, t: 6, b: 18 };
     const x = d3.scaleTime(d3.extent(pts, (q) => q.d), [m.l, W - m.r]);
     const y = d3.scaleLinear(d3.extent(pts.map((q) => q.v).concat([o.premium])), [H - m.b, m.t]).nice();
     const svg = d3.create("svg").attr("width", W).attr("height", H);
@@ -733,20 +742,24 @@
       const budget = r.pnlPct >= 0
         ? `In profit ${sgn(r.pnlPct, 1)}. If stopped out at $${fmt(L.stop, 2)} the loss would be −${fmt(maxLoss, 1)}% from entry.`
         : `Losing ${fmt(lossNow, 1)}% of a planned maximum ${fmt(maxLoss, 1)}% (stop $${fmt(L.stop, 2)}): <b>${fmt(used, 0)}% of the loss budget used</b>.`;
-      return `<div class="exit-card" style="border-top:3px solid ${color[r.symbol]}">
-        <div class="hdr"><span><b style="font-size:15px">${esc(r.symbol)}</b> short <span class="${r.pnlPct >= 0 ? "pos" : "neg"}">${sgn(r.pnlPct, 2)}</span></span>
-          <span class="st ${stCls[e.status]}" title="Status of the exit rules, not of profit">${stLabel[e.status] || esc(e.status)}</span></div>
+      const pill = `<span class="st ${stCls[e.status]}" title="Status of the exit rules, not of profit">${stLabel[e.status] || esc(e.status)}</span>`;
+      const back = !!r.option;
+      const stock = `<div class="exit-card${back ? " face back" : ""}" style="border-top:3px solid ${color[r.symbol]}">
+        <div class="hdr"><span><b style="font-size:15px">${esc(r.symbol)}</b> ${back ? "stock" : "short"} <span class="${r.pnlPct >= 0 ? "pos" : "neg"}">${sgn(r.pnlPct, 2)}</span>${back ? ' <span class="muted" style="font-size:11px">as a short</span>' : ""}</span>
+          <span class="hdr-r">${back ? `<button type="button" class="flipbtn" aria-label="Flip to the ${esc(r.symbol)} put" title="Show your put">↻ Put</button>` : ""}${pill}</span></div>
         <div class="budget">${budget}<div class="bar"><i style="width:${used ?? 0}%;background:${(used ?? 0) >= 75 ? "#e5484d" : (used ?? 0) >= 40 ? "#f2c94c" : "#2fa65a"}"></i></div></div>
         <div class="lv"><span>Price <b>$${fmt(L.last, 2)}</b></span><span>Entry <b>$${fmt(L.entry, 2)}</b></span>
           <span>Stop <b style="color:#ff8a8d">$${fmt(L.stop, 2)}</b> (${sgn((L.stop / L.last - 1) * 100)} away)</span>
           ${L.target ? `<span>Target <b style="color:#6fdc95">$${fmt(L.target, 2)}</b> (${sgn((L.target / L.last - 1) * 100)} away)</span>` : ""}
           <span>50-day <b>$${fmt(L.ma50, 2)}</b></span><span>200-day <b>$${fmt(L.ma200, 2)}</b></span><span>52-wk high <b>$${fmt(L.high52, 2)}</b></span>
           <span>Normal daily move <b>$${fmt(e.atr, 2)}</b> (${fmt(e.atrPct, 1)}%)</span></div>
-        ${putBox(r)}
         <div class="exit-chart" data-sym="${esc(r.symbol)}"></div>
         <ul class="checks">${e.checks.map((c) => `<li><span>${icon[c.status] || ""}</span><span class="nm">${esc(c.name)}</span><span>${esc(c.detail)}</span></li>`).join("")}</ul>
         <div class="thesis">${e.thesis ? "<b>Your thesis:</b> " + esc(e.thesis) : "No thesis written yet: add one sentence (why you're short, and what would prove you wrong) to data/positions.json."}</div>
         <div class="fine">Stop: ${esc(e.stopSource)}.${e.targetSource ? ` Target: ${esc(e.targetSource)}.` : ""}</div></div>`;
+      if (!back) return stock;
+      return `<div class="flip${flippedCards.has(r.symbol) ? " flipped" : ""}" data-sym="${esc(r.symbol)}" title="Click to flip between your put and the stock exit plan">
+        <div class="flip-inner">${putFace(r, pill, color[r.symbol])}${stock}</div></div>`;
     }).join("");
     el.querySelectorAll(".put-chart").forEach((box) => putChart(box, rows.find((x) => x.symbol === box.dataset.sym)));
     el.querySelectorAll(".exit-chart").forEach((box) => {
@@ -786,6 +799,16 @@
         })
         .on("mouseleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
       box.replaceChildren(svg.node());
+    });
+    el.querySelectorAll(".flip").forEach((f) => {
+      sizeFlip(f);
+      f.addEventListener("click", (ev) => {
+        if (ev.target.closest("a") || String(window.getSelection())) return;  // links and text selection don't flip
+        f.classList.toggle("flipped");
+        f.classList.contains("flipped") ? flippedCards.add(f.dataset.sym) : flippedCards.delete(f.dataset.sym);
+        hideTip();
+        sizeFlip(f);
+      });
     });
   }
 

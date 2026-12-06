@@ -172,7 +172,7 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date,
     "under pressure" (2+ warnings, or any warning while the short is losing money), else "holding".
     Hard rules: a close at/above the stop, or a confirmed new 52-week high (a close more than 1 ATR above the
     prior high, or two closes in a row above it). Everything else is a warning or context.
-    Take-profit target: only for positions with takeProfitAtr or targetPrice in positions.json.
+    Take-profit target: only for positions with targetPrice, takeProfitAt ("ma200" / "ma50") or takeProfitAtr in positions.json.
     """
     if p.get("side", "short") != "short" or len(cs) < 60:
         return None
@@ -205,12 +205,15 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date,
             if pd.notna(a):
                 cands.append(run_low + 2.5 * float(a))
         stop = min(cands) if cands else entry + 2.5 * atr
-    # Take-profit target. Tested on QQQ shorts opened while the risk composite was in its most bearish fifth
-    # (Dec 2023 - Dec 2026): banking the gain at 2x the normal daily move beat holding for more, because
-    # sharp rebounds kept erasing the gains. A small sample (a few episodes), so it is opt-in per position.
+    # Take-profit target, opt-in per position: a fixed price (targetPrice), a moving average the short is
+    # expected to fall to (takeProfitAt: "ma200" / "ma50", which moves daily), or N x the normal daily move
+    # below the entry (takeProfitAtr; on QQQ since 2023, banking gains at 2x beat holding on through rebounds).
     target, target_src = None, None
+    tp_ma = {"ma200": (ma200, "200-day"), "ma50": (ma50, "50-day")}.get(p.get("takeProfitAt") or "")
     if p.get("targetPrice"):
         target, target_src = float(p["targetPrice"]), "your targetPrice"
+    elif tp_ma and tp_ma[0]:
+        target, target_src = tp_ma[0], f"the {tp_ma[1]} moving average (it moves a little every day)"
     elif p.get("takeProfitAtr"):
         k = float(p["takeProfitAtr"])
         a_entry = atr_s.loc[:ed].dropna()

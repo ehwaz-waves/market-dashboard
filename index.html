@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Market Radar</title>
-<link rel="stylesheet" href="assets/style.css?v=20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=21">
 </head>
 <body>
 <header class="top">
@@ -151,7 +154,19 @@
     <div class="cards" id="p-cards"></div>
     <div class="chartbox" id="p-chart"></div>
     <h2 class="sec">Exit plan: is each short still working?</h2>
-    <p class="fine">Two hard rules: exit if the stock <b>closes above your stop</b> or <b>breaks out to a new 52-week high</b> (a close more than one normal day's move above the old high, or two closes in a row above it; a smaller poke above the high is a warning). Everything else is a warning (⚠) or context (ℹ). Take-profit mirrors the stop: when the stock closes at its <b>target</b> (30% below entry for AAPL, COST, WMT and MET; $64 for PLTR; 3× its normal daily move below entry for QQQ) the card shows <b>Target hit · trailing</b> 🔒 and a trailing take-profit starts at the lowest close + 2.5× the normal daily move, the same rule as the stop. It follows the stock down, locking in more gain, and shows <b>Take profit</b> 🎯 only on a bounce bigger than that. Because it uses the stop's rule, it usually lands on the stop itself, so the card shows one line, <b>Stop = take-profit</b>. "Warning signs" = 2+ warnings, or any warning while the short is losing money. The status describes the exit rules, not profit: a losing short can still show "No exit signal". Cards open on <b>your put</b> (click a card, or ↻, to flip to the stock exit plan behind it): what it's worth vs what you paid, implied volatility, time decay, and what it would be worth if the stock hit your stop or target. Set your own stop and one-sentence thesis in data/positions.json; otherwise the stop is 2.5× the stock's average daily range above its lowest close since entry, and it trails down as the short works.</p>
+    <details class="explain" id="p-explain">
+      <summary>How the exit plan works</summary>
+      <p><b>When to get out.</b> Two hard rules give an <b>Exit signal</b>:</p>
+      <ul>
+        <li>The stock <b>closes above your stop</b>.</li>
+        <li>It <b>breaks out to a new 52-week high</b>: a close more than one normal day's move above the old high, or two closes in a row above it. A smaller poke above the high is only a warning.</li>
+      </ul>
+      <p><b>Your stop.</b> Unless you set your own in data/positions.json, the stop is the lowest close since entry plus 2.5× the stock's normal daily move. It only ever moves down, tightening as the short works.</p>
+      <p><b>Taking profit.</b> Each short has a target: 30% below entry for AAPL, COST, WMT and MET; $64 for PLTR; 3× its normal daily move below entry for QQQ. When the stock closes at its target, the card shows <b>Target hit · trailing</b> 🔒.</p>
+      <p>Nothing sells yet. A trailing take-profit starts at the lowest close plus 2.5× the normal daily move, the same rule as the stop, and follows the stock down, locking in more gain. The card shows <b>Take profit</b> 🎯 only on a bounce bigger than that. Because it uses the stop's rule, it usually sits on the stop itself, so the card shows a single line: <b>Stop = take-profit</b>.</p>
+      <p><b>Warnings and status.</b> Everything other than the two hard rules is a warning (⚠) or context (ℹ). <b>Warning signs</b> means two or more warnings, or any warning while the short is losing money. The status describes the exit rules, not profit: a losing short can still show <b>No exit signal</b>.</p>
+      <p><b>The cards.</b> Each card opens on <b>your put</b>: what it's worth against what you paid, implied volatility, time decay, and what it would be worth at your stop or target. Click a card, or ↻, to flip to the stock's exit plan behind it. Add a one-sentence thesis for each short in data/positions.json.</p>
+    </details>
     <div class="exit-grid" id="p-exit"></div>
     <div class="controls" style="margin:12px 0 6px"><b>Stocktwits sentiment trend</b> <span class="fine">% of tagged posts that are bullish, per day. Click a ticker to show/hide it.</span><div class="legend" id="p-sent-legend"></div></div>
     <div class="chartbox" id="p-sent"></div>
@@ -169,6 +184,6 @@
 
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="assets/app.js?v=38"></script>
+<script src="assets/app.js?v=40"></script>
 </body>
 </html>

@@ -285,11 +285,14 @@ def checks(sym, o, stop, target, jump):
         add("Half-premium level", "warn", f"Already down {-o['pnlPct']:.0f}%: more than half the premium is gone")
     # Max loss replaces the stock card's gap risk: a long put can't lose more than it cost.
     gap = (f" A +{jump * 100:.0f}% one-day jump from here would cut it to about ${o['afterGap']:.2f}." if jump and o["afterGap"] is not None else "")
-    add("Most you can lose", "info", f"The ${prem:.2f} premium (${o['costDollars']:,.0f} {per}), even if {sym} gaps up overnight.{gap}")
+    # Without your contract count (the public page) dollar totals mean nothing: keep these checks to per-share prices and %.
+    cost = f" (${o['costDollars']:,.0f} {per})" if o["contracts"] else ""
+    add("Most you can lose", "info", f"The ${prem:.2f} premium{cost}, even if {sym} gaps up overnight.{gap}")
     # Time decay.
     if o["thetaPerDay"] is not None:
         pct_day = -o["thetaPerDay"] / (val * 100 * (o["contracts"] or 1)) * 100
-        msg = f"Loses about ${-o['thetaPerDay']:.2f}/day {per} to time ({pct_day:.2f}% of its value), {o['daysLeft']} days left"
+        msg = (f"Loses about ${-o['thetaPerDay']:.2f}/day {per} to time ({pct_day:.2f}% of its value), {o['daysLeft']} days left" if o["contracts"]
+               else f"Loses about {pct_day:.2f}% of its value per day to time, {o['daysLeft']} days left")
         if o["daysLeft"] <= 60:
             add("Time decay", "warn", msg + ": decay speeds up in the last two months, so roll it out or close it")
         elif pct_day >= 1:
@@ -300,7 +303,9 @@ def checks(sym, o, stop, target, jump):
     if o["iv"] and o["ivAtPurchase"]:
         d = (o["iv"] - o["ivAtPurchase"]) * 100
         rv = f"; the stock's own moves over 30 days annualize to {o['realizedVol30d'] * 100:.0f}%" if o["realizedVol30d"] else ""
-        vega = f" Each IV point is worth about ${o['vegaPerPoint']:.0f} {per}." if o["vegaPerPoint"] else ""
+        vega_pct = o["vegaPerPoint"] / (val * 100 * (o["contracts"] or 1)) * 100 if o["vegaPerPoint"] else None
+        vega = ("" if not o["vegaPerPoint"] else f" Each IV point is worth about ${o['vegaPerPoint']:.0f} {per}." if o["contracts"]
+                else f" Each IV point moves its value about {vega_pct:.1f}%.")
         if d <= -3:
             add("Implied volatility", "warn", f"IV fell from {o['ivAtPurchase'] * 100:.1f}% to {o['iv'] * 100:.1f}% since you bought: cheaper options "
                                               f"hurt the put even if {sym} doesn't move{rv}.{vega}")

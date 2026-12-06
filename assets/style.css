@@ -55,7 +55,8 @@ select, input[type=search] { background: var(--panel); color: var(--text); borde
 .hist-legend .tog { background: transparent; border: 1px solid var(--line); border-radius: 12px; color: var(--text); font: inherit; font-size: 11px; padding: 2px 8px; cursor: pointer; }
 .hist-legend .tog:hover { border-color: #666; }
 .hist-legend .tog.off { opacity: .4; text-decoration: line-through; }
-.exit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 10px; }
+.exit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .exit-grid { grid-template-columns: 1fr; } }
 .exit-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
 .exit-card .hdr { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .exit-card .st { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: .04em; padding: 2px 8px; border-radius: 10px; }
@@ -140,3 +141,25 @@ td.note { text-align: left; white-space: normal; min-width: 280px; color: #c5cad
 .flipbtn { background: transparent; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); font: inherit; font-size: 11px; padding: 1px 8px; cursor: pointer; }
 .flipbtn:hover, .flipbtn:focus-visible { color: var(--text); border-color: #666; }
 @media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
+
+/* Readable exit plan: Spectral serif, larger type (explanation box + exit/put cards) */
+.explain { font-family: Spectral, Georgia, serif; font-size: 17px; line-height: 1.6; color: #c5cad3; max-width: 760px; margin: 2px 0 14px; }
+.explain summary { cursor: pointer; color: var(--text); font-weight: 600; font-size: 16px; padding: 4px 0; width: fit-content; }
+.explain summary:hover { color: #fff; }
+.explain[open] summary { margin-bottom: 4px; }
+.explain p { margin: 0 0 12px; }
+.explain ul { margin: -4px 0 12px; padding-left: 22px; }
+.explain li { margin-bottom: 4px; }
+.explain b { color: var(--text); font-weight: 600; }
+.exit-card { font-family: Spectral, Georgia, serif; font-size: 16px; line-height: 1.45; padding: 14px 16px; gap: 10px; }
+.exit-card .hdr { font-size: 17px; }
+.exit-card .hdr b:first-child { font-size: 21px !important; }
+.exit-card .st { font-size: 13px; }
+.exit-card .flipbtn { font-size: 13px; padding: 2px 10px; }
+.exit-card ul.checks { font-size: 15px; gap: 6px; }
+.exit-card ul.checks li { grid-template-columns: 20px 190px 1fr; }
+.exit-card .lv, .exit-card .budget, .exit-card .thesis { font-size: 15px; }
+.exit-card .lv { gap: 4px 16px; }
+.exit-card .sub { font-size: 14px; }
+.exit-card .fine { font-size: 14px; max-width: none; }
+.exit-card .muted { font-size: 13px !important; }

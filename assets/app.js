@@ -531,7 +531,7 @@
     $("#p-cards").innerHTML = `<div class="card total toggle${hiddenLines.has("ALL") ? " off" : ""}" ${tog("ALL")}><div class="lbl">All shorts (${esc(p.weighting)})</div>
         <div class="num ${pnlCls(p.portfolio.pnlPct)}">${sgn(p.portfolio.pnlPct, 2)}</div>
         <div class="lbl">${p.portfolio.pnlPct > 0 ? "Above water" : "Under water"} since ${esc(p.positions[0]?.entryDate)}</div>
-        ${p.options ? `<div class="lbl putline">Puts <b class="${pnlCls(p.options.pnlPct)}">${sgn(p.options.pnlPct, 1)}</b> ${usd(p.options.pnlDollars)} on $${p.options.costDollars.toLocaleString()}</div>` : ""}</div>` +
+        ${p.options ? `<div class="lbl putline">Puts <b class="${pnlCls(p.options.pnlPct)}">${sgn(p.options.pnlPct, 1)}</b> ${showUsd() ? `${usd(p.options.pnlDollars)} on $${p.options.costDollars.toLocaleString()}` : ""}</div>` : ""}</div>` +
       p.positions.map((r) => `<div class="card toggle${hiddenLines.has(r.symbol) ? " off" : ""}" ${tog(r.symbol)} style="border-top:3px solid ${color[r.symbol]}"><div class="lbl"><b style="color:var(--text)">${esc(r.symbol)}</b> short</div>
         <div class="num ${pnlCls(r.pnlPct)}">${sgn(r.pnlPct, 2)}</div>
         <div class="lbl">$${fmt(r.entryPrice, 2)} → $${fmt(r.price, 2)}</div>
@@ -663,7 +663,7 @@ const hideS = hiddenLines.has("SENT") ? "none" : null;
     const n = o.contracts ? `${o.contracts} contract${o.contracts > 1 ? "s" : ""}` : "per contract";
     return `<div class="exit-card face front" style="border-top:3px solid ${color}">
       <div class="hdr"><span><b style="font-size:15px">${esc(r.symbol)}</b> $${fmt(o.strike, 0)} put
-          <span class="${o.pnlPct >= 0 ? "pos" : "neg"}"><b>${sgn(o.pnlPct, 1)}</b> ${usd(o.pnlDollars)}</span></span>
+          <span class="${o.pnlPct >= 0 ? "pos" : "neg"}"><b>${sgn(o.pnlPct, 1)}</b>${showUsd() ? " " + usd(o.pnlDollars) : ""}</span></span>
         <span class="hdr-r"><button type="button" class="flipbtn" aria-label="Flip to the ${esc(r.symbol)} stock exit plan" title="Show the stock exit plan">↻ Stock</button>${statusPill}</span></div>
       <div class="sub">Expires ${esc(o.expiry)} · ${o.daysLeft} days left · ${n} · ${esc(r.symbol)} at $${fmt(r.price, 2)}</div>
       <div class="lv">
@@ -671,7 +671,7 @@ const hideS = hiddenLines.has("SENT") ? "none" : null;
         <span>Now <b>$${fmt(o.value, 2)}</b> <span class="muted">(bid ${fmt(o.bid, 2)} / ask ${fmt(o.ask, 2)})</span></span>
         <span>IV <b>${ivp(o.iv)}</b> <span class="muted">(${ivp(o.ivAtPurchase)} when bought)</span></span>
         <span>Delta <b>${fmt(o.delta, 2)}</b></span>
-        <span>Time decay <b>${o.thetaPerDay == null ? "–" : "−$" + fmt(-o.thetaPerDay, 2)}</b>/day</span>
+        <span>Time decay <b>${decayTxt(o)}</b>/day</span>
         <span>Breakeven <b>$${fmt(o.breakeven, 2)}</b> at expiry</span>
         ${o.atStop != null ? `<span>At your stop ≈ <b style="color:#ff8a8d">$${fmt(o.atStop, 2)}</b>${vsPaid(o.atStop)}</span>` : ""}
         ${o.atTarget != null ? `<span>At your ${r.exit && r.exit.levels.trail ? "trailing take-profit" : "target"} ≈ <b style="color:#6fdc95">$${fmt(o.atTarget, 2)}</b>${vsPaid(o.atTarget)}</span>` : ""}
@@ -683,6 +683,12 @@ const hideS = hiddenLines.has("SENT") ? "none" : null;
   }
 
   // Flip cards: which symbols are showing their back (stock) side survives re-renders (resize, tab switch).
+  // Dollar P&L only means something with your real contract counts (local private file). The public page,
+  // which has no sizes, shows percentages only: P&L in %, time decay and IV sensitivity as % of the put's value.
+  const showUsd = () => !!(state.shorts && state.shorts.private);
+  const ofValue = (x, o) => (x == null || !o.value ? null : x / (100 * (o.contracts || 1)) / o.value * 100);
+  const decayTxt = (o) => (o.thetaPerDay == null ? "–" : showUsd() ? "−$" + fmt(-o.thetaPerDay, 2) : "−" + fmt(-ofValue(o.thetaPerDay, o), 2) + "%");
+  const vegaTxt = (o) => (o.vegaPerPoint == null ? "–" : showUsd() ? "$" + fmt(o.vegaPerPoint, 0) : fmt(ofValue(o.vegaPerPoint, o), 1) + "%");
   const flippedCards = new Set();
   const hiddenLines = new Set(); // P&L chart lines toggled off from the cards above it ("ALL" = the all-shorts line)
   function sizeFlip(f) {
@@ -731,21 +737,25 @@ const hideS = hiddenLines.has("SENT") ? "none" : null;
     const el = $("#p-puts");
     if (!legs.length) { el.innerHTML = ""; $("#p-puts-sec").hidden = true; return; }
     $("#p-puts-sec").hidden = false;
-    el.innerHTML = `<thead><tr><th class="l">Put</th><th>Days left</th><th>Paid</th><th>Now (bid / ask)</th><th>P&amp;L</th><th>$ P&amp;L</th>
+    el.innerHTML = `<thead><tr><th class="l">Put</th><th>Days left</th><th>Paid</th><th>Now (bid / ask)</th><th>P&amp;L</th>${showUsd() ? "<th>$ P&amp;L</th>" : ""}
       <th>IV now (bought)</th><th>Delta</th><th>Decay / day</th><th>Per IV point</th><th>Breakeven</th><th>Chance ITM</th><th>At your stop</th><th>Spread</th></tr></thead><tbody>` +
       legs.map((r) => { const o = r.option; return `<tr><td class="l"><b>${esc(r.symbol)}</b> $${fmt(o.strike, 0)} put <span class="muted">${esc(o.expiry)}</span></td>
         <td>${o.daysLeft}</td><td>$${fmt(o.premium, 2)}${o.premiumSource === "your fill" ? "" : "*"}</td>
         <td>$${fmt(o.value, 2)} <span class="muted">(${fmt(o.bid, 2)} / ${fmt(o.ask, 2)})</span></td>
-        <td class="${cls(o.pnlPct)}"><b>${sgn(o.pnlPct, 1)}</b></td><td class="${cls(o.pnlDollars)}">${usd(o.pnlDollars)}</td>
+        <td class="${cls(o.pnlPct)}"><b>${sgn(o.pnlPct, 1)}</b></td>${showUsd() ? `<td class="${cls(o.pnlDollars)}">${usd(o.pnlDollars)}</td>` : ""}
         <td>${ivp(o.iv)} <span class="muted">(${ivp(o.ivAtPurchase)})</span></td><td>${fmt(o.delta, 2)}</td>
-        <td>${o.thetaPerDay == null ? "–" : "−$" + fmt(-o.thetaPerDay, 2)}</td><td>${o.vegaPerPoint == null ? "–" : "$" + fmt(o.vegaPerPoint, 0)}</td>
+        <td>${decayTxt(o)}</td><td>${vegaTxt(o)}</td>
         <td>$${fmt(o.breakeven, 2)}</td><td>${fmt(o.probItm, 0)}%</td>
         <td>${o.atStop == null ? "–" : "$" + fmt(o.atStop, 2) + ` <span class="${cls(o.atStop - o.premium)}">(${sgn((o.atStop / o.premium - 1) * 100, 0)})</span>`}</td>
         <td class="${o.spreadPct > 10 ? "neg" : ""}">${fmt(o.spreadPct, 0)}%</td></tr>`; }).join("") + "</tbody>";
     const t = p.options;
-    $("#p-puts-note").textContent = `${t ? `All puts: ${usd(t.pnlDollars)} on $${t.costDollars.toLocaleString()} paid (${sgn(t.pnlPct, 1)})${t.contractsAssumed ? ", counting 1 contract each" : ""}. ` : ""}` +
-      `$ figures are per 100 shares (1 contract) unless you set contracts in data/positions.json. * Paid = estimated from the contract's closing trade on the purchase day; add premiumPaid for your real fill. ` +
-      `Decay / day = value lost to time; Per IV point = value change if implied volatility moves 1 point; Chance ITM = the market's implied odds the put finishes in the money.`;
+    $("#p-puts-note").textContent = (showUsd()
+      ? `${t ? `All puts: ${usd(t.pnlDollars)} on $${t.costDollars.toLocaleString()} paid (${sgn(t.pnlPct, 1)}). ` : ""}` +
+        `Decay / day = dollars lost to time; Per IV point = dollar change if implied volatility moves 1 point. `
+      : `${t ? `All puts: ${sgn(t.pnlPct, 1)} on what was paid. ` : ""}` +
+        `Decay / day = % of the put's value lost to time each day; Per IV point = % change in its value if implied volatility moves 1 point. `) +
+      `* Paid = estimated from the contract's closing trade on the purchase day; add premiumPaid for your real fill. ` +
+      `Chance ITM = the market's implied odds the put finishes in the money.`;
   }
 
   // Exit-plan cards: status, key levels, price chart with entry/stop/50-day/200-day/52-week high, checklist.
@@ -828,6 +838,8 @@ const hideS = hiddenLines.has("SENT") ? "none" : null;
         .on("mouseleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
       box.replaceChildren(svg.node());
     });
+    // The serif web font can arrive after the first layout: re-measure the flip cards once it has.
+    if (document.fonts) document.fonts.ready.then(() => el.querySelectorAll(".flip").forEach(sizeFlip));
     el.querySelectorAll(".flip").forEach((f) => {
       sizeFlip(f);
       f.addEventListener("click", (ev) => {

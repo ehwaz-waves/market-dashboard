@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T08:23:59Z",
+  "generatedAt": "2026-12-06T23:45:33Z",
   "asOf": "2026-12-04",
   "weighting": "equal weight",
   "portfolio": {
@@ -1001,16 +1001,46 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 6,
-        "bearish": 10,
-        "bullShare": 38.0
+        "bullish": 7,
+        "bearish": 3,
+        "bullShare": 70.0
       },
       "news": [
+        {
+          "title": "What Warren Buffett Ignored That Wall Street Can't Stop Watching",
+          "date": "Dec 6, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/what-warren-buffett-ignored-wall-street-cant-stop-watching"
+        },
         {
           "title": "Stocks End Sharply Lower on Tech Worries and Weak US Payrolls",
           "date": "Dec 6, 2026",
           "publisher": "Barchart",
           "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"
+        },
+        {
+          "title": "Apple vs. ASML: Which Stock Is a Better Buy for 2027?",
+          "date": "Dec 6, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/apple-vs-asml-which-stock-better-buy-2027"
+        },
+        {
+          "title": "Think Apple Had No Business Surpassing Nvidia in Market Cap? Consider This Nvidia-Heavy Vanguard ETF.",
+          "date": "Dec 6, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/think-apple-had-no-business-surpassing-nvidia-market-cap-consider-nvidia-heavy-vanguard"
+        },
+        {
+          "title": "Prediction: 2 Stocks That Will Be Worth More Than Nvidia 10 Years From Now",
+          "date": "Dec 6, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/prediction-2-stocks-will-be-worth-more-nvidia-10-years-now"
+        },
+        {
+          "title": "Warren Buffett Died at Age 96. Here Are 5 of the Oracle of Omaha's Best Investments at Berkshire Hathaway.",
+          "date": "Dec 6, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/warren-buffett-died-age-96-here-are-5-oracle-omahas-best-investments-berkshire-hathaway"
         },
         {
           "title": "I Wouldn't Sell Vanguard's Tech ETF Now. Here's What Would Change My Mind.",
@@ -1023,36 +1053,6 @@
           "date": "Dec 5, 2026",
           "publisher": "The Motley Fool",
           "url": "https://www.nasdaq.com/articles/prediction-apple-stock-will-be-worth-much-end-2027"
-        },
-        {
-          "title": "Warren Buffett Said He Didn't Understand Tech. Here's How Apple Became Berkshire Hathaway's Biggest Winner of All Time.",
-          "date": "Dec 4, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/warren-buffett-said-he-didnt-understand-tech-heres-how-apple-became-berkshire-hathaways"
-        },
-        {
-          "title": "Apple Says Over 400,000 Apps Are Optimized For IPhone Duo",
-          "date": "Dec 4, 2026",
-          "publisher": "RTTNews",
-          "url": "https://www.nasdaq.com/articles/apple-says-over-400000-apps-are-optimized-iphone-duo"
-        },
-        {
-          "title": "Warren Buffett's Greatest Lesson to Investors Powered His Biggest-Ever Win -- and Still Rings True Today",
-          "date": "Dec 4, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/warren-buffetts-greatest-lesson-investors-powered-his-biggest-ever-win-and-still-rings"
-        },
-        {
-          "title": "Apple IPhone 18, 18e Rumored To Share A20 Chipset And 9GB RAM",
-          "date": "Dec 4, 2026",
-          "publisher": "RTTNews",
-          "url": "https://www.nasdaq.com/articles/apple-iphone-18-18e-rumored-share-a20-chipset-and-9gb-ram"
-        },
-        {
-          "title": "Why Is Apple the Only $5 Trillion Company on the Planet?",
-          "date": "Dec 4, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/why-apple-only-5-trillion-company-planet"
         }
       ],
       "exit": {
@@ -1128,7 +1128,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "50% bullish (prior avg 54%)"
+            "detail": "75% bullish (prior avg 54%)"
           },
           {
             "name": "Analysts",
@@ -1947,21 +1947,21 @@
         "pnlPct": 8.29,
         "pnlDollars": 173.0,
         "costDollars": 2080.0,
-        "iv": 0.286,
+        "iv": 0.2861,
         "ivAtPurchase": 0.2977,
         "realizedVol30d": 0.2479,
         "delta": -0.289,
         "gamma": 0.00325,
-        "thetaPerDay": -3.02,
-        "vegaPerPoint": 125.3,
+        "thetaPerDay": -3.03,
+        "vegaPerPoint": 125.21,
         "probItm": 40.2,
         "intrinsic": 0.0,
         "breakeven": 299.2,
         "stock": 345.87,
         "atStop": 17.74,
-        "atTarget": 68.04,
+        "atTarget": 68.05,
         "afterGap": 11.12,
-        "halfPremiumAt": 403.76,
+        "halfPremiumAt": 403.74,
         "rate": 0.0422,
         "dividendYield": 0.0031,
         "series": [
@@ -1999,7 +1999,7 @@
             "2026-12-04",
             22.52,
             345.87,
-            0.286
+            0.2861
           ]
         ],
         "checks": [
@@ -2011,27 +2011,27 @@
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $250.73 take-profit level, the put would be worth about $68.04 (+227% vs what you paid)"
+            "detail": "At the $250.73 take-profit level, the put would be worth about $68.05 (+227% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($10.40) if AAPL rises to about $403.76 (+16.7% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($10.40) if AAPL rises to about $403.74 (+16.7% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $20.80 premium ($2,080 per contract), even if AAPL gaps up overnight. A +15% one-day jump from here would cut it to about $11.12."
+            "detail": "The $20.80 premium, even if AAPL gaps up overnight. A +15% one-day jump from here would cut it to about $11.12."
           },
           {
             "name": "Time decay",
             "status": "ok",
-            "detail": "Loses about $3.02/day per contract to time (0.13% of its value), 411 days left"
+            "detail": "Loses about 0.13% of its value per day to time, 411 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 28.6% (was 29.8% at purchase); the stock's own moves over 30 days annualize to 25%. Each IV point is worth about $125 per contract."
+            "detail": "IV 28.6% (was 29.8% at purchase); the stock's own moves over 30 days annualize to 25%. Each IV point moves its value about 5.6%."
           },
           {
             "name": "Bid-ask spread",
@@ -2100,11 +2100,23 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 14,
-        "bearish": 3,
-        "bullShare": 82.0
+        "bullish": 12,
+        "bearish": 1,
+        "bullShare": 92.0
       },
       "news": [
+        {
+          "title": "Costco Stock Could Reach This Price by December 2027. But That's Not the Whole Story.",
+          "date": "Dec 6, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/costco-stock-could-reach-price-december-2027-thats-not-whole-story"
+        },
+        {
+          "title": "How Much Do Costco Memberships Really Contribute to Profit?",
+          "date": "Dec 6, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/how-much-do-costco-memberships-really-contribute-profit"
+        },
         {
           "title": "Costco Has Beaten the Market for Years. Can It Keep Going in 2027?",
           "date": "Dec 5, 2026",
@@ -2140,18 +2152,6 @@
           "date": "Dec 3, 2026",
           "publisher": "Zacks",
           "url": "https://www.nasdaq.com/articles/costcos-november-sales-surge-its-value-strategy-pays"
-        },
-        {
-          "title": "XLP, YRAM: Big ETF Inflows",
-          "date": "Dec 3, 2026",
-          "publisher": "BNK Invest",
-          "url": "https://www.nasdaq.com/articles/xlp-yram-big-etf-inflows"
-        },
-        {
-          "title": "Costco (COST) Earnings Expected to Grow: What to Know Ahead of Next Week's Release",
-          "date": "Dec 3, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/costco-cost-earnings-expected-grow-what-know-ahead-next-weeks-release"
         }
       ],
       "exit": {
@@ -3046,21 +3046,21 @@
         "pnlPct": -8.49,
         "pnlDollars": -440.0,
         "costDollars": 5185.0,
-        "iv": 0.2498,
+        "iv": 0.25,
         "ivAtPurchase": 0.2552,
         "realizedVol30d": 0.2101,
         "delta": -0.239,
         "gamma": 0.00106,
-        "thetaPerDay": -7.79,
-        "vegaPerPoint": 363.08,
+        "thetaPerDay": -7.8,
+        "vegaPerPoint": 362.83,
         "probItm": 33.0,
         "intrinsic": 0.0,
         "breakeven": 938.15,
         "stock": 1105.04,
         "atStop": 44.27,
-        "atTarget": 208.59,
+        "atTarget": 208.63,
         "afterGap": 33.34,
-        "halfPremiumAt": 1221.13,
+        "halfPremiumAt": 1221.1,
         "rate": 0.0422,
         "dividendYield": 0.0051,
         "series": [
@@ -3092,7 +3092,7 @@
             "2026-12-04",
             47.45,
             1105.04,
-            0.2498
+            0.25
           ]
         ],
         "checks": [
@@ -3104,27 +3104,27 @@
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $766.34 take-profit level, the put would be worth about $208.59 (+302% vs what you paid)"
+            "detail": "At the $766.34 take-profit level, the put would be worth about $208.63 (+302% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($25.93) if COST rises to about $1221.13 (+10.5% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($25.93) if COST rises to about $1221.10 (+10.5% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $51.85 premium ($5,185 per contract), even if COST gaps up overnight. A +6% one-day jump from here would cut it to about $33.34."
+            "detail": "The $51.85 premium, even if COST gaps up overnight. A +6% one-day jump from here would cut it to about $33.34."
           },
           {
             "name": "Time decay",
             "status": "ok",
-            "detail": "Loses about $7.79/day per contract to time (0.16% of its value), 411 days left"
+            "detail": "Loses about 0.16% of its value per day to time, 411 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 25.0% (was 25.5% at purchase); the stock's own moves over 30 days annualize to 21%. Each IV point is worth about $363 per contract."
+            "detail": "IV 25.0% (was 25.5% at purchase); the stock's own moves over 30 days annualize to 21%. Each IV point moves its value about 7.6%."
           },
           {
             "name": "Bid-ask spread",
@@ -3194,10 +3194,16 @@
       "stocktwits": {
         "messages": 60,
         "bullish": 11,
-        "bearish": 8,
-        "bullShare": 58.0
+        "bearish": 6,
+        "bullShare": 65.0
       },
       "news": [
+        {
+          "title": "Walmart's E-Commerce Is Growing Faster Than Amazon's. Is It the Better Buy for the Holiday Season?",
+          "date": "Dec 6, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/walmarts-e-commerce-growing-faster-amazons-it-better-buy-holiday-season"
+        },
         {
           "title": "Prediction: Walmart Will Beat the S&P 500 for the Fourth Consecutive Year in 2027",
           "date": "Dec 4, 2026",
@@ -3239,12 +3245,6 @@
           "date": "Dec 3, 2026",
           "publisher": "The Motley Fool",
           "url": "https://www.nasdaq.com/articles/average-sp-500-stock-6-quarter-index-down-these-are-best-and-worst-performers"
-        },
-        {
-          "title": "Costco's November Sales Surge as Its Value Strategy Pays Off",
-          "date": "Dec 3, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/costcos-november-sales-surge-its-value-strategy-pays"
         }
       ],
       "exit": {
@@ -4139,21 +4139,21 @@
         "pnlPct": 20.17,
         "pnlDollars": 156.0,
         "costDollars": 776.0,
-        "iv": 0.2813,
+        "iv": 0.2815,
         "ivAtPurchase": 0.2853,
         "realizedVol30d": 0.2385,
         "delta": -0.319,
-        "gamma": 0.00938,
+        "gamma": 0.00939,
         "thetaPerDay": -1.15,
-        "vegaPerPoint": 47.82,
+        "vegaPerPoint": 47.79,
         "probItm": 43.5,
         "intrinsic": 0.0,
         "breakeven": 112.24,
         "stock": 126.76,
         "atStop": 7.5,
-        "atTarget": 26.82,
-        "afterGap": 6.1,
-        "halfPremiumAt": 151.17,
+        "atTarget": 26.83,
+        "afterGap": 6.09,
+        "halfPremiumAt": 151.16,
         "rate": 0.0422,
         "dividendYield": 0.0078,
         "series": [
@@ -4191,7 +4191,7 @@
             "2026-12-04",
             9.32,
             126.76,
-            0.2813
+            0.2815
           ]
         ],
         "checks": [
@@ -4203,27 +4203,27 @@
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $92.44 take-profit level, the put would be worth about $26.82 (+246% vs what you paid)"
+            "detail": "At the $92.44 take-profit level, the put would be worth about $26.83 (+246% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($3.88) if WMT rises to about $151.17 (+19.3% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($3.88) if WMT rises to about $151.16 (+19.2% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $7.76 premium ($776 per contract), even if WMT gaps up overnight. A +10% one-day jump from here would cut it to about $6.10."
+            "detail": "The $7.76 premium, even if WMT gaps up overnight. A +10% one-day jump from here would cut it to about $6.09."
           },
           {
             "name": "Time decay",
             "status": "ok",
-            "detail": "Loses about $1.15/day per contract to time (0.12% of its value), 411 days left"
+            "detail": "Loses about 0.12% of its value per day to time, 411 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 28.1% (was 28.5% at purchase); the stock's own moves over 30 days annualize to 24%. Each IV point is worth about $48 per contract."
+            "detail": "IV 28.1% (was 28.5% at purchase); the stock's own moves over 30 days annualize to 24%. Each IV point moves its value about 5.1%."
           },
           {
             "name": "Bid-ask spread",
@@ -4292,9 +4292,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 9,
+        "bullish": 8,
         "bearish": 4,
-        "bullShare": 69.0
+        "bullShare": 67.0
       },
       "news": [
         {
@@ -4418,8 +4418,8 @@
           },
           {
             "name": "Crowd (Stocktwits)",
-            "status": "info",
-            "detail": "75% bullish (prior avg 83%)"
+            "status": "ok",
+            "detail": "Bullishness fading: 60% vs 81% before"
           },
           {
             "name": "Analysts",
@@ -5238,21 +5238,21 @@
         "pnlPct": -13.72,
         "pnlDollars": -395.0,
         "costDollars": 2883.0,
-        "iv": 0.5614,
+        "iv": 0.5617,
         "ivAtPurchase": 0.594,
         "realizedVol30d": 0.6566,
         "delta": -0.271,
-        "gamma": 0.00312,
-        "thetaPerDay": -3.42,
-        "vegaPerPoint": 62.6,
+        "gamma": 0.00313,
+        "thetaPerDay": -3.43,
+        "vegaPerPoint": 62.56,
         "probItm": 49.5,
         "intrinsic": 0.0,
         "breakeven": 126.17,
         "stock": 177.92,
         "atStop": 21.65,
-        "atTarget": 85.84,
+        "atTarget": 85.85,
         "afterGap": 14.2,
-        "halfPremiumAt": 228.9,
+        "halfPremiumAt": 228.89,
         "rate": 0.0422,
         "dividendYield": 0.0,
         "series": [
@@ -5278,7 +5278,7 @@
             "2026-12-04",
             24.88,
             177.92,
-            0.5614
+            0.5617
           ]
         ],
         "checks": [
@@ -5290,27 +5290,27 @@
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $64.00 take-profit level, the put would be worth about $85.84 (+198% vs what you paid)"
+            "detail": "At the $64.00 take-profit level, the put would be worth about $85.85 (+198% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($14.41) if PLTR rises to about $228.90 (+28.7% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($14.41) if PLTR rises to about $228.89 (+28.6% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $28.83 premium ($2,883 per contract), even if PLTR gaps up overnight. A +29% one-day jump from here would cut it to about $14.20."
+            "detail": "The $28.83 premium, even if PLTR gaps up overnight. A +29% one-day jump from here would cut it to about $14.20."
           },
           {
             "name": "Time decay",
             "status": "ok",
-            "detail": "Loses about $3.42/day per contract to time (0.14% of its value), 411 days left"
+            "detail": "Loses about 0.14% of its value per day to time, 411 days left"
           },
           {
             "name": "Implied volatility",
             "status": "warn",
-            "detail": "IV fell from 59.4% to 56.1% since you bought: cheaper options hurt the put even if PLTR doesn't move; the stock's own moves over 30 days annualize to 66%. Each IV point is worth about $63 per contract."
+            "detail": "IV fell from 59.4% to 56.2% since you bought: cheaper options hurt the put even if PLTR doesn't move; the stock's own moves over 30 days annualize to 66%. Each IV point moves its value about 2.5%."
           },
           {
             "name": "Bid-ask spread",
@@ -6320,13 +6320,13 @@
         "pnlPct": 2.16,
         "pnlDollars": 11.0,
         "costDollars": 509.0,
-        "iv": 0.3054,
+        "iv": 0.3056,
         "ivAtPurchase": 0.3102,
         "realizedVol30d": 0.2696,
         "delta": -0.231,
         "gamma": 0.00933,
         "thetaPerDay": -1.0,
-        "vegaPerPoint": 31.82,
+        "vegaPerPoint": 31.8,
         "probItm": 34.8,
         "intrinsic": 0.0,
         "breakeven": 79.91,
@@ -6348,7 +6348,7 @@
             "2026-12-04",
             5.2,
             99.53,
-            0.3054
+            0.3056
           ]
         ],
         "checks": [
@@ -6370,17 +6370,17 @@
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $5.09 premium ($509 per contract), even if MET gaps up overnight. A +10% one-day jump from here would cut it to about $3.32."
+            "detail": "The $5.09 premium, even if MET gaps up overnight. A +10% one-day jump from here would cut it to about $3.32."
           },
           {
             "name": "Time decay",
             "status": "ok",
-            "detail": "Loses about $1.00/day per contract to time (0.19% of its value), 411 days left"
+            "detail": "Loses about 0.19% of its value per day to time, 411 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 30.5% (was 31.0% at purchase); the stock's own moves over 30 days annualize to 27%. Each IV point is worth about $32 per contract."
+            "detail": "IV 30.6% (was 31.0% at purchase); the stock's own moves over 30 days annualize to 27%. Each IV point moves its value about 6.1%."
           },
           {
             "name": "Bid-ask spread",
@@ -6429,58 +6429,58 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 13,
-        "bearish": 10,
-        "bullShare": 57.0
+        "bullish": 14,
+        "bearish": 17,
+        "bullShare": 45.0
       },
       "news": [
         {
-          "title": "Why Is Nobody Talking About the Hidden Risk in a SpaceX and Tesla Merger?",
+          "title": "This Recent IPO Could Soar By 198%, According to Wall Street (Hint: It’s Not SpaceX or Anthropic)",
           "date": "Dec 6, 2026",
           "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/why-nobody-talking-about-hidden-risk-spacex-and-tesla-merger"
+          "url": "https://www.nasdaq.com/articles/recent-ipo-could-soar-198-according-wall-street-hint-its-not-spacex-or-anthropic"
         },
         {
-          "title": "Lucid’s Q3 Looked Better. But How Much Better, Really?",
+          "title": "Argan: 3 Key Takeaways for Long-Term Investors",
           "date": "Dec 6, 2026",
           "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/lucids-q3-looked-better-how-much-better-really"
+          "url": "https://www.nasdaq.com/articles/argan-3-key-takeaways-long-term-investors"
         },
         {
-          "title": "IFF: 3 Key Takeaways for Long-Term Investors",
+          "title": "Humana: 3 Key Takeaways for Long-Term Investors",
           "date": "Dec 6, 2026",
           "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/iff-3-key-takeaways-long-term-investors"
+          "url": "https://www.nasdaq.com/articles/humana-3-key-takeaways-long-term-investors"
         },
         {
-          "title": "QUALCOMM: 3 Key Takeaways for Long-Term Investors",
+          "title": "IDT: 3 Key Takeaways for Long-Term Investors",
           "date": "Dec 6, 2026",
           "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/qualcomm-3-key-takeaways-long-term-investors"
+          "url": "https://www.nasdaq.com/articles/idt-3-key-takeaways-long-term-investors"
         },
         {
-          "title": "Trupanion: 3 Key Takeaways for Long-Term Investors",
+          "title": "Torrid: 3 Key Takeaways for Long-Term Investors",
           "date": "Dec 6, 2026",
           "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/trupanion-3-key-takeaways-long-term-investors"
+          "url": "https://www.nasdaq.com/articles/torrid-3-key-takeaways-long-term-investors"
         },
         {
-          "title": "Nvidia Is Now the Cheapest of the \"Magnificent Seven\" Stocks. Is This a Once-in-a-Generation Buying Opportunity?",
+          "title": "CIBC: 3 Key Takeaways for Long-Term Investors",
           "date": "Dec 6, 2026",
           "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/nvidia-now-cheapest-magnificent-seven-stocks-once-generation-buying-opportunity"
+          "url": "https://www.nasdaq.com/articles/cibc-3-key-takeaways-long-term-investors"
         },
         {
-          "title": "Smith & Wesson: 3 Key Takeaways for Long-Term Investors",
+          "title": "PVH: 3 Key Takeaways for Long-Term Investors",
           "date": "Dec 6, 2026",
           "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/smith-wesson-3-key-takeaways-long-term-investors"
+          "url": "https://www.nasdaq.com/articles/pvh-3-key-takeaways-long-term-investors"
         },
         {
-          "title": "The Best 3 Financial Stocks to Buy for 2027",
+          "title": "Adobe vs. Arista Networks: Which Stock Is a Better Buy for 2027?",
           "date": "Dec 6, 2026",
           "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/best-3-financial-stocks-buy-2027"
+          "url": "https://www.nasdaq.com/articles/adobe-vs-arista-networks-which-stock-better-buy-2027"
         }
       ],
       "exit": {
@@ -6546,7 +6546,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "62% bullish (prior avg 30%)"
+            "detail": "61% bullish (prior avg 30%)"
           },
           {
             "name": "Market washout zone",
@@ -7365,21 +7365,21 @@
         "pnlPct": 41.87,
         "pnlDollars": 492.0,
         "costDollars": 1175.0,
-        "iv": 0.3026,
+        "iv": 0.3034,
         "ivAtPurchase": 0.2892,
         "realizedVol30d": 0.4179,
         "delta": -0.245,
         "gamma": 0.00298,
-        "thetaPerDay": -14.08,
-        "vegaPerPoint": 109.59,
+        "thetaPerDay": -14.18,
+        "vegaPerPoint": 109.27,
         "probItm": 29.9,
         "intrinsic": 0.0,
         "breakeven": 588.25,
         "stock": 654.41,
         "atStop": 7.25,
         "atTarget": 31.21,
-        "afterGap": 4.71,
-        "halfPremiumAt": 720.05,
+        "afterGap": 4.7,
+        "halfPremiumAt": 720.03,
         "rate": 0.0422,
         "dividendYield": 0.0026,
         "series": [
@@ -7393,7 +7393,7 @@
             "2026-12-04",
             16.67,
             654.41,
-            0.3026
+            0.3034
           ]
         ],
         "checks": [
@@ -7410,22 +7410,22 @@
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($5.88) if QQQ rises to about $720.05 (+10.0% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($5.88) if QQQ rises to about $720.03 (+10.0% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $11.75 premium ($1,175 per contract), even if QQQ gaps up overnight. A +12% one-day jump from here would cut it to about $4.71."
+            "detail": "The $11.75 premium, even if QQQ gaps up overnight. A +12% one-day jump from here would cut it to about $4.70."
           },
           {
             "name": "Time decay",
             "status": "info",
-            "detail": "Loses about $14.08/day per contract to time (0.84% of its value), 103 days left"
+            "detail": "Loses about 0.85% of its value per day to time, 103 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 30.3% (was 28.9% at purchase); the stock's own moves over 30 days annualize to 42%. Each IV point is worth about $110 per contract."
+            "detail": "IV 30.3% (was 28.9% at purchase); the stock's own moves over 30 days annualize to 42%. Each IV point moves its value about 6.6%."
           },
           {
             "name": "Bid-ask spread",
@@ -7498,6 +7498,12 @@
           "bull": 4,
           "bear": 4,
           "share": 50.0
+        },
+        {
+          "date": "2026-12-06",
+          "bull": 6,
+          "bear": 2,
+          "share": 75.0
         }
       ],
       "COST": [
@@ -7680,6 +7686,12 @@
           "bull": 2,
           "bear": 1,
           "share": null
+        },
+        {
+          "date": "2026-12-06",
+          "bull": 2,
+          "bear": 0,
+          "share": null
         }
       ],
       "WMT": [
@@ -7802,6 +7814,12 @@
           "bull": 1,
           "bear": 1,
           "share": null
+        },
+        {
+          "date": "2026-12-06",
+          "bull": 1,
+          "bear": 0,
+          "share": null
         }
       ],
       "PLTR": [
@@ -7864,6 +7882,12 @@
           "bull": 9,
           "bear": 3,
           "share": 75.0
+        },
+        {
+          "date": "2026-12-06",
+          "bull": 3,
+          "bear": 2,
+          "share": 60.0
         }
       ],
       "MET": [
@@ -7955,9 +7979,9 @@
         },
         {
           "date": "2026-12-06",
-          "bull": 8,
-          "bear": 5,
-          "share": 61.5
+          "bull": 50,
+          "bear": 32,
+          "share": 61.0
         }
       ]
     },
@@ -8045,6 +8069,11 @@
       {
         "date": "2026-12-05",
         "share": 57.6,
+        "tickers": 3
+      },
+      {
+        "date": "2026-12-06",
+        "share": 65.3,
         "tickers": 3
       }
     ],

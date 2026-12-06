@@ -650,7 +650,7 @@
         <span>Time decay <b>${o.thetaPerDay == null ? "–" : "−$" + fmt(-o.thetaPerDay, 2)}</b>/day</span>
         <span>Breakeven <b>$${fmt(o.breakeven, 2)}</b> at expiry</span>
         ${o.atStop != null ? `<span>At your stop ≈ <b style="color:#ff8a8d">$${fmt(o.atStop, 2)}</b>${vsPaid(o.atStop)}</span>` : ""}
-        ${o.atTarget != null ? `<span>At your target ≈ <b style="color:#6fdc95">$${fmt(o.atTarget, 2)}</b>${vsPaid(o.atTarget)}</span>` : ""}
+        ${o.atTarget != null ? `<span>At your ${r.exit && r.exit.levels.trail ? "trailing take-profit" : "target"} ≈ <b style="color:#6fdc95">$${fmt(o.atTarget, 2)}</b>${vsPaid(o.atTarget)}</span>` : ""}
       </div>
       <div class="put-chart" data-sym="${esc(r.symbol)}"></div>
       <ul class="checks">${o.checks.map((c) => `<li><span>${icon[c.status] || ""}</span><span class="nm">${esc(c.name)}</span><span>${esc(c.detail)}</span></li>`).join("")}</ul>
@@ -726,14 +726,14 @@
   // Exit-plan cards: status, key levels, price chart with entry/stop/50-day/200-day/52-week high, checklist.
   function renderExitPlans(p, color) {
     const el = $("#p-exit");
-    const order = { "exit signal": 0, "take profit": 1, "under pressure": 2, holding: 3 };
+    const order = { "exit signal": 0, "take profit": 1, "target hit": 2, "under pressure": 3, holding: 4 };
     const rows = p.positions.filter((r) => r.exit).sort((a, b) => (order[a.exit.status] - order[b.exit.status]) ||
       ((b.exit.lossBudgetUsedPct || 0) - (a.exit.lossBudgetUsedPct || 0)) || (a.pnlPct - b.pnlPct));
     if (!rows.length) { el.innerHTML = "<div class='fine'>No exit-plan data yet.</div>"; return; }
-    const icon = { ok: "✅", warn: "⚠️", fail: "⛔", info: "ℹ️", profit: "🎯" };
-    const stCls = { holding: "holding", "under pressure": "pressure", "exit signal": "exit", "take profit": "profit" };
+    const icon = { ok: "✅", warn: "⚠️", fail: "⛔", info: "ℹ️", profit: "🎯", armed: "🔒" };
+    const stCls = { holding: "holding", "under pressure": "pressure", "exit signal": "exit", "take profit": "profit", "target hit": "armed" };
     // Status describes the exit rules, not profit: a short can be losing money and still have no exit signal.
-    const stLabel = { holding: "No exit signal", "under pressure": "Warning signs", "exit signal": "Exit signal", "take profit": "Take profit" };
+    const stLabel = { holding: "No exit signal", "under pressure": "Warning signs", "exit signal": "Exit signal", "take profit": "Take profit", "target hit": "Target hit · trailing" };
     el.innerHTML = rows.map((r) => {
       const e = r.exit, L = e.levels;
       const maxLoss = (L.stop / L.entry - 1) * 100;          // loss if stopped out, % of entry
@@ -744,19 +744,21 @@
         : `Losing ${fmt(lossNow, 1)}% of a planned maximum ${fmt(maxLoss, 1)}% (stop $${fmt(L.stop, 2)}): <b>${fmt(used, 0)}% of the loss budget used</b>.`;
       const pill = `<span class="st ${stCls[e.status]}" title="Status of the exit rules, not of profit">${stLabel[e.status] || esc(e.status)}</span>`;
       const back = !!r.option;
+      const sameTP = L.trail != null && Math.abs(L.trail - L.stop) < 0.005;
       const stock = `<div class="exit-card${back ? " face back" : ""}" style="border-top:3px solid ${color[r.symbol]}">
         <div class="hdr"><span><b style="font-size:15px">${esc(r.symbol)}</b> ${back ? "stock" : "short"} <span class="${r.pnlPct >= 0 ? "pos" : "neg"}">${sgn(r.pnlPct, 2)}</span>${back ? ' <span class="muted" style="font-size:11px">as a short</span>' : ""}</span>
           <span class="hdr-r">${back ? `<button type="button" class="flipbtn" aria-label="Flip to the ${esc(r.symbol)} put" title="Show your put">↻ Put</button>` : ""}${pill}</span></div>
         <div class="budget">${budget}<div class="bar"><i style="width:${used ?? 0}%;background:${(used ?? 0) >= 75 ? "#e5484d" : (used ?? 0) >= 40 ? "#f2c94c" : "#2fa65a"}"></i></div></div>
         <div class="lv"><span>Price <b>$${fmt(L.last, 2)}</b></span><span>Entry <b>$${fmt(L.entry, 2)}</b></span>
-          <span>Stop <b style="color:#ff8a8d">$${fmt(L.stop, 2)}</b> (${sgn((L.stop / L.last - 1) * 100)} away)</span>
+          <span>${sameTP ? "Stop = take-profit" : "Stop"} <b style="color:${sameTP ? "#a7f3c0" : "#ff8a8d"}">$${fmt(L.stop, 2)}</b> (${sgn((L.stop / L.last - 1) * 100)} away)</span>
           ${L.target ? `<span>Target <b style="color:#6fdc95">$${fmt(L.target, 2)}</b> (${sgn((L.target / L.last - 1) * 100)} away)</span>` : ""}
+          ${L.trail && !sameTP ? `<span>Trailing take-profit <b style="color:#a7f3c0">$${fmt(L.trail, 2)}</b> (${sgn((L.trail / L.last - 1) * 100)} away)</span>` : ""}
           <span>50-day <b>$${fmt(L.ma50, 2)}</b></span><span>200-day <b>$${fmt(L.ma200, 2)}</b></span><span>52-wk high <b>$${fmt(L.high52, 2)}</b></span>
           <span>Normal daily move <b>$${fmt(e.atr, 2)}</b> (${fmt(e.atrPct, 1)}%)</span></div>
         <div class="exit-chart" data-sym="${esc(r.symbol)}"></div>
         <ul class="checks">${e.checks.map((c) => `<li><span>${icon[c.status] || ""}</span><span class="nm">${esc(c.name)}</span><span>${esc(c.detail)}</span></li>`).join("")}</ul>
         <div class="thesis">${e.thesis ? "<b>Your thesis:</b> " + esc(e.thesis) : "No thesis written yet: add one sentence (why you're short, and what would prove you wrong) to data/positions.json."}</div>
-        <div class="fine">Stop: ${esc(e.stopSource)}.${e.targetSource ? ` Target: ${esc(e.targetSource)}.` : ""}</div></div>`;
+        <div class="fine">Stop: ${esc(e.stopSource)}.${e.targetSource ? ` Target: ${esc(e.targetSource)}; ${e.trailAtr ? `hitting it starts a trailing take-profit ${fmt(e.trailAtr, 1)}× the normal daily move above the lowest close${e.trailAtr === 2.5 ? " (the same rule as the stop, so from then on the stop is your profit lock)" : ""}` : "fixed: take the profit as soon as it closes there"}.` : ""}</div></div>`;
       if (!back) return stock;
       return `<div class="flip${flippedCards.has(r.symbol) ? " flipped" : ""}" data-sym="${esc(r.symbol)}" title="Click to flip between your put and the stock exit plan">
         <div class="flip-inner">${putFace(r, pill, color[r.symbol])}${stock}</div></div>`;
@@ -766,7 +768,8 @@
       const r = rows.find((x) => x.symbol === box.dataset.sym), e = r.exit, L = e.levels;
       const pts = e.chart.map(([d, c, m50, m200]) => ({ d: new Date(d + "T12:00:00"), date: d, c, m50, m200 }));
       const W = box.clientWidth || 340, H = 150, m = { l: 44, r: 60, t: 6, b: 18 };
-      const lvls = [["Stop", L.stop, "#ff8a8d", "5 3"], ["Entry", L.entry, "#60a5fa", "2 2"], ["52-wk high", L.high52, "#f2c94c", "1 3"], ["Target", L.target, "#6fdc95", "4 2"]];
+      const sameTP = L.trail != null && Math.abs(L.trail - L.stop) < 0.005;
+      const lvls = [[sameTP ? "Stop = TP" : "Stop", L.stop, sameTP ? "#a7f3c0" : "#ff8a8d", "5 3"], ["Entry", L.entry, "#60a5fa", "2 2"], ["52-wk high", L.high52, "#f2c94c", "1 3"], ["Target", L.target, "#6fdc95", "4 2"], ["Trail TP", sameTP ? null : L.trail, "#a7f3c0", ""]];
       const vals = pts.flatMap((p0) => [p0.c, p0.m50, p0.m200]).concat(lvls.map((l) => l[1])).filter((v) => v != null);
       const x = d3.scaleTime(d3.extent(pts, (p0) => p0.d), [m.l, W - m.r]);
       const y = d3.scaleLinear(d3.extent(vals), [H - m.b, m.t]).nice();

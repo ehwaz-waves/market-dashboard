@@ -172,7 +172,8 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date,
     "under pressure" (2+ warnings, or any warning while the short is losing money), else "holding".
     Hard rules: a close at/above the stop, or a confirmed new 52-week high (a close more than 1 ATR above the
     prior high, or two closes in a row above it). Everything else is a warning or context.
-    Take-profit target: only for positions with targetPrice, takeProfitAt ("ma200" / "ma50") or takeProfitAtr in positions.json.
+    Take-profit: a target (targetPrice / takeProfitPct / takeProfitAt / takeProfitAtr) arms a trailing take-profit;
+    "target hit" while it trails, "take profit" once the stock bounces through it.
     """
     if p.get("side", "short") != "short" or len(cs) < 60:
         return None
@@ -205,36 +206,82 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date,
             if pd.notna(a):
                 cands.append(run_low + 2.5 * float(a))
         stop = min(cands) if cands else entry + 2.5 * atr
-    # Take-profit target, opt-in per position: a fixed price (targetPrice), a moving average the short is
-    # expected to fall to (takeProfitAt: "ma200" / "ma50", which moves daily), or N x the normal daily move
-    # below the entry (takeProfitAtr; on QQQ since 2023, banking gains at 2x beat holding on through rebounds).
-    target, target_src = None, None
-    tp_ma = {"ma200": (ma200, "200-day"), "ma50": (ma50, "50-day")}.get(p.get("takeProfitAt") or "")
+    # Take-profit, opt-in per position. The target can be a fixed price (targetPrice), a % drop from the entry
+    # (takeProfitPct), a moving average (takeProfitAt: "ma200" / "ma50", moves daily) or N x the normal daily
+    # move below the entry (takeProfitAtr). Reaching it does not sell: it arms a TRAILING take-profit that
+    # mirrors the stop: lowest close since the target was hit + trailAtr (default 2.5, like the stop) x that
+    # day's normal daily move, only ever moving down. It fires only on a bounce bigger than that, so the gain
+    # locked in keeps growing while the stock keeps falling. At 2.5 it usually sits on the stop itself.
+    target_s, target_src = None, None
+    tp_ma = {"ma200": 200, "ma50": 50}.get(p.get("takeProfitAt") or "")
     if p.get("targetPrice"):
-        target, target_src = float(p["targetPrice"]), "your targetPrice"
-    elif tp_ma and tp_ma[0]:
-        target, target_src = tp_ma[0], f"the {tp_ma[1]} moving average (it moves a little every day)"
+        target_s, target_src = pd.Series(float(p["targetPrice"]), index=cs.index), "your targetPrice"
+    elif p.get("takeProfitPct"):
+        k = float(p["takeProfitPct"])
+        target_s, target_src = pd.Series(entry * (1 - k / 100), index=cs.index), f"{k:g}% below your entry"
+    elif tp_ma:
+        target_s, target_src = cs.rolling(tp_ma).mean(), f"the {tp_ma}-day moving average (it moves a little every day)"
     elif p.get("takeProfitAtr"):
         k = float(p["takeProfitAtr"])
         a_entry = atr_s.loc[:ed].dropna()
         a0 = float(a_entry.iloc[-1]) if len(a_entry) else atr
-        target = entry - k * a0
-        target_src = f"automatic: {k:g}x the normal daily move at entry (${a0:.2f}) below the entry price; it stays fixed"
+        target_s = pd.Series(entry - k * a0, index=cs.index)
+        target_src = f"{k:g}x the normal daily move at entry (${a0:.2f}) below the entry price"
+    target = float(target_s.iloc[-1]) if target_s is not None and pd.notna(target_s.iloc[-1]) else None
+    trail_k = float(p.get("trailAtr") or 2.5)
+    # trailAfterTarget false = a fixed take-profit: "take profit" as soon as it closes at the target. On QQQ since
+    # 2023 that protected gains far better in V-shaped rebounds than trailing (fast rebounds jump past a trail).
+    trail_on = p.get("trailAfterTarget", True) is not False
+    armed_at = trail = trail_low = None
+    if target is not None and trail_on:
+        hit = since[since <= target_s.reindex(since.index)]
+        if len(hit):
+            armed_at = hit.index[0]
+            run_low, cands = float("inf"), []
+            for t, x in since.loc[armed_at:].items():
+                run_low = min(run_low, float(x))
+                a = atr_s.loc[t]
+                if pd.notna(a):
+                    cands.append(run_low + trail_k * float(a))
+            trail, trail_low = (min(cands) if cands else None), run_low
     checks = []
 
     def add(name, status, detail):
         checks.append({"name": name, "status": status, "detail": detail})
 
-    if target:
+    if target is not None:
         gain_at = (1 - target / entry) * 100
-        if last <= target:
-            add("Take-profit target", "profit", f"Closed at ${last:.2f}, at or below the ${target:.2f} target (+{gain_at:.1f}% from entry): "
-                                                "bank the gain before a rebound takes it back")
+        how = (f"a trailing take-profit starts {trail_k:g} normal daily moves above the lowest close and follows the stock down; "
+               "it fires only on a bounce bigger than that")
+        if not trail_on:
+            if last <= target:
+                add("Take-profit target", "profit", f"Closed at ${last:.2f}, at or below the ${target:.2f} target (+{gain_at:.1f}% from entry): "
+                                                    "take the profit now, before a rebound takes it back")
+            else:
+                add("Take-profit target", "info", f"${last - target:.2f} above the ${target:.2f} target (+{gain_at:.1f}% from entry). "
+                                                  "Fixed target: take the profit as soon as it closes there")
+        elif trail is None:
+            add("Take-profit target", "info", f"${last - target:.2f} above the ${target:.2f} target (+{gain_at:.1f}% from entry). Once it closes there, {how}")
         else:
-            add("Take-profit target", "info", f"${last - target:.2f} above the ${target:.2f} target, which would lock in +{gain_at:.1f}% from entry")
+            locked = (1 - trail / entry) * 100
+            if last >= trail:
+                add("Take-profit target", "profit", f"Target hit {common.iso(armed_at)}; now bounced to ${last:.2f}, at or above the trailing take-profit "
+                                                    f"${trail:.2f} (more than {trail_k:g} normal daily moves off the ${trail_low:.2f} low): take the profit "
+                                                    f"(+{(1 - last / entry) * 100:.1f}% from entry)")
+            else:
+                add("Take-profit target", "armed", f"Target ${target:.2f} hit {common.iso(armed_at)}. Trailing take-profit now ${trail:.2f} "
+                                                   f"(lowest close ${trail_low:.2f} + {trail_k:g} x the normal daily move), locking in about "
+                                                   f"+{locked:.1f}% from entry; it moves down as the stock falls")
 
     room = stop - last
-    if last >= stop:
+    if last >= stop and armed_at is not None and last < entry:
+        # Past the target the stop is a profit lock: hitting it banks a gain, not a loss.
+        if trail is not None and last >= trail:
+            add("Stop level", "info", f"Closed at ${last:.2f}, at or above the ${stop:.2f} stop: the same exit as the take-profit above")
+        else:
+            add("Stop level", "profit", f"Closed at ${last:.2f}, at or above the ${stop:.2f} stop after the target was hit: "
+                                        f"take the profit (+{(1 - last / entry) * 100:.1f}% from entry)")
+    elif last >= stop:
         add("Stop level", "fail", f"Closed at ${last:.2f}, at or above the ${stop:.2f} stop")
     elif room <= atr:
         add("Stop level", "warn", f"Only ${room:.2f} below the ${stop:.2f} stop, less than one normal day's move (${atr:.2f})")
@@ -244,7 +291,9 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date,
     max_loss = (stop / entry - 1) * 100
     loss_now = max(0.0, (last / entry - 1) * 100)
     used = loss_now / max_loss * 100 if max_loss > 0 else 0.0
-    if loss_now == 0:
+    if loss_now == 0 and max_loss <= 0:
+        add("Loss budget", "ok", f"In profit, and the stop at ${stop:.2f} is below your entry: it locks in +{-max_loss:.1f}% from entry")
+    elif loss_now == 0:
         add("Loss budget", "ok", f"In profit; stopping out at ${stop:.2f} would cost {max_loss:.1f}% from entry")
     elif used >= 40:
         add("Loss budget", "warn", f"Down {loss_now:.1f}% of a {max_loss:.1f}% maximum: {used:.0f}% of the loss budget used")
@@ -352,8 +401,9 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date,
     warns = sum(x["status"] == "warn" for x in checks)
     losing = last > entry
     took = any(x["status"] == "profit" for x in checks)
+    armed = any(x["status"] == "armed" for x in checks)
     # Any warning counts when the short is already losing money; otherwise it takes two.
-    status = ("exit signal" if fails else "take profit" if took else
+    status = ("exit signal" if fails else "take profit" if took else "target hit" if armed else
               "under pressure" if warns >= 2 or (losing and warns >= 1) else "holding")
     hist = cs.iloc[-130:]
     m50 = cs.rolling(50).mean().reindex(hist.index)
@@ -361,8 +411,9 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date,
     return {
         "status": status, "fails": fails, "warns": warns, "lossBudgetUsedPct": rnd(used, 1),
         "stop": rnd(stop, 2), "stopSource": "your stopPrice" if user_stop else "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
-        "atr": rnd(atr, 2), "atrPct": rnd(atr / last * 100, 2), "targetSource": target_src,
-        "levels": {"entry": rnd(entry, 2), "stop": rnd(stop, 2), "target": rnd(target, 2),
+        "atr": rnd(atr, 2), "atrPct": rnd(atr / last * 100, 2), "targetSource": target_src, "trailAtr": trail_k if trail_on else None,
+        "targetHit": common.iso(armed_at) if armed_at is not None else None,
+        "levels": {"entry": rnd(entry, 2), "stop": rnd(stop, 2), "target": rnd(target, 2), "trail": rnd(trail, 2),
                    "ma20": rnd(ma20, 2), "ma50": rnd(ma50, 2), "ma200": rnd(ma200, 2),
                    "high52": rnd(hi52, 2), "lowSinceEntry": rnd(low_since, 2), "last": rnd(last, 2)},
         "checks": checks, "thesis": p.get("thesis") or None,
@@ -478,7 +529,8 @@ def run(st_pages=6):
             try:
                 ex = row.get("exit") or {}
                 r1 = cs.pct_change().dropna()
-                kw = dict(stop=ex.get("stop"), target=(ex.get("levels") or {}).get("target"),
+                lv = ex.get("levels") or {}
+                kw = dict(stop=ex.get("stop"), target=lv.get("trail") or lv.get("target"),
                           jump=float(r1.max()) if len(r1) else None)
                 row["option"] = options.analyze(p, cs, i, rate, opt_store, common.iso(c.index[-1]), **kw)
                 if private.get(s):

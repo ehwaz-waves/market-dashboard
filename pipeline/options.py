@@ -276,7 +276,7 @@ def checks(sym, o, stop, target, jump):
                 f"Down {-o['pnlPct']:.1f}%; at the ${stop:.2f} stop the put would be worth about ${o['atStop']:.2f} ({loss_stop:+.0f}%): "
                 f"{used:.0f}% of that loss already taken")
     if target and o["atTarget"] is not None:
-        add("At your target", "info", f"If {sym} reaches the ${target:.2f} target, the put would be worth about ${o['atTarget']:.2f} "
+        add("At your take-profit", "info", f"At the ${target:.2f} take-profit level, the put would be worth about ${o['atTarget']:.2f} "
                                       f"({(o['atTarget'] / prem - 1) * 100:+.0f}% vs what you paid)")
     if o["halfPremiumAt"]:
         add("Half-premium level", "info", f"The put is worth half what you paid (${prem / 2:.2f}) if {sym} rises to about ${o['halfPremiumAt']:.2f} "

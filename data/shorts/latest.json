@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T08:02:24Z",
+  "generatedAt": "2026-12-06T08:12:06Z",
   "asOf": "2026-12-04",
   "weighting": "equal weight",
   "portfolio": {
@@ -1064,11 +1064,14 @@
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 7.34,
         "atrPct": 2.12,
-        "targetSource": "the 200-day moving average (it moves a little every day)",
+        "targetSource": "30% below your entry",
+        "trailAtr": 2.5,
+        "targetHit": null,
         "levels": {
           "entry": 358.19,
           "stop": 364.22,
-          "target": 306.61,
+          "target": 250.73,
+          "trail": null,
           "ma20": 351.12,
           "ma50": 344.52,
           "ma200": 306.61,
@@ -1080,7 +1083,7 @@
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$39.26 above the $306.61 target, which would lock in +14.4% from entry"
+            "detail": "$95.14 above the $250.73 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
@@ -1956,7 +1959,7 @@
         "breakeven": 299.2,
         "stock": 345.87,
         "atStop": 17.74,
-        "atTarget": 36.64,
+        "atTarget": 68.04,
         "afterGap": 11.12,
         "halfPremiumAt": 403.76,
         "rate": 0.0422,
@@ -2006,9 +2009,9 @@
             "detail": "In profit +8.3%. If AAPL closes at the $364.22 stop, the put would be worth about $17.74 (-15% vs the $20.80 you paid, if IV is unchanged)"
           },
           {
-            "name": "At your target",
+            "name": "At your take-profit",
             "status": "info",
-            "detail": "If AAPL reaches the $306.61 target, the put would be worth about $36.64 (+76% vs what you paid)"
+            "detail": "At the $250.73 take-profit level, the put would be worth about $68.04 (+227% vs what you paid)"
           },
           {
             "name": "Half-premium level",
@@ -2160,11 +2163,14 @@
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 17.73,
         "atrPct": 1.6,
-        "targetSource": "the 200-day moving average (it moves a little every day)",
+        "targetSource": "30% below your entry",
+        "trailAtr": 2.5,
+        "targetHit": null,
         "levels": {
           "entry": 1094.77,
           "stop": 1118.76,
-          "target": 955.25,
+          "target": 766.34,
+          "trail": null,
           "ma20": 1072.62,
           "ma50": 997.29,
           "ma200": 955.25,
@@ -2176,7 +2182,7 @@
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$149.79 above the $955.25 target, which would lock in +12.7% from entry"
+            "detail": "$338.70 above the $766.34 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
@@ -3052,7 +3058,7 @@
         "breakeven": 938.15,
         "stock": 1105.04,
         "atStop": 44.27,
-        "atTarget": 97.05,
+        "atTarget": 208.59,
         "afterGap": 33.34,
         "halfPremiumAt": 1221.13,
         "rate": 0.0422,
@@ -3096,9 +3102,9 @@
             "detail": "Down 8.5%; at the $1118.76 stop the put would be worth about $44.27 (-15%): 58% of that loss already taken"
           },
           {
-            "name": "At your target",
+            "name": "At your take-profit",
             "status": "info",
-            "detail": "If COST reaches the $955.25 target, the put would be worth about $97.05 (+87% vs what you paid)"
+            "detail": "At the $766.34 take-profit level, the put would be worth about $208.59 (+302% vs what you paid)"
           },
           {
             "name": "Half-premium level",
@@ -3250,11 +3256,14 @@
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 2.84,
         "atrPct": 2.24,
-        "targetSource": "the 200-day moving average (it moves a little every day)",
+        "targetSource": "30% below your entry",
+        "trailAtr": 2.5,
+        "targetHit": null,
         "levels": {
           "entry": 132.05,
           "stop": 133.05,
-          "target": 118.72,
+          "target": 92.44,
+          "trail": null,
           "ma20": 127.89,
           "ma50": 120.44,
           "ma200": 118.72,
@@ -3266,7 +3275,7 @@
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$8.04 above the $118.72 target, which would lock in +10.1% from entry"
+            "detail": "$34.33 above the $92.44 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
@@ -4142,7 +4151,7 @@
         "breakeven": 112.24,
         "stock": 126.76,
         "atStop": 7.5,
-        "atTarget": 12.21,
+        "atTarget": 26.82,
         "afterGap": 6.1,
         "halfPremiumAt": 151.17,
         "rate": 0.0422,
@@ -4192,9 +4201,9 @@
             "detail": "In profit +20.2%. If WMT closes at the $133.05 stop, the put would be worth about $7.50 (-3% vs the $7.76 you paid, if IV is unchanged)"
           },
           {
-            "name": "At your target",
+            "name": "At your take-profit",
             "status": "info",
-            "detail": "If WMT reaches the $118.72 target, the put would be worth about $12.21 (+57% vs what you paid)"
+            "detail": "At the $92.44 take-profit level, the put would be worth about $26.82 (+246% vs what you paid)"
           },
           {
             "name": "Half-premium level",
@@ -4347,10 +4356,13 @@
         "atr": 9.29,
         "atrPct": 5.22,
         "targetSource": "your targetPrice",
+        "trailAtr": 2.5,
+        "targetHit": null,
         "levels": {
           "entry": 170.77,
           "stop": 190.72,
           "target": 100.0,
+          "trail": null,
           "ma20": 166.5,
           "ma50": 181.7,
           "ma200": 155.62,
@@ -4362,7 +4374,7 @@
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$77.92 above the $100.00 target, which would lock in +41.4% from entry"
+            "detail": "$77.92 above the $100.00 target (+41.4% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
@@ -5232,7 +5244,7 @@
         "delta": -0.271,
         "gamma": 0.00312,
         "thetaPerDay": -3.42,
-        "vegaPerPoint": 62.61,
+        "vegaPerPoint": 62.6,
         "probItm": 49.5,
         "intrinsic": 0.0,
         "breakeven": 126.17,
@@ -5276,9 +5288,9 @@
             "detail": "Down 13.7%; at the $190.72 stop the put would be worth about $21.65 (-25%): 55% of that loss already taken"
           },
           {
-            "name": "At your target",
+            "name": "At your take-profit",
             "status": "info",
-            "detail": "If PLTR reaches the $100.00 target, the put would be worth about $58.69 (+104% vs what you paid)"
+            "detail": "At the $100.00 take-profit level, the put would be worth about $58.69 (+104% vs what you paid)"
           },
           {
             "name": "Half-premium level",
@@ -5430,11 +5442,14 @@
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 2.48,
         "atrPct": 2.49,
-        "targetSource": "the 200-day moving average (it moves a little every day)",
+        "targetSource": "30% below your entry",
+        "trailAtr": 2.5,
+        "targetHit": null,
         "levels": {
           "entry": 101.35,
           "stop": 105.67,
-          "target": 87.57,
+          "target": 70.94,
+          "trail": null,
           "ma20": 100.32,
           "ma50": 99.21,
           "ma200": 87.57,
@@ -5446,7 +5461,7 @@
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$11.96 above the $87.57 target, which would lock in +13.6% from entry"
+            "detail": "$28.58 above the $70.94 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
@@ -6317,7 +6332,7 @@
         "breakeven": 79.91,
         "stock": 99.53,
         "atStop": 3.94,
-        "atTarget": 8.72,
+        "atTarget": 16.78,
         "afterGap": 3.32,
         "halfPremiumAt": 115.16,
         "rate": 0.0422,
@@ -6343,9 +6358,9 @@
             "detail": "In profit +2.2%. If MET closes at the $105.67 stop, the put would be worth about $3.94 (-23% vs the $5.09 you paid, if IV is unchanged)"
           },
           {
-            "name": "At your target",
+            "name": "At your take-profit",
             "status": "info",
-            "detail": "If MET reaches the $87.57 target, the put would be worth about $8.72 (+71% vs what you paid)"
+            "detail": "At the $70.94 take-profit level, the put would be worth about $16.78 (+230% vs what you paid)"
           },
           {
             "name": "Half-premium level",
@@ -6414,11 +6429,17 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 12,
+        "bullish": 13,
         "bearish": 10,
-        "bullShare": 55.0
+        "bullShare": 57.0
       },
       "news": [
+        {
+          "title": "Why Is Nobody Talking About the Hidden Risk in a SpaceX and Tesla Merger?",
+          "date": "Dec 6, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/why-nobody-talking-about-hidden-risk-spacex-and-tesla-merger"
+        },
         {
           "title": "Lucid’s Q3 Looked Better. But How Much Better, Really?",
           "date": "Dec 6, 2026",
@@ -6460,12 +6481,6 @@
           "date": "Dec 6, 2026",
           "publisher": "The Motley Fool",
           "url": "https://www.nasdaq.com/articles/best-3-financial-stocks-buy-2027"
-        },
-        {
-          "title": "Stocks End Sharply Lower on Tech Worries and Weak US Payrolls",
-          "date": "Dec 6, 2026",
-          "publisher": "Barchart",
-          "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"
         }
       ],
       "exit": {
@@ -6477,11 +6492,14 @@
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 21.24,
         "atrPct": 3.25,
-        "targetSource": "your targetPrice",
+        "targetSource": "3x the normal daily move at entry ($21.02) below the entry price",
+        "trailAtr": 2.5,
+        "targetHit": null,
         "levels": {
           "entry": 672.16,
           "stop": 707.51,
-          "target": 600.0,
+          "target": 609.09,
+          "trail": null,
           "ma20": 659.77,
           "ma50": 698.3,
           "ma200": 684.33,
@@ -6493,7 +6511,7 @@
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$54.41 above the $600.00 target, which would lock in +10.7% from entry"
+            "detail": "$45.32 above the $609.09 target (+9.4% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
@@ -6528,7 +6546,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "58% bullish (prior avg 30%)"
+            "detail": "62% bullish (prior avg 30%)"
           },
           {
             "name": "Market washout zone",
@@ -7359,9 +7377,9 @@
         "breakeven": 588.25,
         "stock": 654.41,
         "atStop": 7.25,
-        "atTarget": 35.04,
+        "atTarget": 31.21,
         "afterGap": 4.71,
-        "halfPremiumAt": 720.06,
+        "halfPremiumAt": 720.05,
         "rate": 0.0422,
         "dividendYield": 0.0026,
         "series": [
@@ -7385,14 +7403,14 @@
             "detail": "In profit +41.9%. If QQQ closes at the $707.51 stop, the put would be worth about $7.25 (-38% vs the $11.75 you paid, if IV is unchanged)"
           },
           {
-            "name": "At your target",
+            "name": "At your take-profit",
             "status": "info",
-            "detail": "If QQQ reaches the $600.00 target, the put would be worth about $35.04 (+198% vs what you paid)"
+            "detail": "At the $609.09 take-profit level, the put would be worth about $31.21 (+166% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($5.88) if QQQ rises to about $720.06 (+10.0% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($5.88) if QQQ rises to about $720.05 (+10.0% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
@@ -7937,9 +7955,9 @@
         },
         {
           "date": "2026-12-06",
-          "bull": 7,
+          "bull": 8,
           "bear": 5,
-          "share": 58.3
+          "share": 61.5
         }
       ]
     },

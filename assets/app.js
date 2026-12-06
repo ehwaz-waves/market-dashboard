@@ -535,7 +535,13 @@
       p.positions.map((r) => `<div class="card toggle${hiddenLines.has(r.symbol) ? " off" : ""}" ${tog(r.symbol)} style="border-top:3px solid ${color[r.symbol]}"><div class="lbl"><b style="color:var(--text)">${esc(r.symbol)}</b> short</div>
         <div class="num ${pnlCls(r.pnlPct)}">${sgn(r.pnlPct, 2)}</div>
         <div class="lbl">$${fmt(r.entryPrice, 2)} → $${fmt(r.price, 2)}</div>
-        ${r.option ? `<div class="lbl putline">$${fmt(r.option.strike, 0)} put <b class="${pnlCls(r.option.pnlPct)}">${sgn(r.option.pnlPct, 1)}</b></div>` : ""}</div>`).join("");
+        ${r.option ? `<div class="lbl putline">$${fmt(r.option.strike, 0)} put <b class="${pnlCls(r.option.pnlPct)}">${sgn(r.option.pnlPct, 1)}</b></div>` : ""}</div>`).join("") +
+      (() => {
+        const bl = (p.sentiment && p.sentiment.blended) || [];
+        const b = bl[bl.length - 1];
+        return b ? `<div class="card toggle${hiddenLines.has("SENT") ? " off" : ""}" ${tog("SENT")} style="border-top:3px dashed #fde047"><div class="lbl"><b style="color:var(--text)">Stocktwits</b> line</div>
+        <div class="num" style="color:#fde047">${fmt(b.share, 0)}%</div><div class="lbl">blended % bullish (${esc(b.date.slice(5))})</div></div>` : "";
+      })();
 
     const toggleLine = (card) => {
       const sym = card.dataset.sym;
@@ -591,14 +597,15 @@
       const b = blendBy.get(t.slice(0, 10));
       return b ? { i: endIdx, v: b.share, n: b.tickers } : null;
     }).filter(Boolean);
-    svg.append("g").attr("transform", `translate(${W - m.r + 34},0)`).call(d3.axisRight(yS).ticks(5).tickFormat((v) => v + "%")).attr("color", SENT);
+const hideS = hiddenLines.has("SENT") ? "none" : null;
+    svg.append("g").attr("data-sym", "SENT").attr("display", hideS).attr("transform", `translate(${W - m.r + 34},0)`).call(d3.axisRight(yS).ticks(5).tickFormat((v) => v + "%")).attr("color", SENT);
     if (sentPts.length) {
-      svg.append("path").datum(sentPts).attr("fill", "none").attr("stroke", SENT).attr("stroke-width", 1.6).attr("stroke-dasharray", "5 3")
+      svg.append("path").datum(sentPts).attr("data-sym", "SENT").attr("display", hideS).attr("fill", "none").attr("stroke", SENT).attr("stroke-width", 1.6).attr("stroke-dasharray", "5 3")
         .attr("d", d3.line().x((d) => x(d.i)).y((d) => y0s(d.v)));
-      svg.append("g").selectAll("circle").data(sentPts).join("circle").attr("cx", (d) => x(d.i)).attr("cy", (d) => y0s(d.v)).attr("r", 3.5).attr("fill", SENT);
+      svg.append("g").attr("data-sym", "SENT").attr("display", hideS).selectAll("circle").data(sentPts).join("circle").attr("cx", (d) => x(d.i)).attr("cy", (d) => y0s(d.v)).attr("r", 3.5).attr("fill", SENT);
     }
     function y0s(v) { return yS(v); }
-    svg.append("text").attr("x", W - m.r - 4).attr("y", m.t + 12).attr("text-anchor", "end").attr("fill", SENT).attr("font-size", 11).text("- - Stocktwits blended % bullish (right axis)");
+    svg.append("text").attr("data-sym", "SENT").attr("display", hideS).attr("x", W - m.r - 4).attr("y", m.t + 12).attr("text-anchor", "end").attr("fill", SENT).attr("font-size", 11).text("- - Stocktwits blended % bullish (right axis)");
     const lp = p.portfolio.series[p.portfolio.series.length - 1];
     svg.append("text").attr("data-sym", "ALL").attr("display", hideAll).attr("x", x(times.length - 1) + 4).attr("y", y(lp.pnl) - 8).attr("fill", "#fff").attr("font-size", 11).attr("font-weight", 700).text("All");
     const cross = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#888").attr("visibility", "hidden");
@@ -612,7 +619,7 @@
         tip.innerHTML = `<b>${t.replace("T", " ")} ET</b>
           ${hiddenLines.has("ALL") ? "" : `<div class="row"><span><i class="sw" style="background:#fff"></i>All shorts</span><span class="${pnlCls(p.portfolio.series[i].pnl)}">${sgn(p.portfolio.series[i].pnl, 2)}</span></div>`}` +
           p.positions.filter((r) => !hiddenLines.has(r.symbol)).map((r) => { const v = val(r.symbol); return `<div class="row"><span><i class="sw" style="background:${color[r.symbol]}"></i>${esc(r.symbol)}</span><span class="${pnlCls(v)}">${sgn(v, 2)}</span></div>`; }).join("") +
-          (blendBy.get(t.slice(0, 10)) ? `<div class="row"><span><i class="sw" style="background:${SENT}"></i>Stocktwits blended (day)</span><span>${fmt(blendBy.get(t.slice(0, 10)).share, 0)}% bullish</span></div>` : "");
+          (blendBy.get(t.slice(0, 10)) && !hiddenLines.has("SENT") ? `<div class="row"><span><i class="sw" style="background:${SENT}"></i>Stocktwits blended (day)</span><span>${fmt(blendBy.get(t.slice(0, 10)).share, 0)}% bullish</span></div>` : "");
         tip.hidden = false;
         tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8) + "px";
         tip.style.top = ev.clientY + 14 + "px";

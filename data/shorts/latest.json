@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T23:45:33Z",
-  "asOf": "2026-12-04",
+  "generatedAt": "2026-12-07T14:05:50Z",
+  "asOf": "2026-12-07",
   "weighting": "equal weight",
   "portfolio": {
     "pnlPct": 1.13,
@@ -80,7 +80,7 @@
       },
       {
         "t": "2026-12-02T11:30",
-        "pnl": -0.21
+        "pnl": -0.209
       },
       {
         "t": "2026-12-02T12:30",
@@ -148,7 +148,7 @@
       },
       {
         "t": "2026-12-04T13:30",
-        "pnl": 0.974
+        "pnl": 0.973
       },
       {
         "t": "2026-12-04T14:30",
@@ -1001,22 +1001,34 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 7,
-        "bearish": 3,
-        "bullShare": 70.0
+        "bullish": 11,
+        "bearish": 7,
+        "bullShare": 61.0
       },
       "news": [
+        {
+          "title": "Stocks End Sharply Lower on Tech Worries and Weak US Payrolls",
+          "date": "Dec 7, 2026",
+          "publisher": "Barchart",
+          "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"
+        },
+        {
+          "title": "Here Are the 5 Most Popular Stocks on Robinhood. This Is the Best of the Bunch.",
+          "date": "Dec 7, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/here-are-5-most-popular-stocks-robinhood-best-bunch"
+        },
+        {
+          "title": "Zacks Industry Outlook Highlights Dell and Apple",
+          "date": "Dec 7, 2026",
+          "publisher": "Zacks",
+          "url": "https://www.nasdaq.com/articles/zacks-industry-outlook-highlights-dell-and-apple"
+        },
         {
           "title": "What Warren Buffett Ignored That Wall Street Can't Stop Watching",
           "date": "Dec 6, 2026",
           "publisher": "The Motley Fool",
           "url": "https://www.nasdaq.com/articles/what-warren-buffett-ignored-wall-street-cant-stop-watching"
-        },
-        {
-          "title": "Stocks End Sharply Lower on Tech Worries and Weak US Payrolls",
-          "date": "Dec 6, 2026",
-          "publisher": "Barchart",
-          "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"
         },
         {
           "title": "Apple vs. ASML: Which Stock Is a Better Buy for 2027?",
@@ -1041,18 +1053,6 @@
           "date": "Dec 6, 2026",
           "publisher": "The Motley Fool",
           "url": "https://www.nasdaq.com/articles/warren-buffett-died-age-96-here-are-5-oracle-omahas-best-investments-berkshire-hathaway"
-        },
-        {
-          "title": "I Wouldn't Sell Vanguard's Tech ETF Now. Here's What Would Change My Mind.",
-          "date": "Dec 5, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/i-wouldnt-sell-vanguards-tech-etf-now-heres-what-would-change-my-mind"
-        },
-        {
-          "title": "Prediction: Apple Stock Will Be Worth This Much by the End of 2027",
-          "date": "Dec 5, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/prediction-apple-stock-will-be-worth-much-end-2027"
         }
       ],
       "exit": {
@@ -1127,8 +1127,8 @@
           },
           {
             "name": "Crowd (Stocktwits)",
-            "status": "info",
-            "detail": "75% bullish (prior avg 54%)"
+            "status": "ok",
+            "detail": "Bullishness fading: 50% vs 61% before"
           },
           {
             "name": "Analysts",
@@ -1931,37 +1931,37 @@
         "strike": 320.0,
         "expiry": "2028-01-21",
         "contracts": null,
-        "daysLeft": 411,
+        "daysLeft": 410,
         "premium": 20.8,
         "premiumSource": "estimated: the contract's closing trade on 2026-11-27",
         "premiumDate": "2026-11-27",
-        "value": 22.52,
+        "value": 22.25,
         "valueSource": "mid",
-        "bid": 21.95,
-        "ask": 23.1,
+        "bid": 20.0,
+        "ask": 24.5,
         "last": 21.7,
         "lastTrade": "2026-12-04 09:55",
         "volume": 2.0,
-        "openInterest": 6021.0,
-        "spreadPct": 5.1,
-        "pnlPct": 8.29,
-        "pnlDollars": 173.0,
+        "openInterest": 6023.0,
+        "spreadPct": 20.2,
+        "pnlPct": 6.97,
+        "pnlDollars": 145.0,
         "costDollars": 2080.0,
-        "iv": 0.2861,
+        "iv": 0.2841,
         "ivAtPurchase": 0.2977,
         "realizedVol30d": 0.2479,
         "delta": -0.289,
-        "gamma": 0.00325,
-        "thetaPerDay": -3.03,
-        "vegaPerPoint": 125.21,
-        "probItm": 40.2,
+        "gamma": 0.00327,
+        "thetaPerDay": -3.0,
+        "vegaPerPoint": 124.99,
+        "probItm": 40.0,
         "intrinsic": 0.0,
         "breakeven": 299.2,
         "stock": 345.87,
-        "atStop": 17.74,
-        "atTarget": 68.05,
-        "afterGap": 11.12,
-        "halfPremiumAt": 403.74,
+        "atStop": 17.48,
+        "atTarget": 67.85,
+        "afterGap": 10.9,
+        "halfPremiumAt": 402.27,
         "rate": 0.0422,
         "dividendYield": 0.0031,
         "series": [
@@ -1975,68 +1975,74 @@
             "2026-11-30",
             20.4,
             354.0,
-            0.2856
+            0.2857
           ],
           [
             "2026-12-01",
             21.2,
             351.19,
-            0.2862
+            0.2863
           ],
           [
             "2026-12-02",
             20.65,
             350.95,
-            0.2815
+            0.2816
           ],
           [
             "2026-12-03",
             22.07,
             346.85,
-            0.284
+            0.2841
           ],
           [
             "2026-12-04",
             22.52,
             345.87,
             0.2861
+          ],
+          [
+            "2026-12-07",
+            22.25,
+            345.87,
+            0.2841
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "ok",
-            "detail": "In profit +8.3%. If AAPL closes at the $364.22 stop, the put would be worth about $17.74 (-15% vs the $20.80 you paid, if IV is unchanged)"
+            "detail": "In profit +7.0%. If AAPL closes at the $364.22 stop, the put would be worth about $17.48 (-16% vs the $20.80 you paid, if IV is unchanged)"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $250.73 take-profit level, the put would be worth about $68.05 (+227% vs what you paid)"
+            "detail": "At the $250.73 take-profit level, the put would be worth about $67.85 (+226% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($10.40) if AAPL rises to about $403.74 (+16.7% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($10.40) if AAPL rises to about $402.27 (+16.3% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $20.80 premium, even if AAPL gaps up overnight. A +15% one-day jump from here would cut it to about $11.12."
+            "detail": "The $20.80 premium, even if AAPL gaps up overnight. A +15% one-day jump from here would cut it to about $10.90."
           },
           {
             "name": "Time decay",
             "status": "ok",
-            "detail": "Loses about 0.13% of its value per day to time, 411 days left"
+            "detail": "Loses about 0.13% of its value per day to time, 410 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 28.6% (was 29.8% at purchase); the stock's own moves over 30 days annualize to 25%. Each IV point moves its value about 5.6%."
+            "detail": "IV 28.4% (was 29.8% at purchase); the stock's own moves over 30 days annualize to 25%. Each IV point moves its value about 5.6%."
           },
           {
             "name": "Bid-ask spread",
-            "status": "ok",
-            "detail": "$21.95 bid / $23.10 ask (5.1% of the mid). Last trade 2026-12-04 09:55."
+            "status": "warn",
+            "detail": "Wide: $20.00 bid / $24.50 ask (20% of the mid). Selling at the bid would cost 10% vs the mid, so use a limit order near the mid. Last trade 2026-12-04 09:55."
           },
           {
             "name": "Exposure",
@@ -2100,9 +2106,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 12,
-        "bearish": 1,
-        "bullShare": 92.0
+        "bullish": 16,
+        "bearish": 2,
+        "bullShare": 89.0
       },
       "news": [
         {
@@ -2217,7 +2223,7 @@
           {
             "name": "Earnings",
             "status": "warn",
-            "detail": "Reports 2026-12-10 (in 4 days): overnight gap risk"
+            "detail": "Reports 2026-12-10 (in 3 days): overnight gap risk"
           },
           {
             "name": "Short-squeeze fuel",
@@ -3030,37 +3036,37 @@
         "strike": 990.0,
         "expiry": "2028-01-21",
         "contracts": null,
-        "daysLeft": 411,
+        "daysLeft": 410,
         "premium": 51.85,
         "premiumSource": "estimated: the contract's closing trade on 2026-11-27",
         "premiumDate": "2026-11-27",
-        "value": 47.45,
-        "valueSource": "mid",
-        "bid": 42.9,
-        "ask": 52.0,
+        "value": 45.94,
+        "valueSource": "last trade",
+        "bid": 0.0,
+        "ask": 0.0,
         "last": 45.94,
         "lastTrade": "2026-12-03 12:36",
         "volume": 20.0,
         "openInterest": 293.0,
-        "spreadPct": 19.2,
-        "pnlPct": -8.49,
-        "pnlDollars": -440.0,
+        "spreadPct": null,
+        "pnlPct": -11.4,
+        "pnlDollars": -591.0,
         "costDollars": 5185.0,
-        "iv": 0.25,
+        "iv": 0.246,
         "ivAtPurchase": 0.2552,
         "realizedVol30d": 0.2101,
-        "delta": -0.239,
-        "gamma": 0.00106,
-        "thetaPerDay": -7.8,
-        "vegaPerPoint": 362.83,
-        "probItm": 33.0,
+        "delta": -0.237,
+        "gamma": 0.00107,
+        "thetaPerDay": -7.61,
+        "vegaPerPoint": 360.66,
+        "probItm": 32.6,
         "intrinsic": 0.0,
         "breakeven": 938.15,
         "stock": 1105.04,
-        "atStop": 44.27,
-        "atTarget": 208.63,
-        "afterGap": 33.34,
-        "halfPremiumAt": 1221.1,
+        "atStop": 42.79,
+        "atTarget": 207.57,
+        "afterGap": 32.01,
+        "halfPremiumAt": 1212.56,
         "rate": 0.0422,
         "dividendYield": 0.0051,
         "series": [
@@ -3074,7 +3080,7 @@
             "2026-11-30",
             52.42,
             1079.73,
-            0.2449
+            0.245
           ],
           [
             "2026-12-02",
@@ -3093,43 +3099,44 @@
             47.45,
             1105.04,
             0.25
+          ],
+          [
+            "2026-12-07",
+            45.94,
+            1105.04,
+            0.246
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "warn",
-            "detail": "Down 8.5%; at the $1118.76 stop the put would be worth about $44.27 (-15%): 58% of that loss already taken"
+            "detail": "Down 11.4%; at the $1118.76 stop the put would be worth about $42.79 (-17%): 65% of that loss already taken"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $766.34 take-profit level, the put would be worth about $208.63 (+302% vs what you paid)"
+            "detail": "At the $766.34 take-profit level, the put would be worth about $207.57 (+300% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($25.93) if COST rises to about $1221.10 (+10.5% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($25.93) if COST rises to about $1212.56 (+9.7% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $51.85 premium, even if COST gaps up overnight. A +6% one-day jump from here would cut it to about $33.34."
+            "detail": "The $51.85 premium, even if COST gaps up overnight. A +6% one-day jump from here would cut it to about $32.01."
           },
           {
             "name": "Time decay",
             "status": "ok",
-            "detail": "Loses about 0.16% of its value per day to time, 411 days left"
+            "detail": "Loses about 0.17% of its value per day to time, 410 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 25.0% (was 25.5% at purchase); the stock's own moves over 30 days annualize to 21%. Each IV point moves its value about 7.6%."
-          },
-          {
-            "name": "Bid-ask spread",
-            "status": "warn",
-            "detail": "Wide: $42.90 bid / $52.00 ask (19% of the mid). Selling at the bid would cost 10% vs the mid, so use a limit order near the mid. Last trade 2026-12-03 12:36."
+            "detail": "IV 24.6% (was 25.5% at purchase); the stock's own moves over 30 days annualize to 21%. Each IV point moves its value about 7.9%."
           },
           {
             "name": "Exposure",
@@ -3193,9 +3200,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 11,
-        "bearish": 6,
-        "bullShare": 65.0
+        "bullish": 13,
+        "bearish": 8,
+        "bullShare": 62.0
       },
       "news": [
         {
@@ -3330,7 +3337,7 @@
           {
             "name": "Burry",
             "status": "info",
-            "detail": "Mentioned in \"Big, Safe Stocks? Ranking the Stock Market’s Generals\" (2026-11-30)"
+            "detail": "Not mentioned in his recent posts"
           }
         ],
         "thesis": null,
@@ -4123,37 +4130,37 @@
         "strike": 120.0,
         "expiry": "2028-01-21",
         "contracts": null,
-        "daysLeft": 411,
+        "daysLeft": 410,
         "premium": 7.76,
         "premiumSource": "estimated: the contract's closing trade on 2026-11-27",
         "premiumDate": "2026-11-27",
-        "value": 9.32,
-        "valueSource": "mid",
-        "bid": 8.5,
-        "ask": 10.15,
+        "value": 9.1,
+        "valueSource": "last trade",
+        "bid": 0.0,
+        "ask": 0.0,
         "last": 9.1,
         "lastTrade": "2026-12-04 15:50",
         "volume": 11.0,
-        "openInterest": 2113.0,
-        "spreadPct": 17.7,
-        "pnlPct": 20.17,
-        "pnlDollars": 156.0,
+        "openInterest": 2112.0,
+        "spreadPct": null,
+        "pnlPct": 17.27,
+        "pnlDollars": 134.0,
         "costDollars": 776.0,
-        "iv": 0.2815,
-        "ivAtPurchase": 0.2853,
+        "iv": 0.2769,
+        "ivAtPurchase": 0.2854,
         "realizedVol30d": 0.2385,
-        "delta": -0.319,
-        "gamma": 0.00939,
-        "thetaPerDay": -1.15,
-        "vegaPerPoint": 47.79,
-        "probItm": 43.5,
+        "delta": -0.318,
+        "gamma": 0.00953,
+        "thetaPerDay": -1.12,
+        "vegaPerPoint": 47.69,
+        "probItm": 43.2,
         "intrinsic": 0.0,
         "breakeven": 112.24,
         "stock": 126.76,
-        "atStop": 7.5,
-        "atTarget": 26.83,
-        "afterGap": 6.09,
-        "halfPremiumAt": 151.16,
+        "atStop": 7.28,
+        "atTarget": 26.67,
+        "afterGap": 5.89,
+        "halfPremiumAt": 149.99,
         "rate": 0.0422,
         "dividendYield": 0.0078,
         "series": [
@@ -4161,7 +4168,7 @@
             "2026-11-27",
             7.76,
             133.13,
-            0.2853
+            0.2854
           ],
           [
             "2026-11-30",
@@ -4173,7 +4180,7 @@
             "2026-12-01",
             8.86,
             127.35,
-            0.2744
+            0.2745
           ],
           [
             "2026-12-02",
@@ -4185,55 +4192,56 @@
             "2026-12-03",
             9.4,
             126.04,
-            0.2774
+            0.2775
           ],
           [
             "2026-12-04",
             9.32,
             126.76,
             0.2815
+          ],
+          [
+            "2026-12-07",
+            9.1,
+            126.76,
+            0.2769
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "ok",
-            "detail": "In profit +20.2%. If WMT closes at the $133.05 stop, the put would be worth about $7.50 (-3% vs the $7.76 you paid, if IV is unchanged)"
+            "detail": "In profit +17.3%. If WMT closes at the $133.05 stop, the put would be worth about $7.28 (-6% vs the $7.76 you paid, if IV is unchanged)"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $92.44 take-profit level, the put would be worth about $26.83 (+246% vs what you paid)"
+            "detail": "At the $92.44 take-profit level, the put would be worth about $26.67 (+244% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($3.88) if WMT rises to about $151.16 (+19.2% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($3.88) if WMT rises to about $149.99 (+18.3% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $7.76 premium, even if WMT gaps up overnight. A +10% one-day jump from here would cut it to about $6.09."
+            "detail": "The $7.76 premium, even if WMT gaps up overnight. A +10% one-day jump from here would cut it to about $5.89."
           },
           {
             "name": "Time decay",
             "status": "ok",
-            "detail": "Loses about 0.12% of its value per day to time, 411 days left"
+            "detail": "Loses about 0.12% of its value per day to time, 410 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 28.1% (was 28.5% at purchase); the stock's own moves over 30 days annualize to 24%. Each IV point moves its value about 5.1%."
-          },
-          {
-            "name": "Bid-ask spread",
-            "status": "warn",
-            "detail": "Wide: $8.50 bid / $10.15 ask (18% of the mid). Selling at the bid would cost 9% vs the mid, so use a limit order near the mid. Last trade 2026-12-04 15:50."
+            "detail": "IV 27.7% (was 28.5% at purchase); the stock's own moves over 30 days annualize to 24%. Each IV point moves its value about 5.2%."
           },
           {
             "name": "Exposure",
             "status": "info",
-            "detail": "Delta -0.32: moves like being short about 32 shares of WMT right now. Profitable at expiry below $112.24 (-11.5% from here); the market prices a 44% chance it finishes in the money"
+            "detail": "Delta -0.32: moves like being short about 32 shares of WMT right now. Profitable at expiry below $112.24 (-11.5% from here); the market prices a 43% chance it finishes in the money"
           }
         ]
       }
@@ -4292,11 +4300,17 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 8,
-        "bearish": 4,
-        "bullShare": 67.0
+        "bullish": 16,
+        "bearish": 10,
+        "bullShare": 62.0
       },
       "news": [
+        {
+          "title": "Palantir vs. IBM: Here's the AI Software Stock I Think Is Better Set Up for 2027",
+          "date": "Dec 7, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/palantir-vs-ibm-heres-ai-software-stock-i-think-better-set-2027"
+        },
         {
           "title": "Here's What Would Get Me off the Sidelines on Palantir Stock",
           "date": "Dec 5, 2026",
@@ -4338,12 +4352,6 @@
           "date": "Dec 3, 2026",
           "publisher": "Zacks",
           "url": "https://www.nasdaq.com/articles/why-arista-networks-anet-114-last-earnings-report"
-        },
-        {
-          "title": "My Top 5 AI Stocks to Buy Before 2027",
-          "date": "Dec 3, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/my-top-5-ai-stocks-buy-2027"
         }
       ],
       "exit": {
@@ -4418,8 +4426,8 @@
           },
           {
             "name": "Crowd (Stocktwits)",
-            "status": "ok",
-            "detail": "Bullishness fading: 60% vs 81% before"
+            "status": "info",
+            "detail": "70% bullish (prior avg 72%)"
           },
           {
             "name": "Analysts",
@@ -5222,37 +5230,37 @@
         "strike": 155.0,
         "expiry": "2028-01-21",
         "contracts": null,
-        "daysLeft": 411,
+        "daysLeft": 410,
         "premium": 28.83,
         "premiumSource": "estimated: the contract's closing trade on 2026-11-27",
         "premiumDate": "2026-11-27",
-        "value": 24.88,
+        "value": 26.0,
         "valueSource": "mid",
-        "bid": 24.3,
-        "ask": 25.45,
+        "bid": 21.0,
+        "ask": 31.0,
         "last": 23.88,
         "lastTrade": "2026-12-03 10:55",
         "volume": 6.0,
         "openInterest": 2116.0,
-        "spreadPct": 4.6,
-        "pnlPct": -13.72,
-        "pnlDollars": -395.0,
+        "spreadPct": 38.5,
+        "pnlPct": -9.82,
+        "pnlDollars": -283.0,
         "costDollars": 2883.0,
-        "iv": 0.5617,
-        "ivAtPurchase": 0.594,
+        "iv": 0.5801,
+        "ivAtPurchase": 0.5941,
         "realizedVol30d": 0.6566,
         "delta": -0.271,
-        "gamma": 0.00313,
-        "thetaPerDay": -3.43,
-        "vegaPerPoint": 62.56,
-        "probItm": 49.5,
+        "gamma": 0.00303,
+        "thetaPerDay": -3.56,
+        "vegaPerPoint": 62.52,
+        "probItm": 50.2,
         "intrinsic": 0.0,
         "breakeven": 126.17,
         "stock": 177.92,
-        "atStop": 21.65,
-        "atTarget": 85.85,
-        "afterGap": 14.2,
-        "halfPremiumAt": 228.89,
+        "atStop": 22.76,
+        "atTarget": 86.13,
+        "afterGap": 15.23,
+        "halfPremiumAt": 235.83,
         "rate": 0.0422,
         "dividendYield": 0.0,
         "series": [
@@ -5260,7 +5268,7 @@
             "2026-11-27",
             28.83,
             172.17,
-            0.594
+            0.5941
           ],
           [
             "2026-12-02",
@@ -5272,50 +5280,56 @@
             "2026-12-03",
             23.88,
             181.77,
-            0.5604
+            0.5605
           ],
           [
             "2026-12-04",
             24.88,
             177.92,
             0.5617
+          ],
+          [
+            "2026-12-07",
+            26.0,
+            177.92,
+            0.5801
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "warn",
-            "detail": "Down 13.7%; at the $190.72 stop the put would be worth about $21.65 (-25%): 55% of that loss already taken"
+            "detail": "Down 9.8%; at the $190.72 stop the put would be worth about $22.76 (-21%): 47% of that loss already taken"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $64.00 take-profit level, the put would be worth about $85.85 (+198% vs what you paid)"
+            "detail": "At the $64.00 take-profit level, the put would be worth about $86.13 (+199% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($14.41) if PLTR rises to about $228.89 (+28.6% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($14.41) if PLTR rises to about $235.83 (+32.5% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $28.83 premium, even if PLTR gaps up overnight. A +29% one-day jump from here would cut it to about $14.20."
+            "detail": "The $28.83 premium, even if PLTR gaps up overnight. A +29% one-day jump from here would cut it to about $15.23."
           },
           {
             "name": "Time decay",
             "status": "ok",
-            "detail": "Loses about 0.14% of its value per day to time, 411 days left"
+            "detail": "Loses about 0.14% of its value per day to time, 410 days left"
           },
           {
             "name": "Implied volatility",
-            "status": "warn",
-            "detail": "IV fell from 59.4% to 56.2% since you bought: cheaper options hurt the put even if PLTR doesn't move; the stock's own moves over 30 days annualize to 66%. Each IV point moves its value about 2.5%."
+            "status": "info",
+            "detail": "IV 58.0% (was 59.4% at purchase); the stock's own moves over 30 days annualize to 66%. Each IV point moves its value about 2.4%."
           },
           {
             "name": "Bid-ask spread",
-            "status": "ok",
-            "detail": "$24.30 bid / $25.45 ask (4.6% of the mid). Last trade 2026-12-03 10:55."
+            "status": "warn",
+            "detail": "Wide: $21.00 bid / $31.00 ask (38% of the mid). Selling at the bid would cost 19% vs the mid, so use a limit order near the mid. Last trade 2026-12-03 10:55."
           },
           {
             "name": "Exposure",
@@ -6304,37 +6318,37 @@
         "strike": 85.0,
         "expiry": "2028-01-21",
         "contracts": null,
-        "daysLeft": 411,
+        "daysLeft": 410,
         "premium": 5.09,
         "premiumSource": "estimated: the contract's closing trade on 2026-11-27",
         "premiumDate": "2026-11-27",
-        "value": 5.2,
-        "valueSource": "mid",
-        "bid": 4.1,
-        "ask": 6.3,
+        "value": 5.09,
+        "valueSource": "last trade",
+        "bid": 0.0,
+        "ask": 0.0,
         "last": 5.09,
         "lastTrade": "2026-11-27 11:18",
         "volume": 39.0,
         "openInterest": 3338.0,
-        "spreadPct": 42.3,
-        "pnlPct": 2.16,
-        "pnlDollars": 11.0,
+        "spreadPct": null,
+        "pnlPct": -0.0,
+        "pnlDollars": -0.0,
         "costDollars": 509.0,
-        "iv": 0.3056,
+        "iv": 0.3024,
         "ivAtPurchase": 0.3102,
         "realizedVol30d": 0.2696,
-        "delta": -0.231,
-        "gamma": 0.00933,
-        "thetaPerDay": -1.0,
-        "vegaPerPoint": 31.8,
-        "probItm": 34.8,
+        "delta": -0.23,
+        "gamma": 0.00941,
+        "thetaPerDay": -0.99,
+        "vegaPerPoint": 31.67,
+        "probItm": 34.5,
         "intrinsic": 0.0,
         "breakeven": 79.91,
         "stock": 99.53,
-        "atStop": 3.94,
-        "atTarget": 16.78,
-        "afterGap": 3.32,
-        "halfPremiumAt": 115.16,
+        "atStop": 3.84,
+        "atTarget": 16.69,
+        "afterGap": 3.22,
+        "halfPremiumAt": 114.46,
         "rate": 0.0422,
         "dividendYield": 0.0233,
         "series": [
@@ -6349,48 +6363,49 @@
             5.2,
             99.53,
             0.3056
+          ],
+          [
+            "2026-12-07",
+            5.09,
+            99.53,
+            0.3024
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "ok",
-            "detail": "In profit +2.2%. If MET closes at the $105.67 stop, the put would be worth about $3.94 (-23% vs the $5.09 you paid, if IV is unchanged)"
+            "detail": "In profit -0.0%. If MET closes at the $105.67 stop, the put would be worth about $3.84 (-25% vs the $5.09 you paid, if IV is unchanged)"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $70.94 take-profit level, the put would be worth about $16.78 (+230% vs what you paid)"
+            "detail": "At the $70.94 take-profit level, the put would be worth about $16.69 (+228% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($2.54) if MET rises to about $115.16 (+15.7% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($2.54) if MET rises to about $114.46 (+15.0% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $5.09 premium, even if MET gaps up overnight. A +10% one-day jump from here would cut it to about $3.32."
+            "detail": "The $5.09 premium, even if MET gaps up overnight. A +10% one-day jump from here would cut it to about $3.22."
           },
           {
             "name": "Time decay",
             "status": "ok",
-            "detail": "Loses about 0.19% of its value per day to time, 411 days left"
+            "detail": "Loses about 0.19% of its value per day to time, 410 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 30.6% (was 31.0% at purchase); the stock's own moves over 30 days annualize to 27%. Each IV point moves its value about 6.1%."
-          },
-          {
-            "name": "Bid-ask spread",
-            "status": "warn",
-            "detail": "Wide: $4.10 bid / $6.30 ask (42% of the mid). Selling at the bid would cost 21% vs the mid, so use a limit order near the mid. Last trade 2026-11-27 11:18."
+            "detail": "IV 30.2% (was 31.0% at purchase); the stock's own moves over 30 days annualize to 27%. Each IV point moves its value about 6.2%."
           },
           {
             "name": "Exposure",
             "status": "info",
-            "detail": "Delta -0.23: moves like being short about 23 shares of MET right now. Profitable at expiry below $79.91 (-19.7% from here); the market prices a 35% chance it finishes in the money"
+            "detail": "Delta -0.23: moves like being short about 23 shares of MET right now. Profitable at expiry below $79.91 (-19.7% from here); the market prices a 34% chance it finishes in the money"
           }
         ]
       }
@@ -6429,58 +6444,58 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 14,
-        "bearish": 17,
-        "bullShare": 45.0
+        "bullish": 3,
+        "bearish": 7,
+        "bullShare": 30.0
       },
       "news": [
         {
-          "title": "This Recent IPO Could Soar By 198%, According to Wall Street (Hint: It’s Not SpaceX or Anthropic)",
-          "date": "Dec 6, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/recent-ipo-could-soar-198-according-wall-street-hint-its-not-spacex-or-anthropic"
+          "title": "B2Gold SVP And COO Bill Lytle To Retire",
+          "date": "Dec 7, 2026",
+          "publisher": "RTTNews",
+          "url": "https://www.nasdaq.com/articles/b2gold-svp-and-coo-bill-lytle-retire"
         },
         {
-          "title": "Argan: 3 Key Takeaways for Long-Term Investors",
-          "date": "Dec 6, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/argan-3-key-takeaways-long-term-investors"
+          "title": "Boston Scientific Corporation Enters Definitive Agreement to Sell Peripheral Embolization Coils Portfolio for $750 Million",
+          "date": "Dec 7, 2026",
+          "publisher": "Fintel",
+          "url": "https://www.nasdaq.com/articles/boston-scientific-corporation-enters-definitive-agreement-sell-peripheral-embolization"
         },
         {
-          "title": "Humana: 3 Key Takeaways for Long-Term Investors",
-          "date": "Dec 6, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/humana-3-key-takeaways-long-term-investors"
+          "title": "Merit Medical Systems, Inc. Enters Into Definitive Agreement to Acquire Peripheral Embolization Coil Portfolio From Boston Scientific",
+          "date": "Dec 7, 2026",
+          "publisher": "Fintel",
+          "url": "https://www.nasdaq.com/articles/merit-medical-systems-inc-enters-definitive-agreement-acquire-peripheral-embolization-coil"
         },
         {
-          "title": "IDT: 3 Key Takeaways for Long-Term Investors",
-          "date": "Dec 6, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/idt-3-key-takeaways-long-term-investors"
+          "title": "BKV CORPORATION ANNOUNCES TRANSFORMATIVE AGREEMENT TO ACQUIRE EAGLE FORD SHALE UPSTREAM ASSETS",
+          "date": "Dec 7, 2026",
+          "publisher": "Fintel",
+          "url": "https://www.nasdaq.com/articles/bkv-corporation-announces-transformative-agreement-acquire-eagle-ford-shale-upstream"
         },
         {
-          "title": "Torrid: 3 Key Takeaways for Long-Term Investors",
-          "date": "Dec 6, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/torrid-3-key-takeaways-long-term-investors"
+          "title": "Iovance (IOVA) Doses First DDLPS Patient In Phase 2 SARATOGA For Lifileucel",
+          "date": "Dec 7, 2026",
+          "publisher": "RTTNews",
+          "url": "https://www.nasdaq.com/articles/iovance-iova-doses-first-ddlps-patient-phase-2-saratoga-lifileucel"
         },
         {
-          "title": "CIBC: 3 Key Takeaways for Long-Term Investors",
-          "date": "Dec 6, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/cibc-3-key-takeaways-long-term-investors"
+          "title": "Peptide Development Labs Partners With Dr. Reddy's Aurigene To Advance BPC-157",
+          "date": "Dec 7, 2026",
+          "publisher": "RTTNews",
+          "url": "https://www.nasdaq.com/articles/peptide-development-labs-partners-dr-reddys-aurigene-advance-bpc-157"
         },
         {
-          "title": "PVH: 3 Key Takeaways for Long-Term Investors",
-          "date": "Dec 6, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/pvh-3-key-takeaways-long-term-investors"
+          "title": "Corcept Therapeutics Gains EU Approval For Lifyorli Combination Therapy",
+          "date": "Dec 7, 2026",
+          "publisher": "RTTNews",
+          "url": "https://www.nasdaq.com/articles/corcept-therapeutics-gains-eu-approval-lifyorli-combination-therapy"
         },
         {
-          "title": "Adobe vs. Arista Networks: Which Stock Is a Better Buy for 2027?",
-          "date": "Dec 6, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/adobe-vs-arista-networks-which-stock-better-buy-2027"
+          "title": "Relay Therapeutics Completes FDA Meeting on Design of Phase 3 Trial of Zovegalisib Triplet Combination in Front-Line HR+/HER2-, PI3Kα-Mutated Breast Cancer",
+          "date": "Dec 7, 2026",
+          "publisher": "Fintel",
+          "url": "https://www.nasdaq.com/articles/relay-therapeutics-completes-fda-meeting-design-phase-3-trial-zovegalisib-triplet"
         }
       ],
       "exit": {
@@ -6545,8 +6560,8 @@
           },
           {
             "name": "Crowd (Stocktwits)",
-            "status": "info",
-            "detail": "61% bullish (prior avg 30%)"
+            "status": "ok",
+            "detail": "Bullishness fading: 26% vs 41% before"
           },
           {
             "name": "Market washout zone",
@@ -6556,7 +6571,7 @@
           {
             "name": "Burry",
             "status": "info",
-            "detail": "Mentioned in \"Short Thoughts & Trading Post November 24, 2026\" (2026-11-24)"
+            "detail": "Not mentioned in his recent posts"
           }
         ],
         "thesis": null,
@@ -7349,37 +7364,37 @@
         "strike": 600.0,
         "expiry": "2027-03-19",
         "contracts": null,
-        "daysLeft": 103,
+        "daysLeft": 102,
         "premium": 11.75,
         "premiumSource": "estimated: the contract's closing trade on 2026-12-03",
         "premiumDate": "2026-12-03",
-        "value": 16.67,
+        "value": 18.59,
         "valueSource": "mid",
-        "bid": 16.57,
-        "ask": 16.77,
+        "bid": 18.34,
+        "ask": 18.84,
         "last": 16.85,
         "lastTrade": "2026-12-04 16:11",
-        "volume": 3576.0,
-        "openInterest": 39115.0,
-        "spreadPct": 1.2,
-        "pnlPct": 41.87,
-        "pnlDollars": 492.0,
+        "volume": 9.0,
+        "openInterest": 40116.0,
+        "spreadPct": 2.7,
+        "pnlPct": 58.21,
+        "pnlDollars": 684.0,
         "costDollars": 1175.0,
-        "iv": 0.3034,
+        "iv": 0.3217,
         "ivAtPurchase": 0.2892,
         "realizedVol30d": 0.4179,
-        "delta": -0.245,
-        "gamma": 0.00298,
-        "thetaPerDay": -14.18,
-        "vegaPerPoint": 109.27,
-        "probItm": 29.9,
+        "delta": -0.254,
+        "gamma": 0.00288,
+        "thetaPerDay": -15.44,
+        "vegaPerPoint": 111.07,
+        "probItm": 31.2,
         "intrinsic": 0.0,
         "breakeven": 588.25,
         "stock": 654.41,
-        "atStop": 7.25,
-        "atTarget": 31.21,
-        "afterGap": 4.7,
-        "halfPremiumAt": 720.03,
+        "atStop": 8.6,
+        "atTarget": 33.39,
+        "afterGap": 5.77,
+        "halfPremiumAt": 731.88,
         "rate": 0.0422,
         "dividendYield": 0.0026,
         "series": [
@@ -7394,48 +7409,54 @@
             16.67,
             654.41,
             0.3034
+          ],
+          [
+            "2026-12-07",
+            18.59,
+            654.41,
+            0.3217
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "ok",
-            "detail": "In profit +41.9%. If QQQ closes at the $707.51 stop, the put would be worth about $7.25 (-38% vs the $11.75 you paid, if IV is unchanged)"
+            "detail": "In profit +58.2%. If QQQ closes at the $707.51 stop, the put would be worth about $8.60 (-27% vs the $11.75 you paid, if IV is unchanged)"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $609.09 take-profit level, the put would be worth about $31.21 (+166% vs what you paid)"
+            "detail": "At the $609.09 take-profit level, the put would be worth about $33.39 (+184% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($5.88) if QQQ rises to about $720.03 (+10.0% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($5.88) if QQQ rises to about $731.88 (+11.8% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $11.75 premium, even if QQQ gaps up overnight. A +12% one-day jump from here would cut it to about $4.70."
+            "detail": "The $11.75 premium, even if QQQ gaps up overnight. A +12% one-day jump from here would cut it to about $5.77."
           },
           {
             "name": "Time decay",
             "status": "info",
-            "detail": "Loses about 0.85% of its value per day to time, 103 days left"
+            "detail": "Loses about 0.83% of its value per day to time, 102 days left"
           },
           {
             "name": "Implied volatility",
-            "status": "info",
-            "detail": "IV 30.3% (was 28.9% at purchase); the stock's own moves over 30 days annualize to 42%. Each IV point moves its value about 6.6%."
+            "status": "ok",
+            "detail": "IV rose from 28.9% to 32.2% since you bought, adding value; the stock's own moves over 30 days annualize to 42%. Each IV point moves its value about 6.0%."
           },
           {
             "name": "Bid-ask spread",
             "status": "ok",
-            "detail": "$16.57 bid / $16.77 ask (1.2% of the mid). Last trade 2026-12-04 16:11."
+            "detail": "$18.34 bid / $18.84 ask (2.7% of the mid). Last trade 2026-12-04 16:11."
           },
           {
             "name": "Exposure",
             "status": "info",
-            "detail": "Delta -0.24: moves like being short about 24 shares of QQQ right now. Profitable at expiry below $588.25 (-10.1% from here); the market prices a 30% chance it finishes in the money"
+            "detail": "Delta -0.25: moves like being short about 25 shares of QQQ right now. Profitable at expiry below $588.25 (-10.1% from here); the market prices a 31% chance it finishes in the money"
           }
         ]
       }
@@ -7444,8 +7465,8 @@
   "options": {
     "legs": 6,
     "costDollars": 12608.0,
-    "pnlDollars": -3.0,
-    "pnlPct": -0.02,
+    "pnlDollars": 89.0,
+    "pnlPct": 0.71,
     "contractsAssumed": true
   },
   "sentiment": {
@@ -7501,9 +7522,15 @@
         },
         {
           "date": "2026-12-06",
-          "bull": 6,
+          "bull": 9,
           "bear": 2,
-          "share": 75.0
+          "share": 81.8
+        },
+        {
+          "date": "2026-12-07",
+          "bull": 6,
+          "bear": 6,
+          "share": 50.0
         }
       ],
       "COST": [
@@ -7689,7 +7716,13 @@
         },
         {
           "date": "2026-12-06",
-          "bull": 2,
+          "bull": 3,
+          "bear": 1,
+          "share": null
+        },
+        {
+          "date": "2026-12-07",
+          "bull": 3,
           "bear": 0,
           "share": null
         }
@@ -7820,6 +7853,12 @@
           "bull": 1,
           "bear": 0,
           "share": null
+        },
+        {
+          "date": "2026-12-07",
+          "bull": 1,
+          "bear": 0,
+          "share": null
         }
       ],
       "PLTR": [
@@ -7885,9 +7924,15 @@
         },
         {
           "date": "2026-12-06",
-          "bull": 3,
-          "bear": 2,
-          "share": 60.0
+          "bull": 5,
+          "bear": 5,
+          "share": 50.0
+        },
+        {
+          "date": "2026-12-07",
+          "bull": 7,
+          "bear": 3,
+          "share": 70.0
         }
       ],
       "MET": [
@@ -7982,6 +8027,12 @@
           "bull": 50,
           "bear": 32,
           "share": 61.0
+        },
+        {
+          "date": "2026-12-07",
+          "bull": 14,
+          "bear": 41,
+          "share": 25.5
         }
       ]
     },
@@ -8073,7 +8124,12 @@
       },
       {
         "date": "2026-12-06",
-        "share": 65.3,
+        "share": 64.3,
+        "tickers": 3
+      },
+      {
+        "date": "2026-12-07",
+        "share": 48.5,
         "tickers": 3
       }
     ],
@@ -8082,107 +8138,6 @@
   },
   "burry": {
     "feed": "https://michaeljburry.substack.com/feed",
-    "posts": [
-      {
-        "title": "Build-A-Bear Part III: After the Fall, My Analysis",
-        "date": "2026-12-04",
-        "url": "https://michaeljburry.substack.com/p/build-a-bear-part-iii-after-the-fall",
-        "snippet": "Not taking an L Just Yet",
-        "mentions": [],
-        "paywalled": false
-      },
-      {
-        "title": "CU Universe Valuation Master Ranking with Complete All Map Update, December 3, 2026",
-        "date": "2026-12-03",
-        "url": "https://michaeljburry.substack.com/p/cu-universe-valuation-master-ranking",
-        "snippet": "Where Stocks Discusssed on CU during its First Year Rank Against Each Other Today",
-        "mentions": [],
-        "paywalled": true
-      },
-      {
-        "title": "NYC, City of Icons - Artist Lauren Karp Brings 24 Original Artworks & Murals to JFK’s New Terminal 6",
-        "date": "2026-12-01",
-        "url": "https://michaeljburry.substack.com/p/nyc-city-of-icons-artist-lauren-karp",
-        "snippet": "This story is close to my heart.",
-        "mentions": [],
-        "paywalled": false
-      },
-      {
-        "title": "Big, Safe Stocks? Ranking the Stock Market’s Generals",
-        "date": "2026-11-30",
-        "url": "https://michaeljburry.substack.com/p/big-safe-stocks-ranking-the-stock",
-        "snippet": "Foundations: A Forensic Ranking & Examination of the U.S. Market’s Most Respected Stocks",
-        "mentions": [
-          "WMT"
-        ],
-        "paywalled": false
-      },
-      {
-        "title": "Portpourri November 25, 2026",
-        "date": "2026-11-25",
-        "url": "https://michaeljburry.substack.com/p/portpourri-november-25-2026",
-        "snippet": "Welcome to the Second Edition of Portpourri, CU's Portfolio Review Feature",
-        "mentions": [],
-        "paywalled": true
-      },
-      {
-        "title": "Short Thoughts & Trading Post November 24, 2026",
-        "date": "2026-11-24",
-        "url": "https://michaeljburry.substack.com/p/short-thoughts-and-trading-post-november",
-        "snippet": "Jonathan Krinsky is my favorite technical analyst in part because he really likes history.",
-        "mentions": [
-          "QQQ"
-        ],
-        "paywalled": false
-      },
-      {
-        "title": "Cassandra Unchained Reaches #1 Bestseller in Finance",
-        "date": "2026-11-24",
-        "url": "https://michaeljburry.substack.com/p/cassandra-unchained-reaches-1-bestseller",
-        "snippet": "Today, November 23rd 2026, is also the 1 year anniversary of CU",
-        "mentions": [],
-        "paywalled": true
-      },
-      {
-        "title": "Trading Post November 20, 2026 - Turn! Turn! Turn! -- Now a Free Post!",
-        "date": "2026-11-20",
-        "url": "https://michaeljburry.substack.com/p/trading-post-november-20-2026-turn",
-        "snippet": "A Time to Cast Away Stones, A Time to Gather Stones Together",
-        "mentions": [],
-        "paywalled": true
-      },
-      {
-        "title": "Trading Post November 19, 2026",
-        "date": "2026-11-19",
-        "url": "https://michaeljburry.substack.com/p/trading-post-november-19-2026",
-        "snippet": "Quickly, let’s run through these.Consider subscribing to Cassandra Unchained for Trading Posts like this one as well as Feature articles including the Heretic’s Guide to AI, History Rhymes, Foundations articles, Short Thoughts and the best chat discussions around.",
-        "mentions": [],
-        "paywalled": true
-      },
-      {
-        "title": "Trading Post November 16, 2026",
-        "date": "2026-11-16",
-        "url": "https://michaeljburry.substack.com/p/trading-post-november-16-2026",
-        "snippet": "Adobe (ADBE), Oracle (ORCL), Caterpillar (CAT), lululemon (LULU), Alphabet (GOOG, GOOGL) and more.",
-        "mentions": [],
-        "paywalled": true
-      },
-      {
-        "title": "How NVIDIA’s Changed Asian Revenue Reporting “Disappeared” Singapore - and What Else?",
-        "date": "2026-11-15",
-        "url": "https://michaeljburry.substack.com/p/how-nvidias-changed-asian-revenue",
-        "snippet": "Short Thoughts November 15, 2026 A Farewell to Arms",
-        "mentions": [],
-        "paywalled": false
-      },
-      {
-        "title": "Medicinal Whiskey Charity: Making Whiskey Pay in the Fight Against Childhood Illness",
-        "date": "2026-11-15",
-        "url": "https://michaeljburry.substack.com/p/medicinal-whiskey-charity-making",
-        "snippet": "Cassandra Unchained November 2026 Charity of the Month",
-        "mentions": [],
-        "paywalled": false
-      }
-    ]
+    "posts": []
   }
 }

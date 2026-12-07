@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:15:06Z",
+  "generatedAt": "2026-12-07T22:30:32Z",
   "asOf": "2026-12-07",
   "weighting": "equal weight",
   "portfolio": {
@@ -1202,9 +1202,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 8,
-        "bearish": 13,
-        "bullShare": 38.0
+        "bullish": 7,
+        "bearish": 12,
+        "bullShare": 37.0
       },
       "news": [
         {
@@ -2312,9 +2312,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 12,
-        "bearish": 4,
-        "bullShare": 75.0
+        "bullish": 11,
+        "bearish": 5,
+        "bullShare": 69.0
       },
       "news": [
         {
@@ -2439,7 +2439,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "ok",
-            "detail": "Bullishness fading: 60% vs 71% before"
+            "detail": "Bullishness fading: 50% vs 71% before"
           },
           {
             "name": "Analysts",
@@ -3264,7 +3264,7 @@
         "delta": -0.246,
         "gamma": 0.0011,
         "thetaPerDay": -7.66,
-        "vegaPerPoint": 365.14,
+        "vegaPerPoint": 365.13,
         "probItm": 33.7,
         "intrinsic": 0.0,
         "breakeven": 938.15,
@@ -5472,7 +5472,7 @@
         "pnlPct": -11.29,
         "pnlDollars": -325.0,
         "costDollars": 2883.0,
-        "iv": 0.572,
+        "iv": 0.5721,
         "ivAtPurchase": 0.5942,
         "realizedVol30d": 0.6564,
         "delta": -0.272,
@@ -5518,7 +5518,7 @@
             "2026-12-07",
             25.57,
             177.56,
-            0.572
+            0.5721
           ]
         ],
         "checks": [
@@ -6685,9 +6685,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 4,
-        "bearish": 6,
-        "bullShare": 40.0
+        "bullish": 5,
+        "bearish": 5,
+        "bullShare": 50.0
       },
       "news": [
         {
@@ -6695,6 +6695,36 @@
           "date": "Dec 7, 2026",
           "publisher": "Barchart",
           "url": "https://www.nasdaq.com/articles/stocks-fall-nvidia-turmoil-pressures-ai-trade"
+        },
+        {
+          "title": "Flowserve Corporation Appoints Barend van der Merwe as Chief Accounting Officer",
+          "date": "Dec 7, 2026",
+          "publisher": "Fintel",
+          "url": "https://www.nasdaq.com/articles/flowserve-corporation-appoints-barend-van-der-merwe-chief-accounting-officer"
+        },
+        {
+          "title": "Phunware, Inc. Reports Final Arbitration Award",
+          "date": "Dec 7, 2026",
+          "publisher": "Fintel",
+          "url": "https://www.nasdaq.com/articles/phunware-inc-reports-final-arbitration-award"
+        },
+        {
+          "title": "Oil-Dri Corporation of America Announces First Quarter of Fiscal 2027 Results",
+          "date": "Dec 7, 2026",
+          "publisher": "Fintel",
+          "url": "https://www.nasdaq.com/articles/oil-dri-corporation-america-announces-first-quarter-fiscal-2027-results"
+        },
+        {
+          "title": "Stock Market Today, Dec. 7: Tesla and SpaceX Call Off Historic Merger, Sending Tesla Stock Tumbling 10%",
+          "date": "Dec 7, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/stock-market-today-dec-7-tesla-and-spacex-call-historic-merger-sending-tesla-stock"
+        },
+        {
+          "title": "Here's the Milestone That Would Change My Mind About Bloom Energy Stock",
+          "date": "Dec 7, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/heres-milestone-would-change-my-mind-about-bloom-energy-stock"
         },
         {
           "title": "Raymond James Financial, Inc. Declares Quarterly Dividend and Announces Share Repurchase Authorization",
@@ -6707,36 +6737,6 @@
           "date": "Dec 7, 2026",
           "publisher": "Fintel",
           "url": "https://www.nasdaq.com/articles/atn-international-inc-announces-appointment-new-board-members-and-planned-board-transition"
-        },
-        {
-          "title": "Stocks Pressured as Nvidia Woes Weigh on Tech Stocks",
-          "date": "Dec 7, 2026",
-          "publisher": "Barchart",
-          "url": "https://www.nasdaq.com/articles/stocks-pressured-nvidia-woes-weigh-tech-stocks"
-        },
-        {
-          "title": "Algorhythm Holdings, Inc. Appoints George Barr to Board of Directors",
-          "date": "Dec 7, 2026",
-          "publisher": "Fintel",
-          "url": "https://www.nasdaq.com/articles/algorhythm-holdings-inc-appoints-george-barr-board-directors"
-        },
-        {
-          "title": "Stanley Black & Decker, Inc. Completes Sale of Excel Industries",
-          "date": "Dec 7, 2026",
-          "publisher": "Fintel",
-          "url": "https://www.nasdaq.com/articles/stanley-black-decker-inc-completes-sale-excel-industries"
-        },
-        {
-          "title": "Nexa Resources S.A. Schedules Extraordinary General Meeting to Reconstitute Board Following Boliden Transaction",
-          "date": "Dec 7, 2026",
-          "publisher": "Fintel",
-          "url": "https://www.nasdaq.com/articles/nexa-resources-sa-schedules-extraordinary-general-meeting-reconstitute-board-following"
-        },
-        {
-          "title": "Zumiez (ZUMZ) Q3 2026 Earnings Call Transcript",
-          "date": "Dec 7, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/zumiez-zumz-q3-2026-earnings-call-transcript"
         }
       ],
       "exit": {
@@ -6807,7 +6807,7 @@
           {
             "name": "Market washout zone",
             "status": "warn",
-            "detail": "Risk composite -0.30 is in its most bearish 20% of days (-0.61 to +0.05). Since 2023, readings this low were followed by QQQ averaging +15.7% over the next 60 trading days (up 97% of the time), driven by a few sharp rebounds: protect gains rather than count on more downside"
+            "detail": "Risk composite -0.31 is in its most bearish 20% of days (-0.61 to +0.05). Since 2023, readings this low were followed by QQQ averaging +15.7% over the next 60 trading days (up 97% of the time), driven by a few sharp rebounds: protect gains rather than count on more downside"
           },
           {
             "name": "Burry",
@@ -7626,8 +7626,8 @@
         "realizedVol30d": 0.4197,
         "delta": -0.278,
         "gamma": 0.00322,
-        "thetaPerDay": -14.95,
-        "vegaPerPoint": 114.13,
+        "thetaPerDay": -14.96,
+        "vegaPerPoint": 114.12,
         "probItm": 33.5,
         "intrinsic": 0.0,
         "breakeven": 588.25,
@@ -7770,8 +7770,8 @@
         {
           "date": "2026-12-07",
           "bull": 47,
-          "bear": 43,
-          "share": 52.2
+          "bear": 44,
+          "share": 51.6
         }
       ],
       "COST": [
@@ -7964,8 +7964,8 @@
         {
           "date": "2026-12-07",
           "bull": 3,
-          "bear": 2,
-          "share": 60.0
+          "bear": 3,
+          "share": 50.0
         }
       ],
       "WMT": [
@@ -8271,9 +8271,9 @@
         },
         {
           "date": "2026-12-07",
-          "bull": 150,
-          "bear": 186,
-          "share": 44.6
+          "bull": 152,
+          "bear": 187,
+          "share": 44.8
         }
       ]
     },
@@ -8370,7 +8370,7 @@
       },
       {
         "date": "2026-12-07",
-        "share": 60.4,
+        "share": 57.8,
         "tickers": 4
       }
     ],

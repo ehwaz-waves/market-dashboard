@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T22:07:08Z",
+  "generatedAt": "2026-12-08T22:25:26Z",
   "asOf": "2026-12-08",
   "weighting": "equal weight",
   "portfolio": {
@@ -1403,9 +1403,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 13,
-        "bearish": 6,
-        "bullShare": 68.0
+        "bullish": 12,
+        "bearish": 5,
+        "bullShare": 71.0
       },
       "news": [
         {
@@ -2355,7 +2355,7 @@
         "delta": -0.265,
         "gamma": 0.003,
         "thetaPerDay": -3.11,
-        "vegaPerPoint": 122.52,
+        "vegaPerPoint": 122.51,
         "probItm": 37.5,
         "intrinsic": 0.0,
         "breakeven": 299.2,
@@ -2479,7 +2479,7 @@
       "fiftyTwoWeekHigh": 1123.67,
       "fiftyTwoWeekLow": 844.06,
       "targetMeanPrice": 1104.19,
-      "trailingPE": 51.8,
+      "trailingPE": 52.3,
       "daily": [
         {
           "date": "2026-11-27",
@@ -3594,7 +3594,7 @@
       "fiftyTwoWeekHigh": 135.16,
       "fiftyTwoWeekLow": 102.15,
       "targetMeanPrice": 136.8,
-      "trailingPE": 47.8,
+      "trailingPE": 45.8,
       "daily": [
         {
           "date": "2026-11-27",
@@ -3645,6 +3645,12 @@
       },
       "news": [
         {
+          "title": "Home Depot vs. Walmart: Which Stock Is a Better Buy for 2027?",
+          "date": "Dec 8, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/home-depot-vs-walmart-which-stock-better-buy-2027"
+        },
+        {
           "title": "Amazon.com vs. Walmart: What Revenue Trends Tell Investors About These Retail Giants",
           "date": "Dec 8, 2026",
           "publisher": "The Motley Fool",
@@ -3685,12 +3691,6 @@
           "date": "Dec 7, 2026",
           "publisher": "Zacks",
           "url": "https://www.nasdaq.com/articles/costcos-q1-comparable-sales-improve-11-demand-gains-strength"
-        },
-        {
-          "title": "Here's Why Walmart (WMT) is a Strong Momentum Stock",
-          "date": "Dec 7, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/heres-why-walmart-wmt-strong-momentum-stock-0"
         }
       ],
       "exit": {
@@ -4585,13 +4585,13 @@
         "pnlPct": 23.39,
         "pnlDollars": 181.0,
         "costDollars": 776.0,
-        "iv": 0.2844,
-        "ivAtPurchase": 0.2856,
+        "iv": 0.2845,
+        "ivAtPurchase": 0.2857,
         "realizedVol30d": 0.2378,
-        "delta": -0.324,
-        "gamma": 0.0094,
+        "delta": -0.323,
+        "gamma": 0.00939,
         "thetaPerDay": -1.16,
-        "vegaPerPoint": 47.79,
+        "vegaPerPoint": 47.78,
         "probItm": 44.1,
         "intrinsic": 0.0,
         "breakeven": 112.24,
@@ -4599,39 +4599,39 @@
         "atStop": 7.61,
         "atTarget": 26.89,
         "afterGap": 6.3,
-        "halfPremiumAt": 151.73,
+        "halfPremiumAt": 151.74,
         "rate": 0.0425,
-        "dividendYield": 0.0078,
+        "dividendYield": 0.0077,
         "series": [
           [
             "2026-11-27",
             7.76,
             133.13,
-            0.2856
+            0.2857
           ],
           [
             "2026-11-30",
             8.35,
             130.03,
-            0.2807
+            0.2808
           ],
           [
             "2026-12-01",
             8.86,
             127.35,
-            0.2747
+            0.2748
           ],
           [
             "2026-12-02",
             9.06,
             126.64,
-            0.2745
+            0.2746
           ],
           [
             "2026-12-03",
             9.4,
             126.04,
-            0.2778
+            0.2779
           ],
           [
             "2026-12-04",
@@ -4649,7 +4649,7 @@
             "2026-12-08",
             9.57,
             126.31,
-            0.2844
+            0.2845
           ]
         ],
         "checks": [
@@ -4666,7 +4666,7 @@
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($3.88) if WMT rises to about $151.73 (+20.1% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($3.88) if WMT rises to about $151.74 (+20.1% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
@@ -4715,7 +4715,7 @@
       "fiftyTwoWeekHigh": 212.94,
       "fiftyTwoWeekLow": 106.37,
       "targetMeanPrice": 223.06,
-      "trailingPE": 121.3,
+      "trailingPE": 123.8,
       "daily": [
         {
           "date": "2026-11-27",
@@ -5824,7 +5824,7 @@
       "fiftyTwoWeekHigh": 106.72,
       "fiftyTwoWeekLow": 67.33,
       "targetMeanPrice": 111.71,
-      "trailingPE": 12.8,
+      "trailingPE": 13.0,
       "daily": [
         {
           "date": "2026-11-27",
@@ -6941,58 +6941,58 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 9,
-        "bearish": 4,
-        "bullShare": 69.0
+        "bullish": 6,
+        "bearish": 5,
+        "bullShare": 55.0
       },
       "news": [
         {
-          "title": "Stocks Edge Higher as Nvidia Stabilizes",
-          "date": "Dec 8, 2026",
-          "publisher": "Barchart",
-          "url": "https://www.nasdaq.com/articles/stocks-edge-higher-nvidia-stabilizes"
-        },
-        {
-          "title": "John Wiley (WLY) Q2 2027 Earnings Call Transcript",
+          "title": "Home Depot vs. Walmart: Which Stock Is a Better Buy for 2027?",
           "date": "Dec 8, 2026",
           "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/john-wiley-wly-q2-2027-earnings-call-transcript"
+          "url": "https://www.nasdaq.com/articles/home-depot-vs-walmart-which-stock-better-buy-2027"
         },
         {
-          "title": "Why BKV Stock Bounced Back Today",
+          "title": "Lululemon Is Hurting in the U.S., and Management Says the Holidays Look Even Worse",
           "date": "Dec 8, 2026",
           "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/why-bkv-stock-bounced-back-today"
+          "url": "https://www.nasdaq.com/articles/lululemon-hurting-us-and-management-says-holidays-look-even-worse"
         },
         {
-          "title": "Nurix Therapeutics, Inc. Received Notice of Termination for STAT6 Collaboration Target from Sanofi",
+          "title": "Oil-Dri (ODC) Q1 2027 Earnings Call Transcript",
+          "date": "Dec 8, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/oil-dri-odc-q1-2027-earnings-call-transcript"
+        },
+        {
+          "title": "Stock Market Today, Dec. 8: AT&T Holds Steady After Raising 2026 Adjusted EBITDA Growth Outlook",
+          "date": "Dec 8, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/stock-market-today-dec-8-att-holds-steady-after-raising-2026-adjusted-ebitda-growth"
+        },
+        {
+          "title": "Stock Market Today, Dec. 8: Nasdaq Rebounds as Microsoft Surges 4% and AI Stocks Find Their Footing",
+          "date": "Dec 8, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/stock-market-today-dec-8-nasdaq-rebounds-microsoft-surges-4-and-ai-stocks-find-their"
+        },
+        {
+          "title": "Pick Up This Bargain 20.7% Yielder Even Cheaper Than CIO Bresner Did",
+          "date": "Dec 8, 2026",
+          "publisher": "BNK Invest",
+          "url": "https://www.nasdaq.com/articles/pick-bargain-207-yielder-even-cheaper-cio-bresner-did"
+        },
+        {
+          "title": "Security National Financial Corporation Announces 2027 Annual Meeting Date and Revised Deadlines",
           "date": "Dec 8, 2026",
           "publisher": "Fintel",
-          "url": "https://www.nasdaq.com/articles/nurix-therapeutics-inc-received-notice-termination-stat6-collaboration-target-sanofi"
+          "url": "https://www.nasdaq.com/articles/security-national-financial-corporation-announces-2027-annual-meeting-date-and-revised"
         },
         {
-          "title": "American Electric Power Company, Inc. Announces Executive Leadership Changes",
+          "title": "Unusual Machines, Inc. Outlines Growth Strategy and FY 2027 Estimates in Investor Presentation",
           "date": "Dec 8, 2026",
           "publisher": "Fintel",
-          "url": "https://www.nasdaq.com/articles/american-electric-power-company-inc-announces-executive-leadership-changes"
-        },
-        {
-          "title": "Allied Gaming & Entertainment Inc. Announces Board Changes Effective December 2, 2026",
-          "date": "Dec 8, 2026",
-          "publisher": "Fintel",
-          "url": "https://www.nasdaq.com/articles/allied-gaming-entertainment-inc-announces-board-changes-effective-december-2-2026"
-        },
-        {
-          "title": "Is IonQ a Millionaire-Maker Stock for 2027?",
-          "date": "Dec 8, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/ionq-millionaire-maker-stock-2027"
-        },
-        {
-          "title": "Tesla Is Selling a $29,990 Robotaxi With a $299 Monthly Fee. Here's the Math That Matters for Shareholders.",
-          "date": "Dec 8, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/tesla-selling-29990-robotaxi-299-monthly-fee-heres-math-matters-shareholders"
+          "url": "https://www.nasdaq.com/articles/unusual-machines-inc-outlines-growth-strategy-and-fy-2027-estimates-investor-presentation"
         }
       ],
       "exit": {
@@ -7063,7 +7063,7 @@
           {
             "name": "Market washout zone",
             "status": "warn",
-            "detail": "Risk composite -0.31 is in its most bearish 20% of days (-0.61 to +0.05). Since 2023, readings this low were followed by QQQ averaging +15.7% over the next 60 trading days (up 97% of the time), driven by a few sharp rebounds: protect gains rather than count on more downside"
+            "detail": "Risk composite -0.32 is in its most bearish 20% of days (-0.61 to +0.05). Since 2023, readings this low were followed by QQQ averaging +15.6% over the next 60 trading days (up 97% of the time), driven by a few sharp rebounds: protect gains rather than count on more downside"
           },
           {
             "name": "Burry",
@@ -7882,8 +7882,8 @@
         "realizedVol30d": 0.4191,
         "delta": -0.258,
         "gamma": 0.00312,
-        "thetaPerDay": -14.5,
-        "vegaPerPoint": 110.34,
+        "thetaPerDay": -14.51,
+        "vegaPerPoint": 110.33,
         "probItm": 31.2,
         "intrinsic": 0.0,
         "breakeven": 588.25,
@@ -8457,9 +8457,9 @@
         },
         {
           "date": "2026-12-08",
-          "bull": 50,
+          "bull": 52,
           "bear": 5,
-          "share": 90.9
+          "share": 91.2
         }
       ],
       "MET": [
@@ -8563,8 +8563,8 @@
         },
         {
           "date": "2026-12-08",
-          "bull": 195,
-          "bear": 173,
+          "bull": 196,
+          "bear": 174,
           "share": 53.0
         }
       ]
@@ -8667,7 +8667,7 @@
       },
       {
         "date": "2026-12-08",
-        "share": 67.4,
+        "share": 67.5,
         "tickers": 3
       }
     ],

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T21:19:41Z",
+  "generatedAt": "2026-12-09T22:36:32Z",
   "asOf": "2026-12-09",
   "weighting": "equal weight",
   "portfolio": {
@@ -1546,8 +1546,8 @@
       "dayPct": -0.5,
       "pnlPct": 1.65,
       "aboveWater": true,
-      "volume": 30174252.0,
-      "relVolume": 0.69,
+      "volume": 30576722.0,
+      "relVolume": 0.7,
       "shortPctFloat": 0.99,
       "daysToCover": 3.04,
       "shortInterestDate": "2026-11-13",
@@ -1605,8 +1605,8 @@
       "stocktwits": {
         "messages": 60,
         "bullish": 9,
-        "bearish": 13,
-        "bullShare": 41.0
+        "bearish": 12,
+        "bullShare": 43.0
       },
       "news": [
         {
@@ -1731,7 +1731,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "59% bullish (prior avg 57%)"
+            "detail": "56% bullish (prior avg 57%)"
           },
           {
             "name": "Analysts",
@@ -2556,7 +2556,7 @@
         "delta": -0.271,
         "gamma": 0.00304,
         "thetaPerDay": -3.13,
-        "vegaPerPoint": 123.08,
+        "vegaPerPoint": 123.07,
         "probItm": 38.2,
         "intrinsic": 0.0,
         "breakeven": 299.2,
@@ -2678,7 +2678,7 @@
       "dayPct": -0.42,
       "pnlPct": 1.23,
       "aboveWater": true,
-      "volume": 1773558.0,
+      "volume": 1783431.0,
       "relVolume": 0.75,
       "shortPctFloat": 2.12,
       "daysToCover": 3.94,
@@ -3688,7 +3688,7 @@
         "delta": -0.261,
         "gamma": 0.00117,
         "thetaPerDay": -7.52,
-        "vegaPerPoint": 370.55,
+        "vegaPerPoint": 370.53,
         "probItm": 35.2,
         "intrinsic": 0.0,
         "breakeven": 938.15,
@@ -3696,7 +3696,7 @@
         "atStop": 41.2,
         "atTarget": 206.46,
         "afterGap": 35.12,
-        "halfPremiumAt": 1203.42,
+        "halfPremiumAt": 1203.41,
         "rate": 0.0424,
         "dividendYield": 0.0051,
         "series": [
@@ -3763,7 +3763,7 @@
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($25.93) if COST rises to about $1203.42 (+11.3% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($25.93) if COST rises to about $1203.41 (+11.3% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
@@ -3804,8 +3804,8 @@
       "dayPct": -0.07,
       "pnlPct": 4.41,
       "aboveWater": true,
-      "volume": 14737908.0,
-      "relVolume": 0.64,
+      "volume": 14855730.0,
+      "relVolume": 0.65,
       "shortPctFloat": 1.89,
       "daysToCover": 3.76,
       "shortInterestDate": "2026-11-13",
@@ -3863,10 +3863,16 @@
       "stocktwits": {
         "messages": 60,
         "bullish": 12,
-        "bearish": 3,
-        "bullShare": 80.0
+        "bearish": 1,
+        "bullShare": 92.0
       },
       "news": [
+        {
+          "title": "Could Plug Power (PLUG) Make Investors Richer? Here's How It Could Deliver a 10X Return.",
+          "date": "Dec 9, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/could-plug-power-plug-make-investors-richer-heres-how-it-could-deliver-10x-return"
+        },
         {
           "title": "JSAIY or WMT: Which Is the Better Value Stock Right Now?",
           "date": "Dec 9, 2026",
@@ -3908,12 +3914,6 @@
           "date": "Dec 8, 2026",
           "publisher": "Zacks",
           "url": "https://www.nasdaq.com/articles/why-walmart-wmt-top-growth-stock-long-term"
-        },
-        {
-          "title": "Dollar General's Value Valley Comps Rise Over 12% as Value Resonates",
-          "date": "Dec 7, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/dollar-generals-value-valley-comps-rise-over-12-value-resonates"
         }
       ],
       "exit": {
@@ -4936,8 +4936,8 @@
       "dayPct": 2.16,
       "pnlPct": -10.33,
       "aboveWater": false,
-      "volume": 16878307.0,
-      "relVolume": 0.73,
+      "volume": 17004483.0,
+      "relVolume": 0.74,
       "shortPctFloat": 2.5,
       "daysToCover": 2.18,
       "shortInterestDate": "2026-11-13",
@@ -4994,9 +4994,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 22,
-        "bearish": 3,
-        "bullShare": 88.0
+        "bullish": 21,
+        "bearish": 4,
+        "bullShare": 84.0
       },
       "news": [
         {
@@ -5121,7 +5121,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "warn",
-            "detail": "89% bullish and rising (prior avg 72%): euphoria can fuel squeezes, though extremes often precede reversals"
+            "detail": "88% bullish and rising (prior avg 72%): euphoria can fuel squeezes, though extremes often precede reversals"
           },
           {
             "name": "Analysts",
@@ -5946,7 +5946,7 @@
         "delta": -0.241,
         "gamma": 0.00272,
         "thetaPerDay": -3.58,
-        "vegaPerPoint": 62.07,
+        "vegaPerPoint": 62.06,
         "probItm": 46.2,
         "intrinsic": 0.0,
         "breakeven": 126.17,
@@ -6056,8 +6056,8 @@
       "dayPct": -0.51,
       "pnlPct": 2.27,
       "aboveWater": true,
-      "volume": 3431871.0,
-      "relVolume": 1.05,
+      "volume": 3710464.0,
+      "relVolume": 1.14,
       "shortPctFloat": 1.75,
       "daysToCover": 3.47,
       "shortInterestDate": "2026-11-13",
@@ -7061,7 +7061,7 @@
         "delta": -0.227,
         "gamma": 0.00996,
         "thetaPerDay": -0.92,
-        "vegaPerPoint": 31.23,
+        "vegaPerPoint": 31.22,
         "probItm": 33.5,
         "intrinsic": 0.0,
         "breakeven": 79.91,
@@ -7159,8 +7159,8 @@
       "dayPct": 0.61,
       "pnlPct": 2.75,
       "aboveWater": true,
-      "volume": 41195943.0,
-      "relVolume": 0.86,
+      "volume": 43752978.0,
+      "relVolume": 0.91,
       "shortPctFloat": null,
       "daysToCover": null,
       "shortInterestDate": null,
@@ -7197,9 +7197,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 15,
-        "bearish": 5,
-        "bullShare": 75.0
+        "bullish": 17,
+        "bearish": 7,
+        "bullShare": 71.0
       },
       "news": [
         {
@@ -7209,46 +7209,46 @@
           "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
         },
         {
-          "title": "SciSparc Ltd. Subsidiary NeuroThera Labs Granted Canadian Patent for Novel Approach to Traumatic Brain Injury Using Cannabinoid-Based Compositions",
+          "title": "Star Holdings prepays and terminates margin loan facility",
           "date": "Dec 9, 2026",
           "publisher": "Fintel",
-          "url": "https://www.nasdaq.com/articles/scisparc-ltd-subsidiary-neurothera-labs-granted-canadian-patent-novel-approach-traumatic"
+          "url": "https://www.nasdaq.com/articles/star-holdings-prepays-and-terminates-margin-loan-facility"
         },
         {
-          "title": "Digital Realty Trust, Inc. Operating Partnership Guarantees R19.506 billion Teraco Credit Facilities",
+          "title": "Sentage Holdings Inc. Announces Unaudited Financial Results for the First Six Months of Fiscal Year 2026",
           "date": "Dec 9, 2026",
           "publisher": "Fintel",
-          "url": "https://www.nasdaq.com/articles/digital-realty-trust-inc-operating-partnership-guarantees-r19506-billion-teraco-credit"
+          "url": "https://www.nasdaq.com/articles/sentage-holdings-inc-announces-unaudited-financial-results-first-six-months-fiscal-year"
         },
         {
-          "title": "PDD Holdings Inc. Announces Departure and Appointment of Vice President of Finance",
+          "title": "Yatra Online, Inc. Reports Results of Annual General Meeting",
           "date": "Dec 9, 2026",
           "publisher": "Fintel",
-          "url": "https://www.nasdaq.com/articles/pdd-holdings-inc-announces-departure-and-appointment-vice-president-finance"
+          "url": "https://www.nasdaq.com/articles/yatra-online-inc-reports-results-annual-general-meeting"
         },
         {
-          "title": "Nu vs. SoFi Technologies: Which Stock Is a Better Buy for 2027?",
+          "title": "Casey's (CASY) Q2 2027 Earnings Call Transcript",
           "date": "Dec 9, 2026",
           "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/nu-vs-sofi-technologies-which-stock-better-buy-2027"
+          "url": "https://www.nasdaq.com/articles/caseys-casy-q2-2027-earnings-call-transcript"
         },
         {
-          "title": "Boeing Assures Its Latest Layoff Will Not Halt 737 MAX Production",
-          "date": "Dec 9, 2026",
-          "publisher": "RTTNews",
-          "url": "https://www.nasdaq.com/articles/boeing-assures-its-latest-layoff-will-not-halt-737-max-production"
-        },
-        {
-          "title": "Rivian Unveils Point-To-Point Driving Technology, Introduces Robotaxi For Uber",
-          "date": "Dec 9, 2026",
-          "publisher": "RTTNews",
-          "url": "https://www.nasdaq.com/articles/rivian-unveils-point-point-driving-technology-introduces-robotaxi-uber"
-        },
-        {
-          "title": "AMD, Broadcom, or Nvidia: Which AI Chip Stock Is the Best Buy for 2027?",
+          "title": "Interactive Brokers Group vs. Upstart: Which Stock Is a Better Buy?",
           "date": "Dec 9, 2026",
           "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/amd-broadcom-or-nvidia-which-ai-chip-stock-best-buy-2027"
+          "url": "https://www.nasdaq.com/articles/interactive-brokers-group-vs-upstart-which-stock-better-buy"
+        },
+        {
+          "title": "Stock Market Today, Dec. 9: Rivian Automotive Falls After Autonomy Day Showcases Hands-Free Driving",
+          "date": "Dec 9, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/stock-market-today-dec-9-rivian-automotive-falls-after-autonomy-day-showcases-hands-free"
+        },
+        {
+          "title": "Stock Market Today, Dec. 9: Chewy Stock Surges 28% as Earnings Beat and $1.25 Billion Buyback Ignite a Rally",
+          "date": "Dec 9, 2026",
+          "publisher": "The Motley Fool",
+          "url": "https://www.nasdaq.com/articles/stock-market-today-dec-9-chewy-stock-surges-28-earnings-beat-and-125-billion-buyback"
         }
       ],
       "exit": {
@@ -7314,12 +7314,12 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "58% bullish (prior avg 44%)"
+            "detail": "59% bullish (prior avg 44%)"
           },
           {
             "name": "Market washout zone",
             "status": "warn",
-            "detail": "Risk composite -0.32 is in its most bearish 20% of days (-0.61 to +0.05). Since 2023, readings this low were followed by QQQ averaging +15.6% over the next 60 trading days (up 97% of the time), driven by a few sharp rebounds: protect gains rather than count on more downside"
+            "detail": "Risk composite -0.24 is in its most bearish 20% of days (-0.61 to +0.05). Since 2023, readings this low were followed by QQQ averaging +15.6% over the next 60 trading days (up 97% of the time), driven by a few sharp rebounds: protect gains rather than count on more downside"
           },
           {
             "name": "Burry",
@@ -8121,33 +8121,33 @@
         "premium": 11.75,
         "premiumSource": "estimated: the contract's closing trade on 2026-12-03",
         "premiumDate": "2026-12-03",
-        "value": 15.5,
+        "value": 16.05,
         "valueSource": "mid",
-        "bid": 15.37,
-        "ask": 15.64,
-        "last": 15.37,
-        "lastTrade": "2026-12-09 16:02",
-        "volume": 2403.0,
+        "bid": 15.77,
+        "ask": 16.33,
+        "last": 15.9,
+        "lastTrade": "2026-12-09 16:12",
+        "volume": 2434.0,
         "openInterest": 40217.0,
-        "spreadPct": 1.7,
-        "pnlPct": 31.96,
-        "pnlDollars": 375.0,
+        "spreadPct": 3.5,
+        "pnlPct": 36.6,
+        "pnlDollars": 430.0,
         "costDollars": 1175.0,
-        "iv": 0.2948,
+        "iv": 0.3,
         "ivAtPurchase": 0.2893,
         "realizedVol30d": 0.4174,
-        "delta": -0.241,
-        "gamma": 0.00309,
-        "thetaPerDay": -13.81,
-        "vegaPerPoint": 106.53,
-        "probItm": 29.2,
+        "delta": -0.244,
+        "gamma": 0.00305,
+        "thetaPerDay": -14.17,
+        "vegaPerPoint": 107.19,
+        "probItm": 29.6,
         "intrinsic": 0.0,
         "breakeven": 588.25,
         "stock": 653.69,
-        "atStop": 7.93,
-        "atTarget": 29.69,
-        "afterGap": 4.06,
-        "halfPremiumAt": 711.78,
+        "atStop": 8.34,
+        "atTarget": 30.32,
+        "afterGap": 4.34,
+        "halfPremiumAt": 715.09,
         "rate": 0.0424,
         "dividendYield": 0.0027,
         "series": [
@@ -8177,51 +8177,51 @@
           ],
           [
             "2026-12-09",
-            15.5,
+            16.05,
             653.69,
-            0.2948
+            0.3
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "ok",
-            "detail": "In profit +32.0%. If QQQ closes at the $694.62 stop, the put would be worth about $7.93 (-33% vs the $11.75 you paid, if IV is unchanged)"
+            "detail": "In profit +36.6%. If QQQ closes at the $694.62 stop, the put would be worth about $8.34 (-29% vs the $11.75 you paid, if IV is unchanged)"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $609.09 take-profit level, the put would be worth about $29.69 (+153% vs what you paid)"
+            "detail": "At the $609.09 take-profit level, the put would be worth about $30.32 (+158% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($5.88) if QQQ rises to about $711.78 (+8.9% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($5.88) if QQQ rises to about $715.09 (+9.4% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $11.75 premium, even if QQQ gaps up overnight. A +12% one-day jump from here would cut it to about $4.06."
+            "detail": "The $11.75 premium, even if QQQ gaps up overnight. A +12% one-day jump from here would cut it to about $4.34."
           },
           {
             "name": "Time decay",
             "status": "info",
-            "detail": "Loses about 0.89% of its value per day to time, 100 days left"
+            "detail": "Loses about 0.88% of its value per day to time, 100 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 29.5% (was 28.9% at purchase); the stock's own moves over 30 days annualize to 42%. Each IV point moves its value about 6.9%."
+            "detail": "IV 30.0% (was 28.9% at purchase); the stock's own moves over 30 days annualize to 42%. Each IV point moves its value about 6.7%."
           },
           {
             "name": "Bid-ask spread",
             "status": "ok",
-            "detail": "$15.37 bid / $15.64 ask (1.7% of the mid). Last trade 2026-12-09 16:02."
+            "detail": "$15.77 bid / $16.33 ask (3.5% of the mid). Last trade 2026-12-09 16:12."
           },
           {
             "name": "Exposure",
             "status": "info",
-            "detail": "Delta -0.24: moves like being short about 24 shares of QQQ right now. Profitable at expiry below $588.25 (-10.0% from here); the market prices a 29% chance it finishes in the money"
+            "detail": "Delta -0.24: moves like being short about 24 shares of QQQ right now. Profitable at expiry below $588.25 (-10.0% from here); the market prices a 30% chance it finishes in the money"
           }
         ]
       }
@@ -8230,8 +8230,8 @@
   "options": {
     "legs": 6,
     "costDollars": 12608.0,
-    "pnlDollars": -163.0,
-    "pnlPct": -1.29,
+    "pnlDollars": -108.0,
+    "pnlPct": -0.86,
     "contractsAssumed": true
   },
   "sentiment": {
@@ -8305,9 +8305,9 @@
         },
         {
           "date": "2026-12-09",
-          "bull": 34,
-          "bear": 24,
-          "share": 58.6
+          "bull": 36,
+          "bear": 28,
+          "share": 56.2
         }
       ],
       "COST": [
@@ -8743,9 +8743,9 @@
         },
         {
           "date": "2026-12-09",
-          "bull": 58,
-          "bear": 7,
-          "share": 89.2
+          "bull": 64,
+          "bear": 9,
+          "share": 87.7
         }
       ],
       "MET": [
@@ -8855,9 +8855,9 @@
         },
         {
           "date": "2026-12-09",
-          "bull": 196,
-          "bear": 140,
-          "share": 58.3
+          "bull": 241,
+          "bear": 167,
+          "share": 59.1
         }
       ]
     },
@@ -8964,7 +8964,7 @@
       },
       {
         "date": "2026-12-09",
-        "share": 76.5,
+        "share": 75.8,
         "tickers": 4
       }
     ],

@@ -119,7 +119,31 @@
         "breadth": 0.34142305570877
       },
       "covered": 101
+    },
+    {
+      "date": "2026-12-09",
+      "0q": {
+        "up": null,
+        "down": null,
+        "breadth": null
+      },
+      "+1q": {
+        "up": null,
+        "down": null,
+        "breadth": null
+      },
+      "0y": {
+        "up": 1480.0,
+        "down": 477.0,
+        "breadth": 0.5125191619826265
+      },
+      "+1y": {
+        "up": 1218.0,
+        "down": 597.0,
+        "breadth": 0.3421487603305785
+      },
+      "covered": 101
     }
   ],
-  "updatedAt": "2026-12-08T22:24:29Z"
+  "updatedAt": "2026-12-09T22:35:25Z"
 }

@@ -2,6 +2,8 @@
 
   python -m pipeline risk [--backfill N] [--force]   fetch data, score indicators, publish (after the close)
   python -m pipeline screen [--force]                full-market weekly unusual-activity screen (before the open)
+  python -m pipeline paper --mode morning|close        LLM paper trading (before the open / after the close)
+  python -m pipeline insider [--backfill]             unusual insider buys/sells + trends (daily)
   python -m pipeline refresh                         re-apply data/manual.json + notes index (no network,
                                                      standard library only - used by the daily Claude task)
 """
@@ -24,6 +26,10 @@ def main(argv=None):
     sh = sub.add_parser("shorts", help="track positions in data/positions.json")
     sh.add_argument("--st-pages", type=int, default=6, help="Stocktwits pages (30 posts each) to read per ticker")
     sub.add_parser("sentiment", help="put/call history, VIX, Stocktwits and QQQ options snapshot")
+    pp = sub.add_parser("paper", help="LLM paper trading: swing book + day-trading experiment")
+    pp.add_argument("--mode", choices=["morning", "close"], default="close", help="morning = before the open, close = after the close")
+    ins = sub.add_parser("insider", help="unusual insider buying and selling (SEC Form 4 via OpenInsider)")
+    ins.add_argument("--backfill", action="store_true", help="re-download a full year for the weekly trend")
     a = p.parse_args(argv)
 
     if a.cmd == "risk":
@@ -35,6 +41,12 @@ def main(argv=None):
     elif a.cmd == "shorts":
         from . import shorts
         shorts.run(st_pages=a.st_pages)
+    elif a.cmd == "paper":
+        from . import paper
+        paper.run(mode=a.mode)
+    elif a.cmd == "insider":
+        from . import insider
+        insider.run(backfill=a.backfill)
     elif a.cmd == "sentiment":
         from . import sentiment
         sentiment.run()

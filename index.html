@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=21">
+<link rel="stylesheet" href="assets/style.css?v=27">
 </head>
 <body>
 <header class="top">
@@ -17,7 +17,9 @@
     <a href="#unusual" data-tab="unusual">Unusual this week</a>
     <a href="#risk" data-tab="risk">QQQ risk</a>
     <a href="#sentiment" data-tab="sentiment">Options &amp; sentiment</a>
+    <a href="#insider" data-tab="insider">Insider buys</a>
     <a href="#shorts" data-tab="shorts">My shorts</a>
+    <a href="#paper" data-tab="paper">LLM paper trades</a>
   </nav>
   <div class="stamp" id="stamp"></div>
 </header>
@@ -150,9 +152,84 @@
     <p class="fine" id="s-caveat"></p>
   </section>
 
+  <section id="tab-insider" class="tab" hidden>
+    <div class="cards" id="i-cards"></div>
+    <div id="i-shorts"></div>
+    <div class="chart-pair">
+      <div class="pair-col">
+        <div class="controls pair-hd"><b>Market trend: insiders buying vs selling, per week</b> <span class="fine">Distinct insiders trading in the open market, past year. Hover for details.</span></div>
+        <div class="chartbox" id="i-chart"></div>
+      </div>
+      <div class="pair-col">
+        <div class="controls pair-hd"><b>Trend table: last 12 weeks</b></div>
+        <div class="table-wrap"><table id="i-weeks"></table></div>
+        <p class="fine" id="i-weeks-note" style="margin:6px 0 0"></p>
+      </div>
+    </div>
+
+    <h2 class="sec">Unusual insider trades, last 30 days</h2>
+    <div class="controls">
+      <input type="search" id="i-search" placeholder="Ticker, company or insider">
+      <label>Type <select id="i-side"><option value="P" selected>Buys</option><option value="S">Sells</option><option value="">Both</option></select></label>
+      <label>Who
+        <select id="i-role">
+          <option value="">Everyone</option>
+          <option value="insiders">Execs &amp; directors (no 10% owners)</option>
+          <option value="top">CEO / CFO / president / chair</option>
+          <option value="director">Directors</option>
+          <option value="owner">10% owners (often funds)</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="i-micro" checked> Skip micro-caps (under $300M)</label>
+      <span class="count" id="i-ucount"></span>
+    </div>
+    <div class="table-wrap scroll"><table id="i-unusual"></table></div>
+
+    <h2 class="sec">Trends by company: lots of insiders buying or selling</h2>
+    <div class="controls">
+      <input type="search" id="i-csearch" placeholder="Ticker or company">
+      <label>Window <select id="i-win"><option value="w30" selected>Last 30 days</option><option value="w90">Last 90 days</option></select></label>
+      <label>Show
+        <select id="i-sig">
+          <option value="any" selected>Any signal</option>
+          <option value="buy">Buying signals</option>
+          <option value="sell">Selling signals</option>
+          <option value="short">Your shorts</option>
+          <option value="all">All companies with activity</option>
+        </select>
+      </label>
+      <label>Sector <select id="i-sec"><option value="">All</option></select></label>
+      <label class="check"><input type="checkbox" id="i-cmicro" checked> Skip micro-caps</label>
+      <span class="count" id="i-ccount"></span>
+    </div>
+    <div class="table-wrap scroll"><table id="i-companies"></table></div>
+
+    <h2 class="sec">By sector</h2>
+    <div class="table-wrap"><table id="i-sectors"></table></div>
+    <p class="fine" id="i-sectors-note"></p>
+
+    <details class="explain" style="margin-top:16px">
+      <summary>How this works</summary>
+      <p><b>The data.</b> Company insiders (officers, directors and anyone owning 10% or more) must report their trades to the SEC on Form 4 within two business days. This page uses those filings as compiled by OpenInsider, and keeps only open-market <b>purchases</b> and <b>sales</b>. Option exercises, stock awards, gifts and shares withheld for tax are left out. Every trade links to its SEC filing.</p>
+      <p><b>What makes a trade unusual.</b> A purchase is flagged if it is $1M or more, at least 0.05% of the company's market value, or raises the insider's stake by 50% or more (or opens a new one), or a CEO, CFO, president or chair buys $250K or more. A sale needs $10M or more, at least 0.25% of the company, or selling half or more of a stake. The bar for sales is higher because insiders sell far more often, for pay, taxes, diversification, and under pre-planned 10b5-1 trading plans. The <b>unusual score</b> is 1 at the bar and goes up by 1 for each doubling past it, plus a little extra for top executives.</p>
+      <p><b>Trends.</b> A <b>cluster</b> is several different insiders trading the same way: 3 or more buying (or 5 or more selling) in 30 days, faster than their pace in the 60 days before. A company whose insiders buy every month at the same pace is marked <b>routine</b> instead. <b>Buying starts</b> means insiders began buying after 60 days of none. The weekly chart counts distinct insiders buying vs selling across the whole market; the blue line is buyers per seller, against its one-year average.</p>
+      <p><b>Caveats.</b> Insider buying has historically been the more useful signal; selling is common and often says little. Funds that own 10% or more can dominate the dollar figures, so use the <b>Who</b> filter to focus on executives and directors. Related entities that report the same shares jointly are counted once. Micro-caps are hidden by default because their market values are often stale and their trades noisy.</p>
+    </details>
+    <p class="fine" id="i-asof"></p>
+  </section>
+
   <section id="tab-shorts" class="tab" hidden>
     <div class="cards" id="p-cards"></div>
-    <div class="chartbox" id="p-chart"></div>
+    <div class="chart-pair">
+      <div class="pair-col">
+        <div class="controls pair-hd"><b>P&amp;L since entry</b> <span class="fine">% as a short (above water = profitable). Click a card above to show/hide its line.</span></div>
+        <div class="chartbox" id="p-chart"></div>
+      </div>
+      <div class="pair-col">
+        <div class="controls pair-hd"><b>Stocktwits sentiment trend</b> <span class="fine">% of tagged posts that are bullish, per day. Click a ticker to show/hide it.</span><div class="legend" id="p-sent-legend"></div></div>
+        <div class="chartbox" id="p-sent"></div>
+      </div>
+    </div>
     <h2 class="sec">Exit plan: is each short still working?</h2>
     <details class="explain" id="p-explain">
       <summary>How the exit plan works</summary>
@@ -162,28 +239,80 @@
         <li>It <b>breaks out to a new 52-week high</b>: a close more than one normal day's move above the old high, or two closes in a row above it. A smaller poke above the high is only a warning.</li>
       </ul>
       <p><b>Your stop.</b> Unless you set your own in data/positions.json, the stop is the lowest close since entry plus 2.5× the stock's normal daily move. It only ever moves down, tightening as the short works.</p>
-      <p><b>Taking profit.</b> Each short has a target: 30% below entry for AAPL, COST, WMT and MET; $64 for PLTR; 3× its normal daily move below entry for QQQ. When the stock closes at its target, the card shows <b>Target hit · trailing</b> 🔒.</p>
+      <p><b>Taking profit.</b> Each short has a target: 30% below entry for AAPL, COST, WMT, MET and PANW; $64 for PLTR. When the stock closes at its target, the card shows <b>Target hit · trailing</b> 🔒.</p>
       <p>Nothing sells yet. A trailing take-profit starts at the lowest close plus 2.5× the normal daily move, the same rule as the stop, and follows the stock down, locking in more gain. The card shows <b>Take profit</b> 🎯 only on a bounce bigger than that. Because it uses the stop's rule, it usually sits on the stop itself, so the card shows a single line: <b>Stop = take-profit</b>.</p>
       <p><b>Warnings and status.</b> Everything other than the two hard rules is a warning (⚠) or context (ℹ). <b>Warning signs</b> means two or more warnings, or any warning while the short is losing money. The status describes the exit rules, not profit: a losing short can still show <b>No exit signal</b>.</p>
-      <p><b>The cards.</b> Each card opens on <b>your put</b>: what it's worth against what you paid, implied volatility, time decay, and what it would be worth at your stop or target. Click a card, or ↻, to flip to the stock's exit plan behind it. Add a one-sentence thesis for each short in data/positions.json.</p>
+      <p><b>The cards.</b> Each card shows the short's status, its key levels and a price chart. Open <b>Checks</b> on a card to see every rule behind its status. Your puts (value, implied volatility, time decay, Greeks) are in the <b>Your puts</b> table below.</p>
     </details>
     <div class="exit-grid" id="p-exit"></div>
-    <div class="controls" style="margin:12px 0 6px"><b>Stocktwits sentiment trend</b> <span class="fine">% of tagged posts that are bullish, per day. Click a ticker to show/hide it.</span><div class="legend" id="p-sent-legend"></div></div>
-    <div class="chartbox" id="p-sent"></div>
     <div class="table-wrap" style="margin-top:12px"><table id="p-table"></table></div>
     <div id="p-puts-sec"><h2 class="sec">Your puts</h2>
-    <div class="table-wrap"><table id="p-puts"></table></div>
-    <p class="fine" id="p-puts-note"></p></div>
-    <div class="panels" style="margin-top:12px">
-      <div class="panel" id="p-burry"></div>
+    <div class="table-wrap"><table id="p-puts"></table></div></div>
+    <div id="p-closed-sec" hidden><h2 class="sec">Closed trades</h2>
+    <div class="table-wrap"><table id="p-closed"></table></div></div>
+  </section>
+  <section id="tab-paper" class="tab" hidden>
+    <div class="cards" id="pp-cards"></div>
+    <div class="pp-notes" id="pp-notes"></div>
+    <div class="chart-pair">
+      <div class="pair-col">
+        <div class="controls pair-hd"><b>Swing book vs the market</b> <span class="fine">% since the start, virtual $100,000. Hover for details.</span></div>
+        <div class="chartbox" id="pp-chart-swing"></div>
+      </div>
+      <div class="pair-col">
+        <div class="controls pair-hd"><b>Day-trading experiment</b> <span class="fine">% since the start, a separate virtual $100,000.</span></div>
+        <div class="chartbox" id="pp-chart-day"></div>
+      </div>
     </div>
-    <div class="news-grid" id="p-news"></div>
-    <p class="fine" id="p-fine"></p>
+
+    <h2 class="sec">Swing book: hold one week to two months</h2>
+    <h3 class="sub">Orders for the next open</h3>
+    <div id="pp-orders"></div>
+    <h3 class="sub">Open positions</h3>
+    <div id="pp-positions"></div>
+    <h3 class="sub">Building: ideas gathering evidence before they become orders</h3>
+    <div class="controls">
+      <input type="search" id="pp-wsearch" placeholder="Ticker or company">
+      <label>Side <select id="pp-wside"><option value="">Long and short</option><option value="long">Long</option><option value="short">Short</option></select></label>
+      <label>Setup <select id="pp-wsetup"><option value="">All</option><option value="breakout">Breakout</option><option value="pullback">Pullback</option><option value="insider">Insider buying</option><option value="breakdown">Breakdown (short)</option></select></label>
+      <label class="check"><input type="checkbox" id="pp-wins"> Insiders buying</label>
+      <span class="count" id="pp-wcount"></span>
+    </div>
+    <div class="table-wrap scroll"><table id="pp-watch"></table></div>
+    <p class="fine">An idea becomes an order when it shows up on 3 of the last 6 sessions, averages 78+ over its last 3 and its trigger has fired (✓). Scores are out of 100.</p>
+    <h3 class="sub">Closed trades</h3>
+    <div id="pp-closed"></div>
+
+    <h2 class="sec">Day-trading experiment</h2>
+    <div id="pp-plan"></div>
+    <h3 class="sub">Day trades</h3>
+    <div id="pp-daytrades"></div>
+
+    <details class="explain" style="margin-top:16px">
+      <summary>How this works</summary>
+      <p><b>Two virtual books, run twice a day.</b> Nothing here is real money. Each book starts with a virtual $100,000. The <b>evening run</b> (after the close) fills orders at that day's open price, checks stops, scores every idea, replays the day trades and asks Claude (Anthropic's Opus 5.5 model) to review. The <b>morning run</b> (before 9:30 ET) looks at pre-market prices and lets Claude cancel an order or change a day-trade bias. Once the market opens nothing changes, so no decision is made with hindsight.</p>
+      <p><b>Swing book: building a trade over several days.</b> Every evening about 300 stocks are scored: stocks near their highs or lows, strong stocks that pulled back, and companies whose insiders are buying (from the Insider buys tab). An idea that scores 70 or more joins the <b>Building</b> list. It becomes an order only when it has appeared on at least 3 of the last 6 sessions, averages 78 or more over its last 3, and its trigger has fired. Claude then approves or skips it, and it fills at the next open. If the stock opens more than one daily range past the signal price, the order is cancelled rather than chased.</p>
+      <p><b>Why these indicators.</b> Indicators built for daily noise (fast RSI, intraday patterns) say little about the next month. These hold up better over weeks and months:</p>
+      <ul>
+        <li><b>Trend:</b> price above a rising 50-day and 200-day average, and above the 10-week average on the weekly chart.</li>
+        <li><b>Relative strength:</b> 3-month and 12-month return against the S&amp;P 500. Leaders tend to keep leading for a while (momentum).</li>
+        <li><b>Nearness to the 52-week high or low:</b> new highs with volume behind them are a classic start of multi-week moves, and new lows are the start of moves down.</li>
+        <li><b>Accumulation:</b> volume on up days vs down days over 20 sessions, and whether volume is rising.</li>
+        <li><b>Insider buying:</b> several insiders, or a top executive, buying with their own money has historically preceded above-average returns over the following months.</li>
+        <li><b>Pullbacks:</b> in a strong uptrend, a dip to the 50-day average on fading volume, entered only after a day that closes above the prior day's high.</li>
+      </ul>
+      <p><b>How the insider data is used.</b> Every evening the rules read the Insider buys tab's data (SEC Form 4 open-market trades, last 30 days). It counts as <b>buying</b> when 3 or more insiders buy faster than their usual pace, when buying starts after 60 quiet days, when a CEO, CFO or chair buys $250K or more, or when an executive or director makes an unusually large purchase. Heavy <b>selling</b> counts too, but less, since insiders sell for many ordinary reasons. Insider buying is its own setup, and it adds points to a breakout or pullback, while heavy selling takes points away. A short gets points when insiders are selling and is <b>blocked</b> while they are buying. An open position is flagged when insiders trade against it (⚠️), and Claude sees each idea's insider activity, including the biggest purchases, when it decides. Purchases by 10% owners, which are often funds, show in the totals but don't make a signal on their own. In the tables, a green or red chip counts as a signal and a grey one doesn't. Hover a chip for the details.</p>
+      <p><b>Swing risk rules.</b> Each trade risks 1% of the book. The stop starts 2 daily ranges (ATR) away, moves to breakeven once the trade is up 1R (one unit of that risk), and from +2R trails 2.5 ATR behind the best close. There is no rule-based exit in the first 5 sessions apart from the stop. After that a trade is closed if it closes through its 50-day average, makes no progress in 10 sessions, or reaches 40 sessions. At most 8 positions, 3 per sector and 2 new per day. No new longs while the QQQ risk regime is risk-off.</p>
+      <p><b>Day-trading experiment.</b> Each evening the most "in play" stocks of the day, with unusual volume and a big move across the whole market, become tomorrow's list. Claude picks up to 8 and a direction for each. After the next close the day's 5-minute bars are replayed against two rules fixed in advance. <b>Opening-range breakout</b>: the range is 9:30–9:45; buy a 5-minute close above it while the stock and QQQ are above VWAP (the day's volume-weighted average price), with the stop at the range low and the target at 2R. <b>VWAP pullback</b>: after 10:30, in a stock that has held above a rising VWAP, buy the first dip that touches VWAP and closes back above it. Shorts mirror both. Everything is out by 3:55. Each trade risks 0.5%, with at most 6 a day. If a bar touches both the stop and the target, the stop counts.</p>
+      <p><b>What Claude does and doesn't do.</b> Claude approves or skips the rules' ideas, writing a thesis and what would prove it wrong. It can close a position at the next open, picks the day-trade list, and writes the journal. Stops and position sizes stay mechanical. Without an API key the rules decide alone, and the notes say so.</p>
+      <p><b>Caveats.</b> Fills use the open price or a 5-minute close plus a little slippage. Real fills, especially in fast day-trading names, can be worse. A few weeks of results is mostly luck, so judge the rules after dozens of trades.</p>
+    </details>
+    <p class="fine" id="pp-asof"></p>
   </section>
 </main>
 
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="assets/app.js?v=40"></script>
+<script src="assets/app.js?v=52"></script>
 </body>
 </html>

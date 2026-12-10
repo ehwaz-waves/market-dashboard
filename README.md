@@ -23,6 +23,9 @@ This is information to help you decide, not financial advice.
 | `data/positions.json` | Tracked positions, their exit-plan settings and the put held for each |
 | `data/shorts/latest.json` | Positions page: P&L, exit plans, put value / IV / Greeks (per contract, estimated premium) |
 | `data/shorts/options.json` | Daily history of each put: price, IV, delta |
+| `data/insider/latest.json` | Insider tab: unusual insider buys/sells (30 days), per-company and per-sector trends, your shorts (SEC Form 4 via OpenInsider) |
+| `data/insider/weekly.json` | Market-wide insiders buying vs selling per week, one year |
+| `data/paper/state.json` | LLM paper trades tab: the virtual swing book and day-trading experiment (orders, positions, ideas being built, closed trades, day plan and trades, Claude's notes) |
 | `data/positions.private.json` | **Local only, gitignored.** Real option fills and contract counts; locally the pipeline also writes `data/shorts/latest.private.json` (gitignored), which the page prefers |
 
 Angular: copy `angular/market-data.service.ts` and `market-data.models.ts` into your app.
@@ -31,12 +34,15 @@ Angular: copy `angular/market-data.service.ts` and `market-data.models.ts` into 
 
 - `risk.yml`: weekdays 21:30 UTC (1:30pm PST / 2:30pm PDT)
 - `screen.yml`: weekdays 12:40 UTC (7:40am EST / 8:40am EDT)
+- `insider.yml`: weekdays 23:30 UTC (6:30pm EST / 7:30pm EDT)
+- `paper.yml`: weekdays 22:15 UTC (evening review: fills, stops, new ideas, day-trade replay, tomorrow's plan) and 11:30 UTC (pre-market check; it changes nothing if it starts after the 9:30 ET open)
 
-Either one can also be started by hand from the Actions tab ("Run workflow").
+Any of them can also be started by hand from the Actions tab ("Run workflow").
 
 Optional repository secrets (Settings → Secrets and variables → Actions):
 - `FRED_API_KEY`: a free key from fred.stlouisfed.org. Without it the pipeline uses FRED's public CSV.
 - `SEC_USER_AGENT`: e.g. `Your Name you@example.com`. The SEC asks automated clients to identify themselves.
+- `ANTHROPIC_API_KEY`: a Claude API key from console.anthropic.com, for the LLM paper trades (Claude Opus 5.5 reviews the ideas, two calls a weekday). Without it the rules trade alone.
 
 ## Run locally
 
@@ -45,6 +51,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pipeline risk --force      # QQQ risk (add --backfill 252 for a year of history)
 .venv/bin/python -m pipeline screen --force    # full-market screen (about 5 minutes)
 .venv/bin/python -m pipeline refresh           # re-apply data/manual.json (no network)
+.venv/bin/python -m pipeline paper --mode close   # paper trading, evening run (Claude needs Python 3.10+ and credentials)
 python3 -m http.server                         # then open http://localhost:8000
 ```
 

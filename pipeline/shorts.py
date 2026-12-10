@@ -1,15 +1,13 @@
 """Track the positions in data/positions.json: P&L since entry (hourly), price, volume,
-short interest, Stocktwits sentiment, Nasdaq news and Michael Burry's latest Substack posts.
+short interest and Stocktwits sentiment.
 
 Writes data/shorts/latest.json. P&L sign convention: positive = above water (profitable).
 For a short that means the price is below the entry price.
 """
 from __future__ import annotations
 
-import html
 import re
 import time
-from email.utils import parsedate_to_datetime
 
 import numpy as np
 import pandas as pd
@@ -23,26 +21,10 @@ OUT = common.DATA / "shorts" / "latest.json"
 # only ever get the unsized view (estimated premium, figures per 1 contract).
 PRIVATE_POS = common.DATA / "positions.private.json"
 PRIVATE_OUT = common.DATA / "shorts" / "latest.private.json"
-BURRY_FEED = "https://michaeljburry.substack.com/feed"
 
 
 def log(msg):
     print(f"[shorts] {msg}", flush=True)
-
-
-def _strip(s):
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
-
-
-def nasdaq_news(sym, limit=8):
-    j = common.http_get(f"https://api.nasdaq.com/api/news/topic/articlebysymbol?q={sym.lower()}|stocks&offset=0&limit={limit}",
-                        timeout=20).json()
-    out = []
-    for r in (j.get("data") or {}).get("rows") or []:
-        url = r.get("url") or ""
-        out.append({"title": _strip(r.get("title")), "date": r.get("created"), "publisher": r.get("publisher"),
-                    "url": url if url.startswith("http") else "https://www.nasdaq.com" + url})
-    return out
 
 
 def stocktwits(sym, pages=2):
@@ -126,29 +108,6 @@ def sentiment_series(msgs, syms, min_tagged=5):
                       "shown only on days with at least 2."}
 
 
-def burry_posts(positions, limit=12):
-    feed = common.http_get(BURRY_FEED, timeout=30).text
-    posts = []
-    for it in re.findall(r"<item>(.*?)</item>", feed, re.S)[:limit]:
-        def tag(t):
-            m = re.search(rf"<{t}>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</{t}>", it, re.S)
-            return m.group(1) if m else ""
-        title, desc = _strip(tag("title")), _strip(tag("description"))
-        body = _strip(tag("content:encoded"))
-        text = " ".join([title, desc, body])
-        mentions = [p["symbol"] for p in positions
-                    if re.search(rf"\b{re.escape(p['symbol'])}\b", text)
-                    or (p.get("name") and re.search(rf"\b{re.escape(p['name'])}\b", text, re.I))]
-        try:
-            date = parsedate_to_datetime(tag("pubDate")).date().isoformat()
-        except (TypeError, ValueError):
-            date = None
-        posts.append({"title": title, "date": date, "url": _strip(tag("link")),
-                      "snippet": (desc or body)[:300], "mentions": mentions,
-                      "paywalled": len(body) < 1500})
-    return posts
-
-
 FIFTHS = ["most bearish 20%", "20-40%", "middle 20%", "60-80%", "most benign 20%"]
 
 
@@ -165,7 +124,7 @@ def market_state():
             "avg60d": b["avg60d"], "up60d": b["up60d"], "since": blend.get("since")}
 
 
-def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date, market=None):
+def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, earn_date, market=None):
     """Rules for judging whether a short is still working.
 
     status: "exit signal" (any hard rule broken), "take profit" (closed at/below the take-profit target),
@@ -395,8 +354,6 @@ def exit_plan(p, entry, ed, cs, hs, ls, qqq, info, sent_daily, posts, earn_date,
     tgt = info.get("targetMeanPrice")
     if tgt:
         add("Analysts", "info", f"Average target ${tgt:.0f} ({(tgt / last - 1) * 100:+.0f}% vs price)")
-    mention = next((x for x in (posts or []) if p["symbol"] in x.get("mentions", [])), None)
-    add("Burry", "info", f"Mentioned in \"{mention['title']}\" ({mention['date']})" if mention else "Not mentioned in his recent posts")
     fails = sum(x["status"] == "fail" for x in checks)
     warns = sum(x["status"] == "warn" for x in checks)
     losing = last > entry
@@ -431,6 +388,20 @@ def options_total(legs):
             "contractsAssumed": any(not o["contracts"] for o in legs)}
 
 
+def closed_trades(items):
+    """Finished trades for the Closed trades log, newest exit first. Short gain = (entry - exit) / entry."""
+    out = []
+    for t in items:
+        e, x = t.get("entryPrice"), t.get("exitPrice")
+        gain = ((e - x) / e * 100 if t.get("side", "short") == "short" else (x / e - 1) * 100) if e and x else None
+        days = (pd.Timestamp(t["exitDate"]) - pd.Timestamp(t["entryDate"])).days if t.get("exitDate") and t.get("entryDate") else None
+        o = t.get("option") or None
+        out.append({**t, "pnlPct": common.rnd(gain, 2), "daysHeld": days,
+                    "result": "win" if gain is not None and gain > 0 else "loss" if gain is not None and gain < 0 else None,
+                    "option": o})
+    return sorted(out, key=lambda t: t.get("exitDate") or "", reverse=True)
+
+
 def run(st_pages=6):
     cfg = common.read_json(POS_FILE)
     positions = cfg["positions"]
@@ -454,11 +425,6 @@ def run(st_pages=6):
     except Exception as e:  # noqa: BLE001
         log(f"stocktwits history failed: {e}")
         sent = None
-    try:
-        posts = burry_posts(positions)
-    except Exception as e:  # noqa: BLE001
-        log(f"burry feed failed: {e}")
-        posts = []
     try:
         earn = sources.earnings_dates([s for s in syms if info.get(s, {}).get("quoteType") != "ETF"])
     except Exception as e:  # noqa: BLE001
@@ -515,14 +481,9 @@ def run(st_pages=6):
         except Exception as e:  # noqa: BLE001
             log(f"{s} stocktwits failed: {e}")
         try:
-            row["news"] = nasdaq_news(s)
-        except Exception as e:  # noqa: BLE001
-            log(f"{s} news failed: {e}")
-            row["news"] = []
-        try:
             row["exit"] = exit_plan(p, entry, ed, cs, hi_px[s].reindex(cs.index), lo_px[s].reindex(cs.index),
                                     c["QQQ"] if "QQQ" in c.columns else None, i,
-                                    (sent or {}).get("daily", {}).get(s), posts, earn.get(s), market)
+                                    (sent or {}).get("daily", {}).get(s), earn.get(s), market)
         except Exception as e:  # noqa: BLE001
             log(f"{s} exit plan failed: {type(e).__name__}: {e}")
         if p.get("option"):
@@ -566,7 +527,7 @@ def run(st_pages=6):
         "positions": rows,
         "options": puts_total,
         "sentiment": sent,
-        "burry": {"feed": BURRY_FEED, "posts": posts},
+        "closed": closed_trades(cfg.get("closed") or []),
     }
     common.write_json(OUT, out)
     if private_legs:
@@ -584,5 +545,4 @@ def run(st_pages=6):
         if o:
             log(f"        put {o['contract']}: paid {o['premium']} -> {o['value']} ({o['valueSource']})  {o['pnlPct']:+.1f}%  "
                 f"IV {o['iv']} (was {o['ivAtPurchase']})  delta {o['delta']}  theta/day {o['thetaPerDay']}  at stop {o['atStop']}")
-    log(f"  burry posts: {len(posts)}, mentioning positions: {[p['title'] for p in posts if p['mentions']]}")
     return out

@@ -46,11 +46,10 @@ select, input[type=search] { background: var(--panel); color: var(--text); borde
 .card.toggle:hover { border-color: #777; }
 .card.toggle:focus-visible { outline: 2px solid #60a5fa; outline-offset: 1px; }
 .card.toggle.off { opacity: .4; }
-.news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin-top: 12px; }
-.news-grid ul, .panel ul { margin: 0; padding-left: 16px; }
-.news-grid li, .panel li { margin: 0 0 6px; }
-.news-grid a, .panel a { color: var(--text); text-decoration: none; }
-.news-grid a:hover, .panel a:hover { color: var(--accent); }
+.panel ul { margin: 0; padding-left: 16px; }
+.panel li { margin: 0 0 6px; }
+.panel a { color: var(--text); text-decoration: none; }
+.panel a:hover { color: var(--accent); }
 .hist-legend { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 2px 4px 4px; }
 .hist-legend .tog { background: transparent; border: 1px solid var(--line); border-radius: 12px; color: var(--text); font: inherit; font-size: 11px; padding: 2px 8px; cursor: pointer; }
 .hist-legend .tog:hover { border-color: #666; }
@@ -127,20 +126,7 @@ td.note { text-align: left; white-space: normal; min-width: 280px; color: #c5cad
 @media (max-width: 600px) { .stamp { margin-left: 0; width: 100%; } .map { height: 70vh; } .risk-left, .risk-summary { min-width: 0; flex-basis: 100%; } }
 .muted { color: var(--muted); }
 .card .putline { margin-top: 4px; }
-/* Exit cards with a put: the put is the front, the stock exit plan the back; click to flip. */
-.flip { perspective: 1800px; align-self: start; cursor: pointer; }
-.flip-inner { position: relative; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2, .7, .2, 1), height .35s ease; }
-.flip.flipped .flip-inner { transform: rotateY(180deg); }
-.flip .face { position: absolute; top: 0; left: 0; right: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.flip .face.front { transform: rotateY(0deg); }
-.flip .face.back { transform: rotateY(180deg); }
-.flip:not(.flipped) .face.back, .flip.flipped .face.front { pointer-events: none; }
-.exit-card .face.front, .flip .face.front { background: linear-gradient(180deg, rgba(96,165,250,.07), rgba(96,165,250,0) 140px), var(--panel); }
 .exit-card .hdr-r { display: flex; align-items: center; gap: 6px; }
-.exit-card .sub { font-size: 12px; color: var(--muted); margin-top: -4px; }
-.flipbtn { background: transparent; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); font: inherit; font-size: 11px; padding: 1px 8px; cursor: pointer; }
-.flipbtn:hover, .flipbtn:focus-visible { color: var(--text); border-color: #666; }
-@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
 
 /* Readable exit plan: Spectral serif, larger type (explanation box + exit/put cards) */
 .explain { font-family: Spectral, Georgia, serif; font-size: 17px; line-height: 1.6; color: #c5cad3; max-width: 760px; margin: 2px 0 14px; }
@@ -151,15 +137,66 @@ td.note { text-align: left; white-space: normal; min-width: 280px; color: #c5cad
 .explain ul { margin: -4px 0 12px; padding-left: 22px; }
 .explain li { margin-bottom: 4px; }
 .explain b { color: var(--text); font-weight: 600; }
-.exit-card { font-family: Spectral, Georgia, serif; font-size: 16px; line-height: 1.45; padding: 14px 16px; gap: 10px; }
+.exit-card { font-family: Spectral, Georgia, serif; font-size: 16px; line-height: 1.45; padding: 16px 26px; gap: 12px; }
 .exit-card .hdr { font-size: 17px; }
 .exit-card .hdr b:first-child { font-size: 21px !important; }
 .exit-card .st { font-size: 13px; }
-.exit-card .flipbtn { font-size: 13px; padding: 2px 10px; }
 .exit-card ul.checks { font-size: 15px; gap: 6px; }
 .exit-card ul.checks li { grid-template-columns: 20px 190px 1fr; }
 .exit-card .lv, .exit-card .budget, .exit-card .thesis { font-size: 15px; }
 .exit-card .lv { gap: 4px 16px; }
-.exit-card .sub { font-size: 14px; }
 .exit-card .fine { font-size: 14px; max-width: none; }
 .exit-card .muted { font-size: 13px !important; }
+.checks-dd { border-top: 1px solid var(--line); padding-top: 8px; }
+.checks-dd summary { cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; list-style: none; }
+.checks-dd summary::-webkit-details-marker { display: none; }
+.checks-dd .dd-l { color: var(--text); font-weight: 600; }
+.checks-dd .dd-l::before { content: "▸ "; color: var(--muted); }
+.checks-dd[open] .dd-l::before { content: "▾ "; }
+.checks-dd .dd-r { display: flex; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.checks-dd .tally.warn { color: #f2c94c; }
+.checks-dd .tally.fail { color: #ff8a8d; }
+.checks-dd .tally.profit, .checks-dd .tally.armed { color: #a7f3c0; }
+.checks-dd summary:hover .dd-l { color: #fff; }
+.checks-dd[open] ul.checks { margin-top: 10px; }
+/* My shorts: P&L chart and Stocktwits trend side by side (stacked on narrow screens); chart bottoms line up. */
+.chart-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
+.pair-col { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.pair-hd { margin: 0 0 6px; }
+@media (max-width: 1000px) { .chart-pair { grid-template-columns: 1fr; } }
+.exit-card .hdr-put { margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--line); font-size: 15px; color: var(--muted); white-space: nowrap; }
+/* Insider tab */
+.pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 9px; text-transform: uppercase; letter-spacing: .03em; }
+.pill.buy { background: rgba(47,166,90,.2); color: #6fdc95; }
+.pill.sell { background: rgba(229,72,77,.2); color: #ff8a8d; }
+.sig { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 9px; margin: 1px 4px 1px 0; white-space: nowrap; }
+.sig.buy { background: rgba(47,166,90,.16); color: #a7f3c0; }
+.sig.sell { background: rgba(229,72,77,.16); color: #ffb3b5; }
+.sig.routine { background: rgba(255,255,255,.06); color: var(--muted); }
+tr.warnrow td { background: rgba(242,201,76,.07); }
+#tab-insider td.why { white-space: normal; min-width: 220px; max-width: 360px; }
+#tab-insider td.name { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+
+/* LLM paper trades */
+h3.sub { font-size: 13px; font-weight: 600; color: #c5cad3; margin: 16px 0 6px; }
+.pp-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin: 2px 0 6px; }
+.pp-note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid #a78bfa; border-radius: 8px; padding: 10px 16px; }
+.pp-note.rules { border-left-color: #555; }
+.pp-note .hd { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.pp-note .hd b { color: var(--text); }
+.pp-note .tx { font-family: Spectral, Georgia, serif; font-size: 16px; line-height: 1.55; color: #d7dbe2; }
+.pp-meta { font-size: 13px; color: #c5cad3; margin: 4px 0 8px; }
+.empty { color: var(--muted); padding: 22px 14px; text-align: center; font-size: 13px; background: var(--panel); border: 1px dashed var(--line); border-radius: 8px; }
+.chartbox .empty { border: 0; padding: 60px 14px; }
+.pill.neutral { background: #2a2f3a; color: #c5cad3; }
+tr.dim td { opacity: .55; }
+#tab-paper td.note { min-width: 220px; max-width: 380px; font-size: 12px; }
+#tab-paper td.name { max-width: 180px; }
+details.dd { margin-top: 8px; }
+details.dd summary { cursor: pointer; color: var(--muted); font-size: 12px; margin-bottom: 6px; width: fit-content; }
+details.dd summary:hover { color: var(--text); }
+
+/* Long tables: a fixed-height box you scroll inside (the header stays put), with a gutter on each side so the
+   mouse can sit outside the box and scroll the page on to the next section. */
+.table-wrap.scroll { max-height: min(58vh, 540px); overflow: auto; margin: 0 48px; overscroll-behavior: auto; }
+@media (max-width: 800px) { .table-wrap.scroll { margin: 0 14px; } }

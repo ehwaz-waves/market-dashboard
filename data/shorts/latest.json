@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-09T22:36:32Z",
+  "generatedAt": "2026-12-10T01:15:43Z",
   "asOf": "2026-12-09",
   "weighting": "equal weight",
   "portfolio": {
-    "pnlPct": 0.33,
+    "pnlPct": 0.36,
     "aboveWater": true,
     "series": [
       {
@@ -80,7 +80,7 @@
       },
       {
         "t": "2026-12-02T11:30",
-        "pnl": -0.209
+        "pnl": -0.21
       },
       {
         "t": "2026-12-02T12:30",
@@ -127,120 +127,120 @@
         "pnl": 0.526
       },
       {
-        "t": "2026-12-03T16:00",
-        "pnl": 0.526
-      },
-      {
         "t": "2026-12-04T09:30",
-        "pnl": 0.489
+        "pnl": 0.068
       },
       {
         "t": "2026-12-04T10:30",
-        "pnl": 0.538
+        "pnl": 0.197
       },
       {
         "t": "2026-12-04T11:30",
-        "pnl": 0.628
+        "pnl": 0.274
       },
       {
         "t": "2026-12-04T12:30",
-        "pnl": 1.002
+        "pnl": 0.599
       },
       {
         "t": "2026-12-04T13:30",
-        "pnl": 0.973
+        "pnl": 0.602
       },
       {
         "t": "2026-12-04T14:30",
-        "pnl": 1.367
+        "pnl": 0.889
       },
       {
         "t": "2026-12-04T15:30",
-        "pnl": 1.148
+        "pnl": 0.712
       },
       {
         "t": "2026-12-07T09:30",
-        "pnl": 0.955
+        "pnl": 0.32
       },
       {
         "t": "2026-12-07T10:30",
-        "pnl": 1.509
+        "pnl": 0.778
       },
       {
         "t": "2026-12-07T11:30",
-        "pnl": 1.563
+        "pnl": 0.829
       },
       {
         "t": "2026-12-07T12:30",
-        "pnl": 1.604
+        "pnl": 0.89
       },
       {
         "t": "2026-12-07T13:30",
-        "pnl": 1.771
+        "pnl": 1.035
       },
       {
         "t": "2026-12-07T14:30",
-        "pnl": 1.749
+        "pnl": 1.027
       },
       {
         "t": "2026-12-07T15:30",
-        "pnl": 1.589
+        "pnl": 0.893
       },
       {
         "t": "2026-12-08T09:30",
-        "pnl": 0.805
+        "pnl": 0.175
       },
       {
         "t": "2026-12-08T10:30",
-        "pnl": 1.081
+        "pnl": 0.406
       },
       {
         "t": "2026-12-08T11:30",
-        "pnl": 0.962
+        "pnl": 0.338
       },
       {
         "t": "2026-12-08T12:30",
-        "pnl": 0.972
+        "pnl": 0.382
       },
       {
         "t": "2026-12-08T13:30",
-        "pnl": 0.812
+        "pnl": 0.245
       },
       {
         "t": "2026-12-08T14:30",
-        "pnl": 0.692
+        "pnl": 0.142
       },
       {
         "t": "2026-12-08T15:30",
-        "pnl": 0.59
+        "pnl": 0.032
+      },
+      {
+        "t": "2026-12-08T16:00",
+        "pnl": 0.032
       },
       {
         "t": "2026-12-09T09:30",
-        "pnl": 0.714
+        "pnl": 0.755
       },
       {
         "t": "2026-12-09T10:30",
-        "pnl": 0.636
+        "pnl": 0.497
       },
       {
         "t": "2026-12-09T11:30",
-        "pnl": 0.656
+        "pnl": 0.498
       },
       {
         "t": "2026-12-09T12:30",
-        "pnl": 0.678
+        "pnl": 0.624
       },
       {
         "t": "2026-12-09T13:30",
-        "pnl": 1.193
+        "pnl": 0.979
       },
       {
         "t": "2026-12-09T14:30",
-        "pnl": 1.333
+        "pnl": 1.234
       },
       {
         "t": "2026-12-09T15:30",
-        "pnl": 0.316
+        "pnl": 0.359
       }
     ]
   },
@@ -710,7 +710,7 @@
       },
       {
         "t": "2026-12-09T15:30",
-        "pnl": 1.233
+        "pnl": 1.235
       }
     ],
     "WMT": [
@@ -1178,7 +1178,7 @@
       },
       {
         "t": "2026-12-09T15:30",
-        "pnl": -10.359
+        "pnl": -10.371
       }
     ],
     "MET": [
@@ -1415,122 +1415,38 @@
         "pnl": 2.259
       }
     ],
-    "QQQ": [
+    "PANW": [
       {
-        "t": "2026-12-03T16:00",
+        "t": "2026-12-08T16:00",
         "pnl": 0.0
       },
       {
-        "t": "2026-12-04T09:30",
-        "pnl": 2.526
-      },
-      {
-        "t": "2026-12-04T10:30",
-        "pnl": 2.042
-      },
-      {
-        "t": "2026-12-04T11:30",
-        "pnl": 2.124
-      },
-      {
-        "t": "2026-12-04T12:30",
-        "pnl": 2.422
-      },
-      {
-        "t": "2026-12-04T13:30",
-        "pnl": 2.23
-      },
-      {
-        "t": "2026-12-04T14:30",
-        "pnl": 2.865
-      },
-      {
-        "t": "2026-12-04T15:30",
-        "pnl": 2.62
-      },
-      {
-        "t": "2026-12-07T09:30",
-        "pnl": 3.81
-      },
-      {
-        "t": "2026-12-07T10:30",
-        "pnl": 4.386
-      },
-      {
-        "t": "2026-12-07T11:30",
-        "pnl": 4.405
-      },
-      {
-        "t": "2026-12-07T12:30",
-        "pnl": 4.282
-      },
-      {
-        "t": "2026-12-07T13:30",
-        "pnl": 4.417
-      },
-      {
-        "t": "2026-12-07T14:30",
-        "pnl": 4.329
-      },
-      {
-        "t": "2026-12-07T15:30",
-        "pnl": 4.178
-      },
-      {
-        "t": "2026-12-08T09:30",
-        "pnl": 3.78
-      },
-      {
-        "t": "2026-12-08T10:30",
-        "pnl": 4.051
-      },
-      {
-        "t": "2026-12-08T11:30",
-        "pnl": 3.742
-      },
-      {
-        "t": "2026-12-08T12:30",
-        "pnl": 3.541
-      },
-      {
-        "t": "2026-12-08T13:30",
-        "pnl": 3.405
-      },
-      {
-        "t": "2026-12-08T14:30",
-        "pnl": 3.301
-      },
-      {
-        "t": "2026-12-08T15:30",
-        "pnl": 3.347
-      },
-      {
         "t": "2026-12-09T09:30",
-        "pnl": 2.97
+        "pnl": 3.219
       },
       {
         "t": "2026-12-09T10:30",
-        "pnl": 2.928
+        "pnl": 2.096
       },
       {
         "t": "2026-12-09T11:30",
-        "pnl": 3.187
+        "pnl": 2.235
       },
       {
         "t": "2026-12-09T12:30",
-        "pnl": 3.107
+        "pnl": 2.781
       },
       {
         "t": "2026-12-09T13:30",
-        "pnl": 3.945
+        "pnl": 2.665
       },
       {
         "t": "2026-12-09T14:30",
-        "pnl": 4.249
+        "pnl": 3.657
       },
       {
         "t": "2026-12-09T15:30",
-        "pnl": 2.73
+        "pnl": 3.002
       }
     ]
   },
@@ -1542,9 +1458,9 @@
       "entryDate": "2026-11-27",
       "entryPrice": 358.19,
       "entryIsClose": false,
-      "price": 352.27,
-      "dayPct": -0.5,
-      "pnlPct": 1.65,
+      "price": 352.4,
+      "dayPct": -0.47,
+      "pnlPct": 1.62,
       "aboveWater": true,
       "volume": 30576722.0,
       "relVolume": 0.7,
@@ -1598,66 +1514,16 @@
         },
         {
           "date": "2026-12-09",
-          "close": 352.27,
-          "pnlPct": 1.65
+          "close": 352.4,
+          "pnlPct": 1.62
         }
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 9,
-        "bearish": 12,
-        "bullShare": 43.0
+        "bullish": 8,
+        "bearish": 10,
+        "bullShare": 44.0
       },
-      "news": [
-        {
-          "title": "Apple Rose Nearly 30% in 2026. Can It Repeat in 2027?",
-          "date": "Dec 9, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/apple-rose-nearly-30-2026-can-it-repeat-2027"
-        },
-        {
-          "title": "Warren Buffett Was a Stock Market Legend. 3 Ways His Lessons Have Improved My Own Investing.",
-          "date": "Dec 9, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/warren-buffett-was-stock-market-legend-3-ways-his-lessons-have-improved-my-own-investing"
-        },
-        {
-          "title": "MP Trades at a Premium to Industry: How to Play The Stock?",
-          "date": "Dec 9, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/mp-trades-premium-industry-how-play-stock"
-        },
-        {
-          "title": "31.4% of Berkshire's Portfolio Is Parked in 3 AI Stocks. Here's the One I'd Buy Today.",
-          "date": "Dec 9, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/314-berkshires-portfolio-parked-3-ai-stocks-heres-one-id-buy-today"
-        },
-        {
-          "title": "Preparing for 2027: 3 Top Stocks With the Most Durable Competitive Moats",
-          "date": "Dec 9, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/preparing-2027-3-top-stocks-most-durable-competitive-moats"
-        },
-        {
-          "title": "Zacks Value Investor Highlights: Berkshire Hathaway, and Apple",
-          "date": "Dec 8, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/zacks-value-investor-highlights-berkshire-hathaway-and-apple"
-        },
-        {
-          "title": "Prediction: 2 Stocks That Will Be Worth More Than Apple by the End of 2027",
-          "date": "Dec 8, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/prediction-2-stocks-will-be-worth-more-apple-end-2027"
-        },
-        {
-          "title": "22% of Berkshire Hathaway's Portfolio Is in 1 Unstoppable Stock. Here's What It Says About Warren Buffett.",
-          "date": "Dec 8, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/22-berkshire-hathaways-portfolio-1-unstoppable-stock-heres-what-it-says-about-warren"
-        }
-      ],
       "exit": {
         "status": "holding",
         "fails": 0,
@@ -1676,22 +1542,22 @@
           "target": 250.73,
           "trail": null,
           "ma20": 351.87,
-          "ma50": 345.47,
+          "ma50": 345.48,
           "ma200": 307.88,
           "high52": 358.54,
           "lowSinceEntry": 345.87,
-          "last": 352.27
+          "last": 352.4
         },
         "checks": [
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$101.54 above the $250.73 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
+            "detail": "$101.67 above the $250.73 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$11.95 below the $364.22 stop (1.6 normal days' moves)"
+            "detail": "$11.82 below the $364.22 stop (1.6 normal days' moves)"
           },
           {
             "name": "Loss budget",
@@ -1706,12 +1572,12 @@
           {
             "name": "New 52-week high",
             "status": "ok",
-            "detail": "1.8% below the 52-week high of $358.54 (2026-11-27)"
+            "detail": "1.7% below the 52-week high of $358.54 (2026-11-27)"
           },
           {
             "name": "Trend (50-day avg)",
             "status": "warn",
-            "detail": "Above a rising 50-day average ($345.47): uptrend intact"
+            "detail": "Above a rising 50-day average ($345.48): uptrend intact"
           },
           {
             "name": "Strength vs QQQ (20 days)",
@@ -1731,17 +1597,12 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "56% bullish (prior avg 57%)"
+            "detail": "55% bullish (prior avg 57%)"
           },
           {
             "name": "Analysts",
             "status": "info",
             "detail": "Average target $349 (-1% vs price)"
-          },
-          {
-            "name": "Burry",
-            "status": "info",
-            "detail": "Not mentioned in his recent posts"
           }
         ],
         "thesis": null,
@@ -2522,8 +2383,8 @@
           ],
           [
             "2026-12-09",
-            352.27,
-            345.47,
+            352.4,
+            345.48,
             307.88
           ]
         ]
@@ -2550,21 +2411,21 @@
         "pnlPct": 2.64,
         "pnlDollars": 55.0,
         "costDollars": 2080.0,
-        "iv": 0.2921,
+        "iv": 0.2925,
         "ivAtPurchase": 0.298,
         "realizedVol30d": 0.2494,
-        "delta": -0.271,
-        "gamma": 0.00304,
+        "delta": -0.27,
+        "gamma": 0.00303,
         "thetaPerDay": -3.13,
-        "vegaPerPoint": 123.07,
+        "vegaPerPoint": 123.03,
         "probItm": 38.2,
         "intrinsic": 0.0,
         "breakeven": 299.2,
-        "stock": 352.27,
-        "atStop": 18.33,
-        "atTarget": 68.51,
+        "stock": 352.4,
+        "atStop": 18.36,
+        "atTarget": 68.54,
         "afterGap": 10.52,
-        "halfPremiumAt": 407.11,
+        "halfPremiumAt": 407.3,
         "rate": 0.0424,
         "dividendYield": 0.003,
         "series": [
@@ -2619,25 +2480,25 @@
           [
             "2026-12-09",
             21.35,
-            352.27,
-            0.2921
+            352.4,
+            0.2925
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "ok",
-            "detail": "In profit +2.6%. If AAPL closes at the $364.22 stop, the put would be worth about $18.33 (-12% vs the $20.80 you paid, if IV is unchanged)"
+            "detail": "In profit +2.6%. If AAPL closes at the $364.22 stop, the put would be worth about $18.36 (-12% vs the $20.80 you paid, if IV is unchanged)"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $250.73 take-profit level, the put would be worth about $68.51 (+229% vs what you paid)"
+            "detail": "At the $250.73 take-profit level, the put would be worth about $68.54 (+230% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($10.40) if AAPL rises to about $407.11 (+15.6% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($10.40) if AAPL rises to about $407.30 (+15.6% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
@@ -2686,7 +2547,7 @@
       "fiftyTwoWeekHigh": 1123.67,
       "fiftyTwoWeekLow": 844.06,
       "targetMeanPrice": 1104.19,
-      "trailingPE": 52.1,
+      "trailingPE": 52.6,
       "daily": [
         {
           "date": "2026-11-27",
@@ -2736,60 +2597,10 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 5,
-        "bearish": 8,
-        "bullShare": 38.0
+        "bullish": 6,
+        "bearish": 9,
+        "bullShare": 40.0
       },
-      "news": [
-        {
-          "title": "Noteworthy Wednesday Option Activity: COST, VKTX, AVGO",
-          "date": "Dec 9, 2026",
-          "publisher": "BNK Invest",
-          "url": "https://www.nasdaq.com/articles/noteworthy-wednesday-option-activity-cost-vktx-avgo"
-        },
-        {
-          "title": "Is Costco Stock a Buy Ahead of Q1 Earnings?",
-          "date": "Dec 9, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/costco-stock-buy-ahead-q1-earnings"
-        },
-        {
-          "title": "How Investors Should Play Costco Stock Ahead of Q1 Earnings Report?",
-          "date": "Dec 9, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/how-investors-should-play-costco-stock-ahead-q1-earnings-report"
-        },
-        {
-          "title": "Vanguard ESG US Stock ETF Experiences Big Inflow",
-          "date": "Dec 8, 2026",
-          "publisher": "BNK Invest",
-          "url": "https://www.nasdaq.com/articles/vanguard-esg-us-stock-etf-experiences-big-inflow"
-        },
-        {
-          "title": "Prediction: Costco Will Beat the S&P 500 Again in 2027",
-          "date": "Dec 8, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/prediction-costco-will-beat-sp-500-again-2027"
-        },
-        {
-          "title": "The 2 Best Dividend Stocks to Buy Now and Hold Forever",
-          "date": "Dec 7, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/2-best-dividend-stocks-buy-now-and-hold-forever"
-        },
-        {
-          "title": "Costco's Q1 Comparable Sales Improve 11% as Demand Gains Strength",
-          "date": "Dec 7, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/costcos-q1-comparable-sales-improve-11-demand-gains-strength"
-        },
-        {
-          "title": "Best Buy Online Sales Gain Momentum as Marketplace Reach Expands",
-          "date": "Dec 7, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/best-buy-online-sales-gain-momentum-marketplace-reach-expands"
-        }
-      ],
       "exit": {
         "status": "under pressure",
         "fails": 0,
@@ -2863,17 +2674,12 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "ok",
-            "detail": "Bullishness fading: 57% vs 71% before"
+            "detail": "Bullishness fading: 33% vs 63% before"
           },
           {
             "name": "Analysts",
             "status": "info",
             "detail": "Average target $1104 (+2% vs price)"
-          },
-          {
-            "name": "Burry",
-            "status": "info",
-            "detail": "Not mentioned in his recent posts"
           }
         ],
         "thesis": null,
@@ -3687,14 +3493,14 @@
         "realizedVol30d": 0.205,
         "delta": -0.261,
         "gamma": 0.00117,
-        "thetaPerDay": -7.52,
-        "vegaPerPoint": 370.53,
+        "thetaPerDay": -7.53,
+        "vegaPerPoint": 370.49,
         "probItm": 35.2,
         "intrinsic": 0.0,
         "breakeven": 938.15,
         "stock": 1081.25,
         "atStop": 41.2,
-        "atTarget": 206.46,
+        "atTarget": 206.47,
         "afterGap": 35.12,
         "halfPremiumAt": 1203.41,
         "rate": 0.0424,
@@ -3758,7 +3564,7 @@
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $766.34 take-profit level, the put would be worth about $206.46 (+298% vs what you paid)"
+            "detail": "At the $766.34 take-profit level, the put would be worth about $206.47 (+298% vs what you paid)"
           },
           {
             "name": "Half-premium level",
@@ -3812,7 +3618,7 @@
       "fiftyTwoWeekHigh": 135.16,
       "fiftyTwoWeekLow": 102.15,
       "targetMeanPrice": 136.8,
-      "trailingPE": 45.7,
+      "trailingPE": 48.0,
       "daily": [
         {
           "date": "2026-11-27",
@@ -3863,59 +3669,9 @@
       "stocktwits": {
         "messages": 60,
         "bullish": 12,
-        "bearish": 1,
-        "bullShare": 92.0
+        "bearish": 2,
+        "bullShare": 86.0
       },
-      "news": [
-        {
-          "title": "Could Plug Power (PLUG) Make Investors Richer? Here's How It Could Deliver a 10X Return.",
-          "date": "Dec 9, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/could-plug-power-plug-make-investors-richer-heres-how-it-could-deliver-10x-return"
-        },
-        {
-          "title": "JSAIY or WMT: Which Is the Better Value Stock Right Now?",
-          "date": "Dec 9, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/jsaiy-or-wmt-which-better-value-stock-right-now"
-        },
-        {
-          "title": "Home Depot vs. Walmart: Which Stock Is a Better Buy for 2027?",
-          "date": "Dec 8, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/home-depot-vs-walmart-which-stock-better-buy-2027"
-        },
-        {
-          "title": "Amazon.com vs. Walmart: What Revenue Trends Tell Investors About These Retail Giants",
-          "date": "Dec 8, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/amazoncom-vs-walmart-what-revenue-trends-tell-investors-about-these-retail-giants"
-        },
-        {
-          "title": "Noteworthy ETF Inflows: IWD, AAPL, MSFT, WMT",
-          "date": "Dec 8, 2026",
-          "publisher": "BNK Invest",
-          "url": "https://www.nasdaq.com/articles/noteworthy-etf-inflows-iwd-aapl-msft-wmt"
-        },
-        {
-          "title": "Can Target Gain Early Ground in the Rise of Agentic Commerce?",
-          "date": "Dec 8, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/can-target-gain-early-ground-rise-agentic-commerce"
-        },
-        {
-          "title": "Amazon Rises 10.6% Year to Date: Should You Hold the Stock Now?",
-          "date": "Dec 8, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/amazon-rises-106-year-date-should-you-hold-stock-now"
-        },
-        {
-          "title": "Why Walmart (WMT) is a Top Growth Stock for the Long-Term",
-          "date": "Dec 8, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/why-walmart-wmt-top-growth-stock-long-term"
-        }
-      ],
       "exit": {
         "status": "under pressure",
         "fails": 0,
@@ -3995,11 +3751,6 @@
             "name": "Analysts",
             "status": "info",
             "detail": "Average target $137 (+8% vs price)"
-          },
-          {
-            "name": "Burry",
-            "status": "info",
-            "detail": "Not mentioned in his recent posts"
           }
         ],
         "thesis": null,
@@ -4809,52 +4560,52 @@
         "pnlDollars": 209.0,
         "costDollars": 776.0,
         "iv": 0.2899,
-        "ivAtPurchase": 0.2857,
+        "ivAtPurchase": 0.2856,
         "realizedVol30d": 0.2361,
         "delta": -0.325,
         "gamma": 0.00926,
         "thetaPerDay": -1.19,
-        "vegaPerPoint": 47.81,
+        "vegaPerPoint": 47.8,
         "probItm": 44.5,
         "intrinsic": 0.0,
         "breakeven": 112.24,
         "stock": 126.22,
         "atStop": 7.87,
-        "atTarget": 27.06,
+        "atTarget": 27.07,
         "afterGap": 6.55,
         "halfPremiumAt": 153.03,
         "rate": 0.0424,
-        "dividendYield": 0.0076,
+        "dividendYield": 0.0077,
         "series": [
           [
             "2026-11-27",
             7.76,
             133.13,
-            0.2857
+            0.2856
           ],
           [
             "2026-11-30",
             8.35,
             130.03,
-            0.2808
+            0.2807
           ],
           [
             "2026-12-01",
             8.86,
             127.35,
-            0.2748
+            0.2747
           ],
           [
             "2026-12-02",
             9.06,
             126.64,
-            0.2746
+            0.2745
           ],
           [
             "2026-12-03",
             9.4,
             126.04,
-            0.2779
+            0.2778
           ],
           [
             "2026-12-04",
@@ -4890,7 +4641,7 @@
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $92.44 take-profit level, the put would be worth about $27.06 (+249% vs what you paid)"
+            "detail": "At the $92.44 take-profit level, the put would be worth about $27.07 (+249% vs what you paid)"
           },
           {
             "name": "Half-premium level",
@@ -4932,9 +4683,9 @@
       "entryDate": "2026-11-27",
       "entryPrice": 170.77,
       "entryIsClose": false,
-      "price": 188.41,
-      "dayPct": 2.16,
-      "pnlPct": -10.33,
+      "price": 188.48,
+      "dayPct": 2.2,
+      "pnlPct": -10.37,
       "aboveWater": false,
       "volume": 17004483.0,
       "relVolume": 0.74,
@@ -4944,7 +4695,7 @@
       "fiftyTwoWeekHigh": 212.94,
       "fiftyTwoWeekLow": 106.37,
       "targetMeanPrice": 223.06,
-      "trailingPE": 126.4,
+      "trailingPE": 124.0,
       "daily": [
         {
           "date": "2026-11-27",
@@ -4988,8 +4739,8 @@
         },
         {
           "date": "2026-12-09",
-          "close": 188.41,
-          "pnlPct": -10.33
+          "close": 188.48,
+          "pnlPct": -10.37
         }
       ],
       "stocktwits": {
@@ -4998,61 +4749,11 @@
         "bearish": 4,
         "bullShare": 84.0
       },
-      "news": [
-        {
-          "title": "Noteworthy Wednesday Option Activity: AI, PLTR, AMZN",
-          "date": "Dec 9, 2026",
-          "publisher": "BNK Invest",
-          "url": "https://www.nasdaq.com/articles/noteworthy-wednesday-option-activity-ai-pltr-amzn"
-        },
-        {
-          "title": "Stock Indexes Rebound as Software and Cybersecurity Stocks Rally",
-          "date": "Dec 9, 2026",
-          "publisher": "Barchart",
-          "url": "https://www.nasdaq.com/articles/stock-indexes-rebound-software-and-cybersecurity-stocks-rally"
-        },
-        {
-          "title": "Palantir Technologies Moves Up In Analyst Rankings, Passing Oracle",
-          "date": "Dec 9, 2026",
-          "publisher": "BNK Invest",
-          "url": "https://www.nasdaq.com/articles/palantir-technologies-moves-analyst-rankings-passing-oracle"
-        },
-        {
-          "title": "S&P 500 Analyst Moves: PLTR",
-          "date": "Dec 9, 2026",
-          "publisher": "BNK Invest",
-          "url": "https://www.nasdaq.com/articles/sp-500-analyst-moves-pltr"
-        },
-        {
-          "title": "Anthropic Will Join the Nasdaq-100 on Dec. 21. History Says This Is What Happens to Stocks Before Index Inclusion.",
-          "date": "Dec 9, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/anthropic-will-join-nasdaq-100-dec-21-history-says-what-happens-stocks-index-inclusion"
-        },
-        {
-          "title": "Why Palantir Technologies Inc. (PLTR) is a Top Momentum Stock for the Long-Term",
-          "date": "Dec 9, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/why-palantir-technologies-inc-pltr-top-momentum-stock-long-term"
-        },
-        {
-          "title": "If You Only Buy 1 AI Stock Before 2027, Make It This One",
-          "date": "Dec 9, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/if-you-only-buy-1-ai-stock-2027-make-it-one"
-        },
-        {
-          "title": "Stocks Edge Higher as Nvidia Stabilizes",
-          "date": "Dec 8, 2026",
-          "publisher": "Barchart",
-          "url": "https://www.nasdaq.com/articles/stocks-edge-higher-nvidia-stabilizes"
-        }
-      ],
       "exit": {
         "status": "under pressure",
         "fails": 0,
         "warns": 5,
-        "lossBudgetUsedPct": 88.4,
+        "lossBudgetUsedPct": 88.8,
         "stop": 190.72,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 9.36,
@@ -5070,23 +4771,23 @@
           "ma200": 156.4,
           "high52": 209.05,
           "lowSinceEntry": 168.39,
-          "last": 188.41
+          "last": 188.48
         },
         "checks": [
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$124.41 above the $64.00 target (+62.5% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
+            "detail": "$124.48 above the $64.00 target (+62.5% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
             "status": "warn",
-            "detail": "Only $2.31 below the $190.72 stop, less than one normal day's move ($9.36)"
+            "detail": "Only $2.24 below the $190.72 stop, less than one normal day's move ($9.36)"
           },
           {
             "name": "Loss budget",
             "status": "warn",
-            "detail": "Down 10.3% of a 11.7% maximum: 88% of the loss budget used"
+            "detail": "Down 10.4% of a 11.7% maximum: 89% of the loss budget used"
           },
           {
             "name": "Recent move against you",
@@ -5096,7 +4797,7 @@
           {
             "name": "New 52-week high",
             "status": "ok",
-            "detail": "11.0% below the 52-week high of $209.05 (2026-10-09)"
+            "detail": "10.9% below the 52-week high of $209.05 (2026-10-09)"
           },
           {
             "name": "Trend (50-day avg)",
@@ -5127,11 +4828,6 @@
             "name": "Analysts",
             "status": "info",
             "detail": "Average target $223 (+18% vs price)"
-          },
-          {
-            "name": "Burry",
-            "status": "info",
-            "detail": "Not mentioned in his recent posts"
           }
         ],
         "thesis": "PLTR is too expensive at 127× earnings, and the AI trade is cooling; I'm wrong if it breaks to new highs or growth re-accelerates.",
@@ -5912,7 +5608,7 @@
           ],
           [
             "2026-12-09",
-            188.41,
+            188.48,
             181.43,
             156.4
           ]
@@ -5940,21 +5636,21 @@
         "pnlPct": -20.57,
         "pnlDollars": -593.0,
         "costDollars": 2883.0,
-        "iv": 0.575,
+        "iv": 0.5754,
         "ivAtPurchase": 0.5944,
-        "realizedVol30d": 0.6696,
+        "realizedVol30d": 0.6697,
         "delta": -0.241,
         "gamma": 0.00272,
         "thetaPerDay": -3.58,
-        "vegaPerPoint": 62.06,
+        "vegaPerPoint": 62.05,
         "probItm": 46.2,
         "intrinsic": 0.0,
         "breakeven": 126.17,
-        "stock": 188.41,
-        "atStop": 22.35,
+        "stock": 188.48,
+        "atStop": 22.37,
         "atTarget": 86.03,
-        "afterGap": 12.94,
-        "halfPremiumAt": 233.22,
+        "afterGap": 12.95,
+        "halfPremiumAt": 233.32,
         "rate": 0.0424,
         "dividendYield": 0.0,
         "series": [
@@ -5997,15 +5693,15 @@
           [
             "2026-12-09",
             22.9,
-            188.41,
-            0.575
+            188.48,
+            0.5754
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "warn",
-            "detail": "Down 20.6%; at the $190.72 stop the put would be worth about $22.35 (-22%): 92% of that loss already taken"
+            "detail": "Down 20.6%; at the $190.72 stop the put would be worth about $22.37 (-22%): 92% of that loss already taken"
           },
           {
             "name": "At your take-profit",
@@ -6015,12 +5711,12 @@
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($14.41) if PLTR rises to about $233.22 (+23.8% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($14.41) if PLTR rises to about $233.32 (+23.8% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $28.83 premium, even if PLTR gaps up overnight. A +29% one-day jump from here would cut it to about $12.94."
+            "detail": "The $28.83 premium, even if PLTR gaps up overnight. A +29% one-day jump from here would cut it to about $12.95."
           },
           {
             "name": "Time decay",
@@ -6040,7 +5736,7 @@
           {
             "name": "Exposure",
             "status": "info",
-            "detail": "Delta -0.24: moves like being short about 24 shares of PLTR right now. Profitable at expiry below $126.17 (-33.0% from here); the market prices a 46% chance it finishes in the money"
+            "detail": "Delta -0.24: moves like being short about 24 shares of PLTR right now. Profitable at expiry below $126.17 (-33.1% from here); the market prices a 46% chance it finishes in the money"
           }
         ]
       }
@@ -6052,9 +5748,9 @@
       "entryDate": "2026-11-27",
       "entryPrice": 101.35,
       "entryIsClose": false,
-      "price": 99.05,
-      "dayPct": -0.51,
-      "pnlPct": 2.27,
+      "price": 99.06,
+      "dayPct": -0.5,
+      "pnlPct": 2.26,
       "aboveWater": true,
       "volume": 3710464.0,
       "relVolume": 1.14,
@@ -6064,7 +5760,7 @@
       "fiftyTwoWeekHigh": 106.72,
       "fiftyTwoWeekLow": 67.33,
       "targetMeanPrice": 111.71,
-      "trailingPE": 12.9,
+      "trailingPE": 12.8,
       "daily": [
         {
           "date": "2026-11-27",
@@ -6108,8 +5804,8 @@
         },
         {
           "date": "2026-12-09",
-          "close": 99.05,
-          "pnlPct": 2.27
+          "close": 99.06,
+          "pnlPct": 2.26
         }
       ],
       "stocktwits": {
@@ -6118,56 +5814,6 @@
         "bearish": 3,
         "bullShare": 77.0
       },
-      "news": [
-        {
-          "title": "Can VOYA's Retirement Growth Offset Operating Margin Pressure?",
-          "date": "Dec 7, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/can-voyas-retirement-growth-offset-operating-margin-pressure"
-        },
-        {
-          "title": "'Big Short' Investor Michael Burry Just Closed His Bet Against the Nasdaq. Here's What Investors Should Do Now",
-          "date": "Nov 25, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/big-short-investor-michael-burry-just-closed-his-bet-against-nasdaq-heres-what-investors"
-        },
-        {
-          "title": "Goldman Sachs Initiates Coverage of MetLife at Buy",
-          "date": "Nov 23, 2026",
-          "publisher": "Fintel",
-          "url": "https://www.nasdaq.com/articles/goldman-sachs-initiates-coverage-metlife-buy"
-        },
-        {
-          "title": "Top Stock Reports for NVIDIA, Cisco & BHP",
-          "date": "Nov 23, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/top-stock-reports-nvidia-cisco-bhp"
-        },
-        {
-          "title": "MetLife's Preferred Stock, Series E Crosses Above 7% Yield Territory",
-          "date": "Nov 20, 2026",
-          "publisher": "BNK Invest",
-          "url": "https://www.nasdaq.com/articles/metlifes-preferred-stock-series-e-crosses-above-7-yield-territory"
-        },
-        {
-          "title": "MetLife Says Growth Plan Is Ahead of Schedule as Retirement Demand Rises",
-          "date": "Nov 19, 2026",
-          "publisher": "MarketBeat",
-          "url": "https://www.nasdaq.com/articles/metlife-says-growth-plan-ahead-schedule-retirement-demand-rises"
-        },
-        {
-          "title": "Can MetLife's $370M Real Estate Debt Fund Support Fee Growth?",
-          "date": "Nov 19, 2026",
-          "publisher": "Zacks",
-          "url": "https://www.nasdaq.com/articles/can-metlifes-370m-real-estate-debt-fund-support-fee-growth"
-        },
-        {
-          "title": "MetLife, Inc. Declares Fourth Quarter 2026 Preferred Stock Dividends",
-          "date": "Nov 17, 2026",
-          "publisher": "Fintel",
-          "url": "https://www.nasdaq.com/articles/metlife-inc-declares-fourth-quarter-2026-preferred-stock-dividends"
-        }
-      ],
       "exit": {
         "status": "holding",
         "fails": 0,
@@ -6190,7 +5836,7 @@
           "ma200": 87.93,
           "high52": 102.96,
           "lowSinceEntry": 98.98,
-          "last": 99.05
+          "last": 99.06
         },
         "checks": [
           {
@@ -6201,7 +5847,7 @@
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$6.04 below the $105.09 stop (2.4 normal days' moves)"
+            "detail": "$6.03 below the $105.09 stop (2.4 normal days' moves)"
           },
           {
             "name": "Loss budget",
@@ -6211,7 +5857,7 @@
           {
             "name": "Recent move against you",
             "status": "ok",
-            "detail": "Down -1.9% over 5 days"
+            "detail": "Down -1.8% over 5 days"
           },
           {
             "name": "New 52-week high",
@@ -6242,11 +5888,6 @@
             "name": "Analysts",
             "status": "info",
             "detail": "Average target $112 (+13% vs price)"
-          },
-          {
-            "name": "Burry",
-            "status": "info",
-            "detail": "Not mentioned in his recent posts"
           }
         ],
         "thesis": null,
@@ -7027,7 +6668,7 @@
           ],
           [
             "2026-12-09",
-            99.05,
+            99.06,
             99.42,
             87.93
           ]
@@ -7055,7 +6696,7 @@
         "pnlPct": -8.64,
         "pnlDollars": -44.0,
         "costDollars": 509.0,
-        "iv": 0.2858,
+        "iv": 0.2859,
         "ivAtPurchase": 0.3105,
         "realizedVol30d": 0.2327,
         "delta": -0.227,
@@ -7065,11 +6706,11 @@
         "probItm": 33.5,
         "intrinsic": 0.0,
         "breakeven": 79.91,
-        "stock": 99.05,
+        "stock": 99.06,
         "atStop": 3.45,
-        "atTarget": 16.2,
+        "atTarget": 16.21,
         "afterGap": 2.84,
-        "halfPremiumAt": 111.06,
+        "halfPremiumAt": 111.07,
         "rate": 0.0424,
         "dividendYield": 0.0233,
         "series": [
@@ -7100,8 +6741,8 @@
           [
             "2026-12-09",
             4.65,
-            99.05,
-            0.2858
+            99.06,
+            0.2859
           ]
         ],
         "checks": [
@@ -7113,12 +6754,12 @@
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $70.94 take-profit level, the put would be worth about $16.20 (+218% vs what you paid)"
+            "detail": "At the $70.94 take-profit level, the put would be worth about $16.21 (+218% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($2.54) if MET rises to about $111.06 (+12.1% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($2.54) if MET rises to about $111.07 (+12.1% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
@@ -7149,1079 +6790,996 @@
       }
     },
     {
-      "symbol": "QQQ",
-      "name": "Invesco QQQ Trust",
+      "symbol": "PANW",
+      "name": "Palo Alto Networks, Inc.",
       "side": "short",
-      "entryDate": "2026-12-03",
-      "entryPrice": 672.16,
-      "entryIsClose": true,
-      "price": 653.69,
-      "dayPct": 0.61,
-      "pnlPct": 2.75,
+      "entryDate": "2026-12-08",
+      "entryPrice": 470.0,
+      "entryIsClose": false,
+      "price": 455.89,
+      "dayPct": -3.23,
+      "pnlPct": 3.0,
       "aboveWater": true,
-      "volume": 43752978.0,
-      "relVolume": 0.91,
-      "shortPctFloat": null,
-      "daysToCover": null,
-      "shortInterestDate": null,
-      "fiftyTwoWeekHigh": 762.86,
-      "fiftyTwoWeekLow": 555.6,
-      "targetMeanPrice": null,
-      "trailingPE": 24.6,
+      "volume": 7800361.0,
+      "relVolume": 1.08,
+      "shortPctFloat": 2.46,
+      "daysToCover": 3.27,
+      "shortInterestDate": "2026-11-13",
+      "fiftyTwoWeekHigh": 481.24,
+      "fiftyTwoWeekLow": 139.57,
+      "targetMeanPrice": 418.88,
+      "trailingPE": 772.7,
       "daily": [
         {
-          "date": "2026-12-03",
-          "close": 672.16,
-          "pnlPct": -0.0
-        },
-        {
-          "date": "2026-12-04",
-          "close": 654.41,
-          "pnlPct": 2.64
-        },
-        {
-          "date": "2026-12-07",
-          "close": 644.16,
-          "pnlPct": 4.17
-        },
-        {
           "date": "2026-12-08",
-          "close": 649.73,
-          "pnlPct": 3.34
+          "close": 471.11,
+          "pnlPct": -0.24
         },
         {
           "date": "2026-12-09",
-          "close": 653.69,
-          "pnlPct": 2.75
+          "close": 455.89,
+          "pnlPct": 3.0
         }
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 17,
-        "bearish": 7,
-        "bullShare": 71.0
+        "bullish": 6,
+        "bearish": 21,
+        "bullShare": 22.0
       },
-      "news": [
-        {
-          "title": "Stocks Slip on Unanimous Fed Rate Hike",
-          "date": "Dec 9, 2026",
-          "publisher": "Barchart",
-          "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
-        },
-        {
-          "title": "Star Holdings prepays and terminates margin loan facility",
-          "date": "Dec 9, 2026",
-          "publisher": "Fintel",
-          "url": "https://www.nasdaq.com/articles/star-holdings-prepays-and-terminates-margin-loan-facility"
-        },
-        {
-          "title": "Sentage Holdings Inc. Announces Unaudited Financial Results for the First Six Months of Fiscal Year 2026",
-          "date": "Dec 9, 2026",
-          "publisher": "Fintel",
-          "url": "https://www.nasdaq.com/articles/sentage-holdings-inc-announces-unaudited-financial-results-first-six-months-fiscal-year"
-        },
-        {
-          "title": "Yatra Online, Inc. Reports Results of Annual General Meeting",
-          "date": "Dec 9, 2026",
-          "publisher": "Fintel",
-          "url": "https://www.nasdaq.com/articles/yatra-online-inc-reports-results-annual-general-meeting"
-        },
-        {
-          "title": "Casey's (CASY) Q2 2027 Earnings Call Transcript",
-          "date": "Dec 9, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/caseys-casy-q2-2027-earnings-call-transcript"
-        },
-        {
-          "title": "Interactive Brokers Group vs. Upstart: Which Stock Is a Better Buy?",
-          "date": "Dec 9, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/interactive-brokers-group-vs-upstart-which-stock-better-buy"
-        },
-        {
-          "title": "Stock Market Today, Dec. 9: Rivian Automotive Falls After Autonomy Day Showcases Hands-Free Driving",
-          "date": "Dec 9, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/stock-market-today-dec-9-rivian-automotive-falls-after-autonomy-day-showcases-hands-free"
-        },
-        {
-          "title": "Stock Market Today, Dec. 9: Chewy Stock Surges 28% as Earnings Beat and $1.25 Billion Buyback Ignite a Rally",
-          "date": "Dec 9, 2026",
-          "publisher": "The Motley Fool",
-          "url": "https://www.nasdaq.com/articles/stock-market-today-dec-9-chewy-stock-surges-28-earnings-beat-and-125-billion-buyback"
-        }
-      ],
       "exit": {
-        "status": "holding",
+        "status": "under pressure",
         "fails": 0,
-        "warns": 1,
+        "warns": 3,
         "lossBudgetUsedPct": 0.0,
-        "stop": 694.62,
+        "stop": 525.64,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
-        "atr": 20.49,
-        "atrPct": 3.13,
-        "targetSource": "3x the normal daily move at entry ($21.02) below the entry price",
+        "atr": 27.9,
+        "atrPct": 6.12,
+        "targetSource": "30% below your entry",
         "trailAtr": 2.5,
         "targetHit": null,
         "levels": {
-          "entry": 672.16,
-          "stop": 694.62,
-          "target": 609.09,
+          "entry": 470.0,
+          "stop": 525.64,
+          "target": 329.0,
           "trail": null,
-          "ma20": 656.64,
-          "ma50": 692.87,
-          "ma200": 685.01,
-          "high52": 759.66,
-          "lowSinceEntry": 644.16,
-          "last": 653.69
+          "ma20": 379.79,
+          "ma50": 375.38,
+          "ma200": 296.68,
+          "high52": 471.11,
+          "lowSinceEntry": 455.89,
+          "last": 455.89
         },
         "checks": [
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$44.60 above the $609.09 target (+9.4% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
+            "detail": "$126.89 above the $329.00 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$40.93 below the $694.62 stop (2.0 normal days' moves)"
+            "detail": "$69.75 below the $525.64 stop (2.5 normal days' moves)"
           },
           {
             "name": "Loss budget",
             "status": "ok",
-            "detail": "In profit; stopping out at $694.62 would cost 3.3% from entry"
+            "detail": "In profit; stopping out at $525.64 would cost 11.8% from entry"
           },
           {
             "name": "Recent move against you",
-            "status": "ok",
-            "detail": "Down -1.9% over 5 days"
+            "status": "warn",
+            "detail": "-3.2% on the last day and +12.7% over 5 days (a normal day is about 6.1%): strong buying pressure"
           },
           {
             "name": "New 52-week high",
             "status": "ok",
-            "detail": "16.2% below the 52-week high of $759.66 (2026-10-06)"
+            "detail": "3.3% below the 52-week high of $471.11 (2026-12-08)"
           },
           {
             "name": "Trend (50-day avg)",
-            "status": "ok",
-            "detail": "Below a falling 50-day average ($692.87): downtrend intact"
+            "status": "warn",
+            "detail": "Above a rising 50-day average ($375.38): uptrend intact"
+          },
+          {
+            "name": "Strength vs QQQ (20 days)",
+            "status": "warn",
+            "detail": "Beating QQQ by +44.2%: buyers still favor it"
           },
           {
             "name": "Earnings",
             "status": "info",
-            "detail": "ETF: no earnings date of its own, but its largest holdings' reports still move it"
+            "detail": "Next report 2027-02-16"
           },
           {
-            "name": "Crowd (Stocktwits)",
+            "name": "Short-squeeze fuel",
+            "status": "ok",
+            "detail": "Low: 2.5% of float sold short, 3.3 days to cover"
+          },
+          {
+            "name": "Analysts",
             "status": "info",
-            "detail": "59% bullish (prior avg 44%)"
-          },
-          {
-            "name": "Market washout zone",
-            "status": "warn",
-            "detail": "Risk composite -0.24 is in its most bearish 20% of days (-0.61 to +0.05). Since 2023, readings this low were followed by QQQ averaging +15.6% over the next 60 trading days (up 97% of the time), driven by a few sharp rebounds: protect gains rather than count on more downside"
-          },
-          {
-            "name": "Burry",
-            "status": "info",
-            "detail": "Not mentioned in his recent posts"
+            "detail": "Average target $419 (-8% vs price)"
           }
         ],
         "thesis": null,
         "chart": [
           [
             "2026-06-05",
-            703.55,
-            666.38,
-            619.52
+            272.05,
+            203.86,
+            192.13
           ],
           [
             "2026-06-08",
-            714.54,
-            669.22,
-            620.28
+            266.33,
+            206.06,
+            192.54
           ],
           [
             "2026-06-09",
-            706.32,
-            672.12,
-            621.02
+            260.52,
+            208.33,
+            192.93
           ],
           [
             "2026-06-10",
-            692.21,
-            674.82,
-            621.63
+            263.22,
+            210.51,
+            193.31
           ],
           [
             "2026-06-11",
-            715.59,
-            677.62,
-            622.38
+            279.53,
+            212.9,
+            193.79
           ],
           [
             "2026-06-12",
-            719.8,
-            680.35,
-            623.13
+            279.62,
+            215.27,
+            194.26
           ],
           [
             "2026-06-15",
-            742.41,
-            683.52,
-            623.99
+            284.54,
+            217.7,
+            194.75
           ],
           [
             "2026-06-16",
-            728.3,
-            686.34,
-            624.76
+            279.9,
+            220.06,
+            195.19
           ],
           [
             "2026-06-17",
-            720.97,
-            689.02,
-            625.53
+            282.13,
+            222.3,
+            195.65
           ],
           [
             "2026-06-18",
-            739.04,
-            691.7,
-            626.42
+            287.78,
+            224.58,
+            196.14
           ],
           [
             "2026-06-22",
-            737.18,
-            694.27,
-            627.27
+            286.4,
+            226.97,
+            196.61
           ],
           [
             "2026-06-23",
-            712.91,
-            696.33,
-            627.97
+            290.92,
+            229.68,
+            197.1
           ],
           [
             "2026-06-24",
-            709.88,
-            698.21,
-            628.66
+            285.26,
+            232.13,
+            197.56
           ],
           [
             "2026-06-25",
-            715.63,
-            699.97,
-            629.36
+            293.09,
+            234.76,
+            198.04
           ],
           [
             "2026-06-26",
-            705.78,
-            701.37,
-            630.0
+            304.2,
+            237.56,
+            198.57
           ],
           [
             "2026-06-29",
-            723.33,
-            703.05,
-            630.73
+            332.0,
+            240.86,
+            199.24
           ],
           [
             "2026-06-30",
-            735.63,
-            704.82,
-            631.51
+            341.02,
+            244.33,
+            199.96
           ],
           [
             "2026-07-01",
-            724.42,
-            706.4,
-            632.21
+            352.04,
+            247.98,
+            200.74
           ],
           [
             "2026-07-02",
-            711.86,
-            707.78,
-            632.83
+            348.06,
+            251.44,
+            201.47
           ],
           [
             "2026-07-06",
-            722.07,
-            709.14,
-            633.5
+            357.53,
+            254.97,
+            202.25
           ],
           [
             "2026-07-07",
-            708.69,
-            710.32,
-            634.12
+            337.04,
+            258.24,
+            202.92
           ],
           [
             "2026-07-08",
-            710.7,
-            711.28,
-            634.71
+            320.59,
+            261.08,
+            203.49
           ],
           [
             "2026-07-09",
-            722.53,
-            712.48,
-            635.34
+            338.31,
+            264.19,
+            204.15
           ],
           [
             "2026-07-10",
-            724.75,
-            713.85,
-            635.97
+            325.91,
+            267.09,
+            204.73
           ],
           [
             "2026-07-13",
-            711.0,
-            714.86,
-            636.55
+            330.3,
+            270.07,
+            205.37
           ],
           [
             "2026-07-14",
-            718.94,
-            715.92,
-            637.18
+            352.89,
+            273.54,
+            206.13
           ],
           [
             "2026-07-15",
-            716.99,
-            716.8,
-            637.81
+            354.02,
+            277.0,
+            206.89
           ],
           [
             "2026-07-16",
-            705.21,
-            717.48,
-            638.37
+            353.99,
+            280.38,
+            207.65
           ],
           [
             "2026-07-17",
-            694.61,
-            717.77,
-            638.86
+            358.68,
+            283.88,
+            208.42
           ],
           [
             "2026-07-20",
-            695.34,
-            717.79,
-            639.35
+            348.66,
+            287.18,
+            209.15
           ],
           [
             "2026-07-21",
-            708.23,
-            718.08,
-            639.89
+            342.15,
+            290.09,
+            209.82
           ],
           [
             "2026-07-22",
-            704.62,
-            717.98,
-            640.4
+            335.28,
+            292.64,
+            210.45
           ],
           [
             "2026-07-23",
-            691.24,
-            717.57,
-            640.85
+            325.63,
+            294.88,
+            211.05
           ],
           [
             "2026-07-24",
-            683.52,
-            717.13,
-            641.24
+            323.79,
+            297.04,
+            211.6
           ],
           [
             "2026-07-27",
-            681.41,
-            716.49,
-            641.64
+            317.32,
+            298.83,
+            212.13
           ],
           [
             "2026-07-28",
-            674.79,
-            715.62,
-            641.97
+            319.0,
+            300.45,
+            212.64
           ],
           [
             "2026-07-29",
-            661.04,
-            714.69,
-            642.24
+            314.15,
+            301.87,
+            213.13
           ],
           [
             "2026-07-30",
-            682.84,
-            714.26,
-            642.72
+            325.68,
+            303.44,
+            213.72
           ],
           [
             "2026-07-31",
-            687.27,
-            714.01,
-            643.16
+            331.83,
+            305.27,
+            214.31
           ],
           [
             "2026-08-03",
-            699.34,
-            713.76,
-            643.68
+            347.13,
+            307.28,
+            215.01
           ],
           [
             "2026-08-04",
-            723.1,
-            713.97,
-            644.3
+            366.34,
+            309.55,
+            215.81
           ],
           [
             "2026-08-05",
-            716.55,
-            713.98,
-            644.9
+            362.66,
+            311.59,
+            216.59
           ],
           [
             "2026-08-06",
-            713.91,
-            713.68,
-            645.46
+            359.49,
+            313.64,
+            217.35
           ],
           [
             "2026-08-07",
-            722.28,
-            713.57,
-            646.03
+            363.86,
+            315.95,
+            218.11
           ],
           [
             "2026-08-10",
-            720.12,
-            713.29,
-            646.59
+            385.04,
+            318.5,
+            218.97
           ],
           [
             "2026-08-11",
-            717.7,
-            712.91,
-            647.16
+            383.8,
+            320.54,
+            219.82
           ],
           [
             "2026-08-12",
-            722.95,
-            712.55,
-            647.74
+            387.01,
+            322.27,
+            220.68
           ],
           [
             "2026-08-13",
-            731.31,
-            712.28,
-            648.32
+            396.0,
+            324.25,
+            221.58
           ],
           [
             "2026-08-14",
-            730.31,
-            712.03,
-            648.85
+            384.27,
+            326.32,
+            222.4
           ],
           [
             "2026-08-17",
-            729.11,
-            711.84,
-            649.35
+            375.76,
+            328.25,
+            223.17
           ],
           [
             "2026-08-18",
-            716.76,
-            712.1,
-            649.77
+            374.14,
+            330.3,
+            223.95
           ],
           [
             "2026-08-19",
-            715.33,
-            712.12,
-            650.23
+            359.76,
+            332.16,
+            224.66
           ],
           [
             "2026-08-20",
-            710.19,
-            712.19,
-            650.65
+            349.56,
+            333.95,
+            225.31
           ],
           [
             "2026-08-21",
-            712.7,
-            712.6,
-            651.06
+            357.87,
+            335.84,
+            226.0
           ],
           [
             "2026-08-24",
-            705.58,
-            712.4,
-            651.51
+            350.9,
+            337.27,
+            226.68
           ],
           [
             "2026-08-25",
-            709.98,
-            712.21,
-            651.96
+            339.9,
+            338.47,
+            227.32
           ],
           [
             "2026-08-26",
-            710.63,
-            711.57,
-            652.47
+            339.31,
+            339.57,
+            227.96
           ],
           [
             "2026-08-27",
-            720.36,
-            711.41,
-            653.04
+            382.85,
+            341.63,
+            228.81
           ],
           [
             "2026-08-28",
-            715.68,
-            711.31,
-            653.51
+            371.59,
+            343.42,
+            229.58
           ],
           [
             "2026-08-31",
-            716.01,
-            710.85,
-            654.0
+            382.13,
+            345.3,
+            230.4
           ],
           [
             "2026-09-01",
-            706.9,
-            710.24,
-            654.44
+            362.09,
+            346.82,
+            231.16
           ],
           [
             "2026-09-02",
-            708.5,
-            710.15,
-            654.96
+            328.48,
+            347.57,
+            231.78
           ],
           [
             "2026-09-03",
-            716.92,
-            710.29,
-            655.51
+            331.94,
+            348.5,
+            232.42
           ],
           [
             "2026-09-04",
-            718.21,
-            710.34,
-            656.1
+            333.26,
+            349.3,
+            233.07
           ],
           [
             "2026-09-08",
-            717.61,
-            710.58,
-            656.72
+            336.98,
+            349.96,
+            233.75
           ],
           [
             "2026-09-09",
-            715.56,
-            710.43,
-            657.31
+            335.1,
+            350.02,
+            234.42
           ],
           [
             "2026-09-10",
-            707.95,
-            709.87,
-            657.94
+            338.49,
+            349.97,
+            235.19
           ],
           [
             "2026-09-11",
-            714.14,
-            709.67,
-            658.57
+            330.65,
+            349.54,
+            235.93
           ],
           [
             "2026-09-14",
-            708.44,
-            709.6,
-            659.1
+            373.94,
+            350.06,
+            236.88
           ],
           [
             "2026-09-15",
-            703.81,
-            709.23,
-            659.59
+            375.09,
+            350.41,
+            237.82
           ],
           [
             "2026-09-16",
-            703.99,
-            709.14,
-            660.05
+            375.65,
+            351.18,
+            238.77
           ],
           [
             "2026-09-17",
-            716.17,
-            709.25,
-            660.55
+            375.06,
+            352.27,
+            239.7
           ],
           [
             "2026-09-18",
-            720.7,
-            709.21,
-            661.08
+            363.58,
+            352.78,
+            240.58
           ],
           [
             "2026-09-21",
-            741.47,
-            709.55,
-            661.7
+            371.76,
+            353.7,
+            241.49
           ],
           [
             "2026-09-22",
-            747.46,
-            710.28,
-            662.33
+            374.57,
+            354.58,
+            242.39
           ],
           [
             "2026-09-23",
-            741.21,
-            710.72,
-            662.94
+            393.3,
+            355.39,
+            243.38
           ],
           [
             "2026-09-24",
-            741.1,
-            711.2,
-            663.53
+            389.92,
+            356.11,
+            244.34
           ],
           [
             "2026-09-25",
-            744.5,
-            711.99,
-            664.14
+            374.74,
+            356.52,
+            245.23
           ],
           [
             "2026-09-28",
-            736.53,
-            712.83,
-            664.72
+            392.09,
+            357.19,
+            246.22
           ],
           [
             "2026-09-29",
-            737.93,
-            713.68,
-            665.28
+            388.41,
+            357.99,
+            247.2
           ],
           [
             "2026-09-30",
-            739.77,
-            714.31,
-            665.87
+            397.31,
+            359.09,
+            248.23
           ],
           [
             "2026-10-01",
-            742.03,
-            715.06,
-            666.52
+            396.25,
+            360.31,
+            249.25
           ],
           [
             "2026-10-02",
-            749.58,
-            716.23,
-            667.23
+            403.24,
+            361.86,
+            250.34
           ],
           [
             "2026-10-05",
-            756.2,
-            717.68,
-            667.97
+            406.76,
+            363.52,
+            251.44
           ],
           [
             "2026-10-06",
-            759.66,
-            719.24,
-            668.78
+            419.91,
+            365.57,
+            252.62
           ],
           [
             "2026-10-07",
-            757.73,
-            720.9,
-            669.54
+            405.57,
+            367.3,
+            253.72
           ],
           [
             "2026-10-08",
-            747.58,
-            722.63,
-            670.21
+            398.5,
+            368.99,
+            254.78
           ],
           [
             "2026-10-09",
-            751.27,
-            724.0,
-            670.88
+            418.78,
+            370.85,
+            255.92
           ],
           [
             "2026-10-12",
-            746.04,
-            725.18,
-            671.51
+            403.83,
+            372.29,
+            257.0
           ],
           [
             "2026-10-13",
-            743.57,
-            726.06,
-            672.12
+            397.03,
+            373.29,
+            258.05
           ],
           [
             "2026-10-14",
-            728.95,
-            726.18,
-            672.65
+            375.04,
+            373.46,
+            258.98
           ],
           [
             "2026-10-15",
-            728.0,
-            726.41,
-            673.2
+            370.27,
+            373.62,
+            259.9
           ],
           [
             "2026-10-16",
-            709.8,
-            726.33,
-            673.66
+            342.0,
+            373.27,
+            260.68
           ],
           [
             "2026-10-19",
-            718.36,
-            726.25,
-            674.19
+            346.95,
+            372.93,
+            261.49
           ],
           [
             "2026-10-20",
-            717.63,
-            726.2,
-            674.72
+            340.28,
+            372.03,
+            262.3
           ],
           [
             "2026-10-21",
-            725.2,
-            726.35,
-            675.27
+            347.25,
+            371.3,
+            263.12
           ],
           [
             "2026-10-22",
-            704.47,
-            725.98,
-            675.69
+            354.92,
+            370.66,
+            263.97
           ],
           [
             "2026-10-23",
-            704.4,
-            725.44,
-            676.1
+            380.55,
+            370.35,
+            264.9
           ],
           [
             "2026-10-26",
-            712.2,
-            725.08,
-            676.57
+            390.46,
+            370.48,
+            265.9
           ],
           [
             "2026-10-27",
-            721.25,
-            724.92,
-            677.05
+            401.7,
+            370.99,
+            266.96
           ],
           [
             "2026-10-28",
-            725.61,
-            725.1,
-            677.55
+            394.49,
+            371.4,
+            267.99
           ],
           [
             "2026-10-29",
-            715.34,
-            725.1,
-            678.01
+            380.57,
+            371.82,
+            268.94
           ],
           [
             "2026-10-30",
-            690.49,
-            724.7,
-            678.38
+            365.87,
+            372.14,
+            269.81
           ],
           [
             "2026-11-02",
-            681.09,
-            724.07,
-            678.68
+            351.72,
+            372.02,
+            270.63
           ],
           [
             "2026-11-03",
-            685.28,
-            723.67,
-            679.01
+            350.2,
+            372.01,
+            271.45
           ],
           [
             "2026-11-04",
-            691.95,
-            723.3,
-            679.44
+            348.04,
+            372.17,
+            272.27
           ],
           [
             "2026-11-05",
-            647.05,
-            722.03,
-            679.61
+            314.67,
+            371.68,
+            272.93
           ],
           [
             "2026-11-06",
-            656.1,
-            720.75,
-            679.79
+            313.84,
+            370.3,
+            273.59
           ],
           [
             "2026-11-09",
-            679.35,
-            720.02,
-            680.09
+            330.89,
+            369.48,
+            274.34
           ],
           [
             "2026-11-10",
-            674.76,
-            719.2,
-            680.35
+            326.36,
+            368.37,
+            275.05
           ],
           [
             "2026-11-11",
-            690.38,
-            718.87,
-            680.65
+            334.47,
+            367.81,
+            275.81
           ],
           [
             "2026-11-12",
-            688.17,
-            718.46,
-            680.94
+            322.66,
+            367.7,
+            276.5
           ],
           [
             "2026-11-13",
-            679.89,
-            717.72,
-            681.2
+            322.24,
+            367.5,
+            277.23
           ],
           [
             "2026-11-16",
-            661.75,
-            716.59,
-            681.41
+            316.09,
+            367.16,
+            277.93
           ],
           [
             "2026-11-17",
-            656.95,
-            715.38,
-            681.58
+            309.29,
+            366.61,
+            278.6
           ],
           [
             "2026-11-18",
-            659.51,
-            714.26,
-            681.8
+            339.92,
+            366.7,
+            279.47
           ],
           [
             "2026-11-19",
-            645.04,
-            713.0,
-            682.01
+            361.73,
+            367.17,
+            280.44
           ],
           [
             "2026-11-20",
-            608.45,
-            710.88,
-            682.07
+            343.32,
+            367.42,
+            281.38
           ],
           [
             "2026-11-23",
-            651.03,
-            709.73,
-            682.29
+            353.43,
+            367.01,
+            282.35
           ],
           [
             "2026-11-24",
-            638.1,
-            708.42,
-            682.42
+            352.99,
+            366.57,
+            283.29
           ],
           [
             "2026-11-25",
-            633.93,
-            707.02,
-            682.54
+            356.14,
+            366.18,
+            284.24
           ],
           [
             "2026-11-27",
-            650.99,
-            705.72,
-            682.74
+            366.76,
+            366.01,
+            285.25
           ],
           [
             "2026-11-30",
-            658.15,
-            704.47,
-            683.04
+            403.96,
+            366.82,
+            286.46
           ],
           [
             "2026-12-01",
-            670.01,
-            703.04,
-            683.39
+            397.57,
+            367.34,
+            287.61
           ],
           [
             "2026-12-02",
-            666.26,
-            701.41,
-            683.73
+            404.58,
+            367.94,
+            288.81
           ],
           [
             "2026-12-03",
-            672.16,
-            700.03,
-            684.07
+            461.91,
+            369.31,
+            290.36
           ],
           [
             "2026-12-04",
-            654.41,
-            698.3,
-            684.33
+            466.61,
+            370.84,
+            291.94
           ],
           [
             "2026-12-07",
-            644.16,
-            696.29,
-            684.52
+            455.14,
+            372.45,
+            293.47
           ],
           [
             "2026-12-08",
-            649.73,
-            694.55,
-            684.77
+            471.11,
+            374.03,
+            295.11
           ],
           [
             "2026-12-09",
-            653.69,
-            692.87,
-            685.01
+            455.89,
+            375.38,
+            296.68
           ]
         ]
       },
       "option": {
-        "contract": "QQQ270319P00600000",
+        "contract": "PANW280121P00390000",
         "type": "put",
-        "strike": 600.0,
-        "expiry": "2027-03-19",
+        "strike": 390.0,
+        "expiry": "2028-01-21",
         "contracts": null,
-        "daysLeft": 100,
-        "premium": 11.75,
-        "premiumSource": "estimated: the contract's closing trade on 2026-12-03",
-        "premiumDate": "2026-12-03",
-        "value": 16.05,
+        "daysLeft": 408,
+        "premium": 67.15,
+        "premiumSource": "estimated: the contract's closing trade on 2026-12-08",
+        "premiumDate": "2026-12-08",
+        "value": 68.92,
         "valueSource": "mid",
-        "bid": 15.77,
-        "ask": 16.33,
-        "last": 15.9,
-        "lastTrade": "2026-12-09 16:12",
-        "volume": 2434.0,
-        "openInterest": 40217.0,
-        "spreadPct": 3.5,
-        "pnlPct": 36.6,
-        "pnlDollars": 430.0,
-        "costDollars": 1175.0,
-        "iv": 0.3,
-        "ivAtPurchase": 0.2893,
-        "realizedVol30d": 0.4174,
-        "delta": -0.244,
-        "gamma": 0.00305,
-        "thetaPerDay": -14.17,
-        "vegaPerPoint": 107.19,
-        "probItm": 29.6,
+        "bid": 65.6,
+        "ask": 72.25,
+        "last": 68.38,
+        "lastTrade": "2026-12-09 14:16",
+        "volume": 1.0,
+        "openInterest": 134.0,
+        "spreadPct": 9.6,
+        "pnlPct": 2.64,
+        "pnlDollars": 177.0,
+        "costDollars": 6715.0,
+        "iv": 0.6181,
+        "ivAtPurchase": 0.6306,
+        "realizedVol30d": 0.7857,
+        "delta": -0.262,
+        "gamma": 0.00109,
+        "thetaPerDay": -9.7,
+        "vegaPerPoint": 156.83,
+        "probItm": 50.6,
         "intrinsic": 0.0,
-        "breakeven": 588.25,
-        "stock": 653.69,
-        "atStop": 8.34,
-        "atTarget": 30.32,
-        "afterGap": 4.34,
-        "halfPremiumAt": 715.09,
+        "breakeven": 322.85,
+        "stock": 455.89,
+        "atStop": 53.08,
+        "atTarget": 112.74,
+        "afterGap": 54.1,
+        "halfPremiumAt": 653.1,
         "rate": 0.0424,
-        "dividendYield": 0.0027,
+        "dividendYield": 0.0,
         "series": [
           [
-            "2026-12-03",
-            11.75,
-            672.16,
-            0.2893
-          ],
-          [
-            "2026-12-04",
-            16.67,
-            654.41,
-            0.3034
-          ],
-          [
-            "2026-12-07",
-            19.48,
-            644.16,
-            0.3059
-          ],
-          [
             "2026-12-08",
-            17.46,
-            649.73,
-            0.3025
+            67.15,
+            471.11,
+            0.6306
           ],
           [
             "2026-12-09",
-            16.05,
-            653.69,
-            0.3
+            68.92,
+            455.89,
+            0.6181
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "ok",
-            "detail": "In profit +36.6%. If QQQ closes at the $694.62 stop, the put would be worth about $8.34 (-29% vs the $11.75 you paid, if IV is unchanged)"
+            "detail": "In profit +2.6%. If PANW closes at the $525.64 stop, the put would be worth about $53.08 (-21% vs the $67.15 you paid, if IV is unchanged)"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $609.09 take-profit level, the put would be worth about $30.32 (+158% vs what you paid)"
+            "detail": "At the $329.00 take-profit level, the put would be worth about $112.74 (+68% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($5.88) if QQQ rises to about $715.09 (+9.4% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($33.58) if PANW rises to about $653.10 (+43.3% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $11.75 premium, even if QQQ gaps up overnight. A +12% one-day jump from here would cut it to about $4.34."
+            "detail": "The $67.15 premium, even if PANW gaps up overnight. A +14% one-day jump from here would cut it to about $54.10."
           },
           {
             "name": "Time decay",
-            "status": "info",
-            "detail": "Loses about 0.88% of its value per day to time, 100 days left"
+            "status": "ok",
+            "detail": "Loses about 0.14% of its value per day to time, 408 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 30.0% (was 28.9% at purchase); the stock's own moves over 30 days annualize to 42%. Each IV point moves its value about 6.7%."
+            "detail": "IV 61.8% (was 63.1% at purchase); the stock's own moves over 30 days annualize to 79%. Each IV point moves its value about 2.3%."
           },
           {
             "name": "Bid-ask spread",
             "status": "ok",
-            "detail": "$15.77 bid / $16.33 ask (3.5% of the mid). Last trade 2026-12-09 16:12."
+            "detail": "$65.60 bid / $72.25 ask (9.6% of the mid). Last trade 2026-12-09 14:16."
           },
           {
             "name": "Exposure",
             "status": "info",
-            "detail": "Delta -0.24: moves like being short about 24 shares of QQQ right now. Profitable at expiry below $588.25 (-10.0% from here); the market prices a 30% chance it finishes in the money"
+            "detail": "Delta -0.26: moves like being short about 26 shares of PANW right now. Profitable at expiry below $322.85 (-29.2% from here); the market prices a 51% chance it finishes in the money"
           }
         ]
       }
@@ -8229,9 +7787,9 @@
   ],
   "options": {
     "legs": 6,
-    "costDollars": 12608.0,
-    "pnlDollars": -108.0,
-    "pnlPct": -0.86,
+    "costDollars": 18148.0,
+    "pnlDollars": -361.0,
+    "pnlPct": -1.99,
     "contractsAssumed": true
   },
   "sentiment": {
@@ -8305,9 +7863,9 @@
         },
         {
           "date": "2026-12-09",
-          "bull": 36,
-          "bear": 28,
-          "share": 56.2
+          "bull": 39,
+          "bear": 32,
+          "share": 54.9
         }
       ],
       "COST": [
@@ -8511,9 +8069,9 @@
         },
         {
           "date": "2026-12-09",
-          "bull": 1,
-          "bear": 3,
-          "share": null
+          "bull": 2,
+          "bear": 4,
+          "share": 33.3
         }
       ],
       "WMT": [
@@ -8743,9 +8301,9 @@
         },
         {
           "date": "2026-12-09",
-          "bull": 64,
+          "bull": 68,
           "bear": 9,
-          "share": 87.7
+          "share": 88.3
         }
       ],
       "MET": [
@@ -8822,42 +8380,18 @@
           "share": null
         }
       ],
-      "QQQ": [
-        {
-          "date": "2026-12-04",
-          "bull": 10,
-          "bear": 67,
-          "share": 13.0
-        },
-        {
-          "date": "2026-12-05",
-          "bull": 22,
-          "bear": 24,
-          "share": 47.8
-        },
-        {
-          "date": "2026-12-06",
-          "bull": 50,
-          "bear": 32,
-          "share": 61.0
-        },
-        {
-          "date": "2026-12-07",
-          "bull": 152,
-          "bear": 187,
-          "share": 44.8
-        },
+      "PANW": [
         {
           "date": "2026-12-08",
-          "bull": 196,
-          "bear": 174,
-          "share": 53.0
+          "bull": 20,
+          "bear": 19,
+          "share": 51.3
         },
         {
           "date": "2026-12-09",
-          "bull": 241,
-          "bear": 167,
-          "share": 59.1
+          "bull": 8,
+          "bear": 33,
+          "share": 19.5
         }
       ]
     },
@@ -8939,40 +8473,57 @@
       },
       {
         "date": "2026-12-04",
-        "share": 56.4,
-        "tickers": 5
+        "share": 67.3,
+        "tickers": 4
       },
       {
         "date": "2026-12-05",
-        "share": 57.6,
-        "tickers": 3
+        "share": 62.5,
+        "tickers": 2
       },
       {
         "date": "2026-12-06",
-        "share": 64.3,
-        "tickers": 3
+        "share": 65.9,
+        "tickers": 2
       },
       {
         "date": "2026-12-07",
-        "share": 58.9,
-        "tickers": 5
+        "share": 62.5,
+        "tickers": 4
       },
       {
         "date": "2026-12-08",
-        "share": 65.0,
+        "share": 64.4,
         "tickers": 3
       },
       {
         "date": "2026-12-09",
-        "share": 75.8,
-        "tickers": 4
+        "share": 59.2,
+        "tickers": 5
       }
     ],
     "minTagged": 5,
     "method": "Share of Bullish among Bullish+Bearish tagged Stocktwits posts per ET day (days with fewer than 5 tagged posts are left blank). Blended = equal-weight average across tickers with data, shown only on days with at least 2."
   },
-  "burry": {
-    "feed": "https://michaeljburry.substack.com/feed",
-    "posts": []
-  }
+  "closed": [
+    {
+      "symbol": "QQQ",
+      "name": "Invesco QQQ",
+      "side": "short",
+      "entryDate": "2026-12-03",
+      "entryPrice": 670,
+      "exitDate": "2026-12-08",
+      "exitPrice": 644,
+      "note": "Closed for a profit",
+      "option": {
+        "type": "put",
+        "strike": 600,
+        "expiry": "2027-03-19",
+        "exitPremium": null
+      },
+      "pnlPct": 3.88,
+      "daysHeld": 5,
+      "result": "win"
+    }
+  ]
 }

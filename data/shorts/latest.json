@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-10T14:42:56Z",
+  "generatedAt": "2026-12-10T15:58:11Z",
   "asOf": "2026-12-10",
   "weighting": "equal weight",
   "portfolio": {
-    "pnlPct": 0.26,
+    "pnlPct": 1.99,
     "aboveWater": true,
     "series": [
       {
@@ -244,7 +244,11 @@
       },
       {
         "t": "2026-12-10T09:30",
-        "pnl": 0.286
+        "pnl": 1.904
+      },
+      {
+        "t": "2026-12-10T10:30",
+        "pnl": 2.005
       }
     ]
   },
@@ -484,7 +488,11 @@
       },
       {
         "t": "2026-12-10T09:30",
-        "pnl": 1.826
+        "pnl": 2.781
+      },
+      {
+        "t": "2026-12-10T10:30",
+        "pnl": 2.933
       }
     ],
     "COST": [
@@ -722,7 +730,11 @@
       },
       {
         "t": "2026-12-10T09:30",
-        "pnl": 1.518
+        "pnl": 2.175
+      },
+      {
+        "t": "2026-12-10T10:30",
+        "pnl": 2.023
       }
     ],
     "WMT": [
@@ -960,7 +972,11 @@
       },
       {
         "t": "2026-12-10T09:30",
-        "pnl": 5.434
+        "pnl": 6.157
+      },
+      {
+        "t": "2026-12-10T10:30",
+        "pnl": 5.763
       }
     ],
     "PLTR": [
@@ -1198,7 +1214,11 @@
       },
       {
         "t": "2026-12-10T09:30",
-        "pnl": -11.671
+        "pnl": -9.423
+      },
+      {
+        "t": "2026-12-10T10:30",
+        "pnl": -8.93
       }
     ],
     "MET": [
@@ -1436,7 +1456,11 @@
       },
       {
         "t": "2026-12-10T09:30",
-        "pnl": 2.634
+        "pnl": 5.249
+      },
+      {
+        "t": "2026-12-10T10:30",
+        "pnl": 5.723
       }
     ],
     "PANW": [
@@ -1474,7 +1498,11 @@
       },
       {
         "t": "2026-12-10T09:30",
-        "pnl": 1.977
+        "pnl": 4.487
+      },
+      {
+        "t": "2026-12-10T10:30",
+        "pnl": 4.519
       }
     ]
   },
@@ -1486,19 +1514,19 @@
       "entryDate": "2026-11-27",
       "entryPrice": 358.19,
       "entryIsClose": false,
-      "price": 351.64,
-      "dayPct": -0.18,
-      "pnlPct": 1.83,
+      "price": 347.69,
+      "dayPct": -1.3,
+      "pnlPct": 2.93,
       "aboveWater": true,
-      "volume": 2379752.0,
-      "relVolume": 0.05,
+      "volume": 6589235.0,
+      "relVolume": 0.15,
       "shortPctFloat": 1.14,
       "daysToCover": 3.23,
       "shortInterestDate": "2026-11-30",
       "fiftyTwoWeekHigh": 360.83,
       "fiftyTwoWeekLow": 243.42,
       "targetMeanPrice": 349.41,
-      "trailingPE": 39.4,
+      "trailingPE": 38.9,
       "daily": [
         {
           "date": "2026-11-27",
@@ -1547,25 +1575,25 @@
         },
         {
           "date": "2026-12-10",
-          "close": 351.64,
-          "pnlPct": 1.83
+          "close": 347.69,
+          "pnlPct": 2.93
         }
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 12,
-        "bearish": 9,
-        "bullShare": 57.0
+        "bullish": 14,
+        "bearish": 10,
+        "bullShare": 58.0
       },
       "exit": {
-        "status": "holding",
+        "status": "under pressure",
         "fails": 0,
-        "warns": 1,
+        "warns": 2,
         "lossBudgetUsedPct": 0.0,
         "stop": 364.11,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
         "atr": 7.3,
-        "atrPct": 2.07,
+        "atrPct": 2.1,
         "targetSource": "30% below your entry",
         "trailAtr": 2.5,
         "targetHit": null,
@@ -1574,23 +1602,23 @@
           "stop": 364.11,
           "target": 250.73,
           "trail": null,
-          "ma20": 351.68,
-          "ma50": 345.85,
-          "ma200": 308.27,
+          "ma20": 351.48,
+          "ma50": 345.77,
+          "ma200": 308.25,
           "high52": 358.54,
           "lowSinceEntry": 345.87,
-          "last": 351.64
+          "last": 347.69
         },
         "checks": [
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$100.91 above the $250.73 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
+            "detail": "$96.96 above the $250.73 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$12.47 below the $364.11 stop (1.7 normal days' moves)"
+            "detail": "$16.42 below the $364.11 stop (2.3 normal days' moves)"
           },
           {
             "name": "Loss budget",
@@ -1600,22 +1628,22 @@
           {
             "name": "Recent move against you",
             "status": "info",
-            "detail": "-0.2% last day, +1.4% over 5 days (normal day about 2.1%)"
+            "detail": "-1.3% last day, +0.2% over 5 days (normal day about 2.1%)"
           },
           {
             "name": "New 52-week high",
             "status": "ok",
-            "detail": "2.0% below the 52-week high of $358.54 (2026-11-27)"
+            "detail": "3.1% below the 52-week high of $358.54 (2026-11-27)"
           },
           {
             "name": "Trend (50-day avg)",
             "status": "warn",
-            "detail": "Above a rising 50-day average ($345.85): uptrend intact"
+            "detail": "Above a rising 50-day average ($345.77): uptrend intact"
           },
           {
             "name": "Strength vs QQQ (20 days)",
-            "status": "info",
-            "detail": "Roughly in line with QQQ (+4.0%)"
+            "status": "warn",
+            "detail": "Beating QQQ by +5.1%: buyers still favor it"
           },
           {
             "name": "Earnings",
@@ -1630,12 +1658,12 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "59% bullish (prior avg 58%)"
+            "detail": "60% bullish (prior avg 58%)"
           },
           {
             "name": "Analysts",
             "status": "info",
-            "detail": "Average target $349 (-1% vs price)"
+            "detail": "Average target $349 (+0% vs price)"
           }
         ],
         "thesis": null,
@@ -2416,9 +2444,9 @@
           ],
           [
             "2026-12-10",
-            351.64,
-            345.85,
-            308.27
+            347.69,
+            345.77,
+            308.25
           ]
         ]
       },
@@ -2432,33 +2460,33 @@
         "premium": 20.8,
         "premiumSource": "estimated: the contract's closing trade on 2026-11-27",
         "premiumDate": "2026-11-27",
-        "value": 22.15,
+        "value": 22.43,
         "valueSource": "mid",
-        "bid": 21.15,
-        "ask": 23.15,
+        "bid": 22.0,
+        "ask": 22.85,
         "last": 22.2,
         "lastTrade": "2026-12-09 14:53",
         "volume": 154.0,
         "openInterest": 6791.0,
-        "spreadPct": 9.0,
-        "pnlPct": 6.49,
-        "pnlDollars": 135.0,
+        "spreadPct": 3.8,
+        "pnlPct": 7.81,
+        "pnlDollars": 163.0,
         "costDollars": 2080.0,
-        "iv": 0.2974,
+        "iv": 0.2908,
         "ivAtPurchase": 0.298,
-        "realizedVol30d": 0.2477,
-        "delta": -0.274,
-        "gamma": 0.00301,
-        "thetaPerDay": -3.21,
-        "vegaPerPoint": 123.56,
-        "probItm": 38.9,
+        "realizedVol30d": 0.2509,
+        "delta": -0.284,
+        "gamma": 0.00317,
+        "thetaPerDay": -3.11,
+        "vegaPerPoint": 124.33,
+        "probItm": 39.7,
         "intrinsic": 0.0,
         "breakeven": 299.2,
-        "stock": 351.64,
-        "atStop": 18.96,
-        "atTarget": 69.0,
-        "afterGap": 11.12,
-        "halfPremiumAt": 410.61,
+        "stock": 347.69,
+        "atStop": 18.16,
+        "atTarget": 68.37,
+        "afterGap": 11.14,
+        "halfPremiumAt": 406.03,
         "rate": 0.0425,
         "dividendYield": 0.003,
         "series": [
@@ -2518,31 +2546,31 @@
           ],
           [
             "2026-12-10",
-            22.15,
-            351.64,
-            0.2974
+            22.43,
+            347.69,
+            0.2908
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "ok",
-            "detail": "In profit +6.5%. If AAPL closes at the $364.11 stop, the put would be worth about $18.96 (-9% vs the $20.80 you paid, if IV is unchanged)"
+            "detail": "In profit +7.8%. If AAPL closes at the $364.11 stop, the put would be worth about $18.16 (-13% vs the $20.80 you paid, if IV is unchanged)"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $250.73 take-profit level, the put would be worth about $69.00 (+232% vs what you paid)"
+            "detail": "At the $250.73 take-profit level, the put would be worth about $68.37 (+229% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($10.40) if AAPL rises to about $410.61 (+16.8% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($10.40) if AAPL rises to about $406.03 (+16.8% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $20.80 premium, even if AAPL gaps up overnight. A +15% one-day jump from here would cut it to about $11.12."
+            "detail": "The $20.80 premium, even if AAPL gaps up overnight. A +15% one-day jump from here would cut it to about $11.14."
           },
           {
             "name": "Time decay",
@@ -2552,17 +2580,17 @@
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 29.7% (was 29.8% at purchase); the stock's own moves over 30 days annualize to 25%. Each IV point moves its value about 5.6%."
+            "detail": "IV 29.1% (was 29.8% at purchase); the stock's own moves over 30 days annualize to 25%. Each IV point moves its value about 5.5%."
           },
           {
             "name": "Bid-ask spread",
             "status": "ok",
-            "detail": "$21.15 bid / $23.15 ask (9.0% of the mid). Last trade 2026-12-09 14:53."
+            "detail": "$22.00 bid / $22.85 ask (3.8% of the mid). Last trade 2026-12-09 14:53."
           },
           {
             "name": "Exposure",
             "status": "info",
-            "detail": "Delta -0.27: moves like being short about 27 shares of AAPL right now. Profitable at expiry below $299.20 (-14.9% from here); the market prices a 39% chance it finishes in the money"
+            "detail": "Delta -0.28: moves like being short about 28 shares of AAPL right now. Profitable at expiry below $299.20 (-13.9% from here); the market prices a 40% chance it finishes in the money"
           }
         ]
       }
@@ -2574,19 +2602,19 @@
       "entryDate": "2026-11-27",
       "entryPrice": 1094.77,
       "entryIsClose": false,
-      "price": 1078.69,
-      "dayPct": -0.24,
-      "pnlPct": 1.47,
+      "price": 1072.62,
+      "dayPct": -0.8,
+      "pnlPct": 2.02,
       "aboveWater": true,
-      "volume": 132085.0,
-      "relVolume": 0.06,
+      "volume": 446086.0,
+      "relVolume": 0.19,
       "shortPctFloat": 2.0,
       "daysToCover": 3.23,
       "shortInterestDate": "2026-11-30",
       "fiftyTwoWeekHigh": 1123.67,
       "fiftyTwoWeekLow": 844.06,
       "targetMeanPrice": 1104.19,
-      "trailingPE": 52.7,
+      "trailingPE": 52.4,
       "daily": [
         {
           "date": "2026-11-27",
@@ -2635,75 +2663,75 @@
         },
         {
           "date": "2026-12-10",
-          "close": 1078.69,
-          "pnlPct": 1.47
+          "close": 1072.62,
+          "pnlPct": 2.02
         }
       ],
       "stocktwits": {
         "messages": 58,
-        "bullish": 4,
-        "bearish": 8,
-        "bullShare": 33.0
+        "bullish": 3,
+        "bearish": 7,
+        "bullShare": 30.0
       },
       "exit": {
         "status": "under pressure",
         "fails": 0,
         "warns": 3,
         "lossBudgetUsedPct": 0.0,
-        "stop": 1118.76,
+        "stop": 1117.91,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
-        "atr": 17.91,
-        "atrPct": 1.66,
+        "atr": 18.12,
+        "atrPct": 1.69,
         "targetSource": "30% below your entry",
         "trailAtr": 2.5,
         "targetHit": null,
         "levels": {
           "entry": 1094.77,
-          "stop": 1118.76,
+          "stop": 1117.91,
           "target": 766.34,
           "trail": null,
-          "ma20": 1081.91,
-          "ma50": 1012.65,
-          "ma200": 957.77,
+          "ma20": 1081.61,
+          "ma50": 1012.53,
+          "ma200": 957.74,
           "high52": 1105.04,
-          "lowSinceEntry": 1077.06,
-          "last": 1078.69
+          "lowSinceEntry": 1072.62,
+          "last": 1072.62
         },
         "checks": [
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$312.35 above the $766.34 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
+            "detail": "$306.28 above the $766.34 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$40.07 below the $1118.76 stop (2.2 normal days' moves)"
+            "detail": "$45.29 below the $1117.91 stop (2.5 normal days' moves)"
           },
           {
             "name": "Loss budget",
             "status": "ok",
-            "detail": "In profit; stopping out at $1118.76 would cost 2.2% from entry"
+            "detail": "In profit; stopping out at $1117.91 would cost 2.1% from entry"
           },
           {
             "name": "Recent move against you",
             "status": "ok",
-            "detail": "Down -1.5% over 5 days"
+            "detail": "Down -2.1% over 5 days"
           },
           {
             "name": "New 52-week high",
             "status": "ok",
-            "detail": "2.4% below the 52-week high of $1105.04 (2026-12-04)"
+            "detail": "3.0% below the 52-week high of $1105.04 (2026-12-04)"
           },
           {
             "name": "Trend (50-day avg)",
             "status": "warn",
-            "detail": "Above a rising 50-day average ($1012.65): uptrend intact"
+            "detail": "Above a rising 50-day average ($1012.53): uptrend intact"
           },
           {
             "name": "Strength vs QQQ (20 days)",
             "status": "warn",
-            "detail": "Beating QQQ by +7.2%: buyers still favor it"
+            "detail": "Beating QQQ by +8.9%: buyers still favor it"
           },
           {
             "name": "Earnings",
@@ -2723,7 +2751,7 @@
           {
             "name": "Analysts",
             "status": "info",
-            "detail": "Average target $1104 (+2% vs price)"
+            "detail": "Average target $1104 (+3% vs price)"
           }
         ],
         "thesis": null,
@@ -3504,9 +3532,9 @@
           ],
           [
             "2026-12-10",
-            1078.69,
-            1012.65,
-            957.77
+            1072.62,
+            1012.53,
+            957.74
           ]
         ]
       },
@@ -3520,33 +3548,33 @@
         "premium": 51.85,
         "premiumSource": "estimated: the contract's closing trade on 2026-11-27",
         "premiumDate": "2026-11-27",
-        "value": 50.65,
-        "valueSource": "last trade",
-        "bid": 0.0,
-        "ask": 0.0,
+        "value": 52.1,
+        "valueSource": "mid",
+        "bid": 48.3,
+        "ask": 55.9,
         "last": 50.65,
         "lastTrade": "2026-12-09 15:03",
         "volume": 110.0,
         "openInterest": 293.0,
-        "spreadPct": null,
-        "pnlPct": -2.31,
-        "pnlDollars": -120.0,
+        "spreadPct": 14.6,
+        "pnlPct": 0.48,
+        "pnlDollars": 25.0,
         "costDollars": 5185.0,
-        "iv": 0.2417,
+        "iv": 0.2412,
         "ivAtPurchase": 0.2554,
-        "realizedVol30d": 0.2019,
-        "delta": -0.264,
-        "gamma": 0.00118,
-        "thetaPerDay": -7.52,
-        "vegaPerPoint": 371.32,
-        "probItm": 35.5,
+        "realizedVol30d": 0.2042,
+        "delta": -0.271,
+        "gamma": 0.00121,
+        "thetaPerDay": -7.5,
+        "vegaPerPoint": 374.12,
+        "probItm": 36.3,
         "intrinsic": 0.0,
         "breakeven": 938.15,
-        "stock": 1078.69,
-        "atStop": 40.99,
-        "atTarget": 206.34,
-        "afterGap": 35.44,
-        "halfPremiumAt": 1202.2,
+        "stock": 1072.62,
+        "atStop": 41.01,
+        "atTarget": 206.22,
+        "afterGap": 36.55,
+        "halfPremiumAt": 1201.28,
         "rate": 0.0425,
         "dividendYield": 0.0051,
         "series": [
@@ -3600,46 +3628,51 @@
           ],
           [
             "2026-12-10",
-            50.65,
-            1078.69,
-            0.2417
+            52.1,
+            1072.62,
+            0.2412
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
-            "status": "info",
-            "detail": "Down 2.3%; at the $1118.76 stop the put would be worth about $40.99 (-21%): 11% of that loss already taken"
+            "status": "ok",
+            "detail": "In profit +0.5%. If COST closes at the $1117.91 stop, the put would be worth about $41.01 (-21% vs the $51.85 you paid, if IV is unchanged)"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $766.34 take-profit level, the put would be worth about $206.34 (+298% vs what you paid)"
+            "detail": "At the $766.34 take-profit level, the put would be worth about $206.22 (+298% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($25.93) if COST rises to about $1202.20 (+11.4% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($25.93) if COST rises to about $1201.28 (+12.0% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $51.85 premium, even if COST gaps up overnight. A +6% one-day jump from here would cut it to about $35.44."
+            "detail": "The $51.85 premium, even if COST gaps up overnight. A +6% one-day jump from here would cut it to about $36.55."
           },
           {
             "name": "Time decay",
             "status": "ok",
-            "detail": "Loses about 0.15% of its value per day to time, 407 days left"
+            "detail": "Loses about 0.14% of its value per day to time, 407 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 24.2% (was 25.5% at purchase); the stock's own moves over 30 days annualize to 20%. Each IV point moves its value about 7.3%."
+            "detail": "IV 24.1% (was 25.5% at purchase); the stock's own moves over 30 days annualize to 20%. Each IV point moves its value about 7.2%."
+          },
+          {
+            "name": "Bid-ask spread",
+            "status": "warn",
+            "detail": "Wide: $48.30 bid / $55.90 ask (15% of the mid). Selling at the bid would cost 7% vs the mid, so use a limit order near the mid. Last trade 2026-12-09 15:03."
           },
           {
             "name": "Exposure",
             "status": "info",
-            "detail": "Delta -0.26: moves like being short about 26 shares of COST right now. Profitable at expiry below $938.15 (-13.0% from here); the market prices a 36% chance it finishes in the money"
+            "detail": "Delta -0.27: moves like being short about 27 shares of COST right now. Profitable at expiry below $938.15 (-12.5% from here); the market prices a 36% chance it finishes in the money"
           }
         ]
       }
@@ -3651,19 +3684,19 @@
       "entryDate": "2026-11-27",
       "entryPrice": 132.05,
       "entryIsClose": false,
-      "price": 124.88,
-      "dayPct": -1.06,
-      "pnlPct": 5.43,
+      "price": 124.44,
+      "dayPct": -1.41,
+      "pnlPct": 5.76,
       "aboveWater": true,
-      "volume": 1209913.0,
-      "relVolume": 0.05,
+      "volume": 5008575.0,
+      "relVolume": 0.22,
       "shortPctFloat": 2.16,
       "daysToCover": 3.7,
       "shortInterestDate": "2026-11-30",
       "fiftyTwoWeekHigh": 135.16,
       "fiftyTwoWeekLow": 102.15,
       "targetMeanPrice": 136.8,
-      "trailingPE": 47.5,
+      "trailingPE": 47.3,
       "daily": [
         {
           "date": "2026-11-27",
@@ -3712,8 +3745,8 @@
         },
         {
           "date": "2026-12-10",
-          "close": 124.88,
-          "pnlPct": 5.43
+          "close": 124.44,
+          "pnlPct": 5.76
         }
       ],
       "stocktwits": {
@@ -3725,62 +3758,62 @@
       "exit": {
         "status": "under pressure",
         "fails": 0,
-        "warns": 2,
+        "warns": 3,
         "lossBudgetUsedPct": 0.0,
-        "stop": 131.64,
+        "stop": 131.38,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
-        "atr": 2.7,
-        "atrPct": 2.16,
+        "atr": 2.78,
+        "atrPct": 2.23,
         "targetSource": "30% below your entry",
         "trailAtr": 2.5,
         "targetHit": null,
         "levels": {
           "entry": 132.05,
-          "stop": 131.64,
+          "stop": 131.38,
           "target": 92.44,
           "trail": null,
-          "ma20": 127.92,
-          "ma50": 121.96,
-          "ma200": 118.75,
+          "ma20": 127.9,
+          "ma50": 121.95,
+          "ma200": 118.74,
           "high52": 133.88,
-          "lowSinceEntry": 124.88,
-          "last": 124.88
+          "lowSinceEntry": 124.44,
+          "last": 124.44
         },
         "checks": [
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$32.44 above the $92.44 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
+            "detail": "$32.01 above the $92.44 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$6.76 below the $131.64 stop (2.5 normal days' moves)"
+            "detail": "$6.94 below the $131.38 stop (2.5 normal days' moves)"
           },
           {
             "name": "Loss budget",
             "status": "ok",
-            "detail": "In profit, and the stop at $131.64 is below your entry: it locks in +0.3% from entry"
+            "detail": "In profit, and the stop at $131.38 is below your entry: it locks in +0.5% from entry"
           },
           {
             "name": "Recent move against you",
             "status": "ok",
-            "detail": "Down -0.9% over 5 days"
+            "detail": "Down -1.3% over 5 days"
           },
           {
             "name": "New 52-week high",
             "status": "ok",
-            "detail": "7.2% below the 52-week high of $133.88 (2026-05-19)"
+            "detail": "7.6% below the 52-week high of $133.88 (2026-05-19)"
           },
           {
             "name": "Trend (50-day avg)",
             "status": "warn",
-            "detail": "Above a rising 50-day average ($121.96): uptrend intact"
+            "detail": "Above a rising 50-day average ($121.95): uptrend intact"
           },
           {
             "name": "Strength vs QQQ (20 days)",
-            "status": "info",
-            "detail": "Roughly in line with QQQ (+4.4%)"
+            "status": "warn",
+            "detail": "Beating QQQ by +6.3%: buyers still favor it"
           },
           {
             "name": "Earnings",
@@ -4581,9 +4614,9 @@
           ],
           [
             "2026-12-10",
-            124.88,
-            121.96,
-            118.75
+            124.44,
+            121.95,
+            118.74
           ]
         ]
       },
@@ -4597,33 +4630,33 @@
         "premium": 7.76,
         "premiumSource": "estimated: the contract's closing trade on 2026-11-27",
         "premiumDate": "2026-11-27",
-        "value": 9.9,
-        "valueSource": "last trade",
-        "bid": 0.0,
-        "ask": 0.0,
-        "last": 9.9,
-        "lastTrade": "2026-12-09 15:46",
-        "volume": 37.0,
+        "value": 10.25,
+        "valueSource": "mid",
+        "bid": 10.0,
+        "ask": 10.5,
+        "last": 10.15,
+        "lastTrade": "2026-12-10 09:32",
+        "volume": 3.0,
         "openInterest": 2110.0,
-        "spreadPct": null,
-        "pnlPct": 27.58,
-        "pnlDollars": 214.0,
+        "spreadPct": 4.9,
+        "pnlPct": 32.09,
+        "pnlDollars": 249.0,
         "costDollars": 776.0,
-        "iv": 0.2818,
+        "iv": 0.286,
         "ivAtPurchase": 0.2857,
-        "realizedVol30d": 0.2382,
-        "delta": -0.337,
-        "gamma": 0.00977,
-        "thetaPerDay": -1.14,
-        "vegaPerPoint": 47.91,
-        "probItm": 45.4,
+        "realizedVol30d": 0.24,
+        "delta": -0.342,
+        "gamma": 0.00971,
+        "thetaPerDay": -1.16,
+        "vegaPerPoint": 48.0,
+        "probItm": 46.1,
         "intrinsic": 0.0,
         "breakeven": 112.24,
-        "stock": 124.88,
-        "atStop": 7.84,
-        "atTarget": 26.8,
-        "afterGap": 6.52,
-        "halfPremiumAt": 150.94,
+        "stock": 124.44,
+        "atStop": 8.1,
+        "atTarget": 26.94,
+        "afterGap": 6.82,
+        "halfPremiumAt": 151.99,
         "rate": 0.0425,
         "dividendYield": 0.0077,
         "series": [
@@ -4683,46 +4716,51 @@
           ],
           [
             "2026-12-10",
-            9.9,
-            124.88,
-            0.2818
+            10.25,
+            124.44,
+            0.286
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "ok",
-            "detail": "In profit +27.6%. If WMT closes at the $131.64 stop, the put would be worth about $7.84 (+1% vs the $7.76 you paid, if IV is unchanged)"
+            "detail": "In profit +32.1%. If WMT closes at the $131.38 stop, the put would be worth about $8.10 (+4% vs the $7.76 you paid, if IV is unchanged)"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $92.44 take-profit level, the put would be worth about $26.80 (+245% vs what you paid)"
+            "detail": "At the $92.44 take-profit level, the put would be worth about $26.94 (+247% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($3.88) if WMT rises to about $150.94 (+20.9% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($3.88) if WMT rises to about $151.99 (+22.1% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $7.76 premium, even if WMT gaps up overnight. A +10% one-day jump from here would cut it to about $6.52."
+            "detail": "The $7.76 premium, even if WMT gaps up overnight. A +10% one-day jump from here would cut it to about $6.82."
           },
           {
             "name": "Time decay",
             "status": "ok",
-            "detail": "Loses about 0.12% of its value per day to time, 407 days left"
+            "detail": "Loses about 0.11% of its value per day to time, 407 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 28.2% (was 28.6% at purchase); the stock's own moves over 30 days annualize to 24%. Each IV point moves its value about 4.8%."
+            "detail": "IV 28.6% (was 28.6% at purchase); the stock's own moves over 30 days annualize to 24%. Each IV point moves its value about 4.7%."
+          },
+          {
+            "name": "Bid-ask spread",
+            "status": "ok",
+            "detail": "$10.00 bid / $10.50 ask (4.9% of the mid). Last trade 2026-12-10 09:32."
           },
           {
             "name": "Exposure",
             "status": "info",
-            "detail": "Delta -0.34: moves like being short about 34 shares of WMT right now. Profitable at expiry below $112.24 (-10.1% from here); the market prices a 45% chance it finishes in the money"
+            "detail": "Delta -0.34: moves like being short about 34 shares of WMT right now. Profitable at expiry below $112.24 (-9.8% from here); the market prices a 46% chance it finishes in the money"
           }
         ]
       }
@@ -4734,19 +4772,19 @@
       "entryDate": "2026-11-27",
       "entryPrice": 170.77,
       "entryIsClose": false,
-      "price": 190.69,
-      "dayPct": 1.21,
-      "pnlPct": -11.66,
+      "price": 186.16,
+      "dayPct": -1.19,
+      "pnlPct": -9.01,
       "aboveWater": false,
-      "volume": 1898011.0,
-      "relVolume": 0.08,
+      "volume": 6175814.0,
+      "relVolume": 0.27,
       "shortPctFloat": 2.45,
       "daysToCover": 2.04,
       "shortInterestDate": "2026-11-30",
       "fiftyTwoWeekHigh": 212.94,
       "fiftyTwoWeekLow": 106.37,
       "targetMeanPrice": 223.06,
-      "trailingPE": 125.5,
+      "trailingPE": 122.4,
       "daily": [
         {
           "date": "2026-11-27",
@@ -4795,75 +4833,75 @@
         },
         {
           "date": "2026-12-10",
-          "close": 190.69,
-          "pnlPct": -11.66
+          "close": 186.16,
+          "pnlPct": -9.01
         }
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 21,
-        "bearish": 1,
-        "bullShare": 95.0
+        "bullish": 22,
+        "bearish": 2,
+        "bullShare": 92.0
       },
       "exit": {
-        "status": "exit signal",
-        "fails": 1,
-        "warns": 4,
-        "lossBudgetUsedPct": 103.4,
-        "stop": 190.04,
+        "status": "under pressure",
+        "fails": 0,
+        "warns": 5,
+        "lossBudgetUsedPct": 77.9,
+        "stop": 190.52,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
-        "atr": 8.66,
-        "atrPct": 4.54,
+        "atr": 8.85,
+        "atrPct": 4.76,
         "targetSource": "your targetPrice",
         "trailAtr": 2.5,
         "targetHit": null,
         "levels": {
           "entry": 170.77,
-          "stop": 190.04,
+          "stop": 190.52,
           "target": 64.0,
           "trail": null,
-          "ma20": 170.01,
-          "ma50": 181.5,
-          "ma200": 156.68,
+          "ma20": 169.78,
+          "ma50": 181.41,
+          "ma200": 156.66,
           "high52": 209.05,
           "lowSinceEntry": 168.39,
-          "last": 190.69
+          "last": 186.16
         },
         "checks": [
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$126.69 above the $64.00 target (+62.5% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
+            "detail": "$122.16 above the $64.00 target (+62.5% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
-            "status": "fail",
-            "detail": "Closed at $190.69, at or above the $190.04 stop"
+            "status": "warn",
+            "detail": "Only $4.36 below the $190.52 stop, less than one normal day's move ($8.85)"
           },
           {
             "name": "Loss budget",
             "status": "warn",
-            "detail": "Down 11.7% of a 11.3% maximum: 103% of the loss budget used"
+            "detail": "Down 9.0% of a 11.6% maximum: 78% of the loss budget used"
           },
           {
             "name": "Recent move against you",
             "status": "info",
-            "detail": "+1.2% last day, +4.9% over 5 days (normal day about 4.5%)"
+            "detail": "-1.2% last day, +2.4% over 5 days (normal day about 4.8%)"
           },
           {
             "name": "New 52-week high",
             "status": "ok",
-            "detail": "9.6% below the 52-week high of $209.05 (2026-10-09)"
+            "detail": "12.3% below the 52-week high of $209.05 (2026-10-09)"
           },
           {
             "name": "Trend (50-day avg)",
             "status": "warn",
-            "detail": "Back above the 50-day average ($181.50), though it is still falling"
+            "detail": "Back above the 50-day average ($181.41), though it is still falling"
           },
           {
             "name": "Strength vs QQQ (20 days)",
             "status": "warn",
-            "detail": "Beating QQQ by +16.2%: buyers still favor it"
+            "detail": "Beating QQQ by +15.9%: buyers still favor it"
           },
           {
             "name": "Earnings",
@@ -4878,12 +4916,12 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "warn",
-            "detail": "96% bullish and rising (prior avg 77%): euphoria can fuel squeezes, though extremes often precede reversals"
+            "detail": "91% bullish and rising (prior avg 77%): euphoria can fuel squeezes, though extremes often precede reversals"
           },
           {
             "name": "Analysts",
             "status": "info",
-            "detail": "Average target $223 (+17% vs price)"
+            "detail": "Average target $223 (+20% vs price)"
           }
         ],
         "thesis": "PLTR is too expensive at 127× earnings, and the AI trade is cooling; I'm wrong if it breaks to new highs or growth re-accelerates.",
@@ -5664,9 +5702,9 @@
           ],
           [
             "2026-12-10",
-            190.69,
-            181.5,
-            156.68
+            186.16,
+            181.41,
+            156.66
           ]
         ]
       },
@@ -5680,33 +5718,33 @@
         "premium": 28.83,
         "premiumSource": "estimated: the contract's closing trade on 2026-11-27",
         "premiumDate": "2026-11-27",
-        "value": 23.13,
-        "valueSource": "last trade",
-        "bid": 0.0,
-        "ask": 0.0,
+        "value": 23.35,
+        "valueSource": "mid",
+        "bid": 22.95,
+        "ask": 23.75,
         "last": 23.13,
         "lastTrade": "2026-12-09 12:11",
         "volume": 2.0,
         "openInterest": 2115.0,
-        "spreadPct": null,
-        "pnlPct": -19.77,
-        "pnlDollars": -570.0,
+        "spreadPct": 3.4,
+        "pnlPct": -19.01,
+        "pnlDollars": -548.0,
         "costDollars": 2883.0,
-        "iv": 0.588,
+        "iv": 0.5739,
         "ivAtPurchase": 0.5944,
-        "realizedVol30d": 0.6701,
-        "delta": -0.236,
-        "gamma": 0.0026,
-        "thetaPerDay": -3.68,
-        "vegaPerPoint": 61.99,
-        "probItm": 46.0,
+        "realizedVol30d": 0.6699,
+        "delta": -0.247,
+        "gamma": 0.0028,
+        "thetaPerDay": -3.57,
+        "vegaPerPoint": 62.11,
+        "probItm": 46.9,
         "intrinsic": 0.0,
         "breakeven": 126.17,
-        "stock": 190.69,
-        "atStop": 23.28,
-        "atTarget": 86.23,
+        "stock": 186.16,
+        "atStop": 22.3,
+        "atTarget": 86.01,
         "afterGap": 13.24,
-        "halfPremiumAt": 238.12,
+        "halfPremiumAt": 232.6,
         "rate": 0.0425,
         "dividendYield": 0.0,
         "series": [
@@ -5754,26 +5792,26 @@
           ],
           [
             "2026-12-10",
-            23.13,
-            190.69,
-            0.588
+            23.35,
+            186.16,
+            0.5739
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "warn",
-            "detail": "Down 19.8%; at the $190.04 stop the put would be worth about $23.28 (-19%): 103% of that loss already taken"
+            "detail": "Down 19.0%; at the $190.52 stop the put would be worth about $22.30 (-23%): 84% of that loss already taken"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $64.00 take-profit level, the put would be worth about $86.23 (+199% vs what you paid)"
+            "detail": "At the $64.00 take-profit level, the put would be worth about $86.01 (+198% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($14.41) if PLTR rises to about $238.12 (+24.9% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($14.41) if PLTR rises to about $232.60 (+24.9% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
@@ -5783,17 +5821,22 @@
           {
             "name": "Time decay",
             "status": "ok",
-            "detail": "Loses about 0.16% of its value per day to time, 407 days left"
+            "detail": "Loses about 0.15% of its value per day to time, 407 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 58.8% (was 59.4% at purchase); the stock's own moves over 30 days annualize to 67%. Each IV point moves its value about 2.7%."
+            "detail": "IV 57.4% (was 59.4% at purchase); the stock's own moves over 30 days annualize to 67%. Each IV point moves its value about 2.7%."
+          },
+          {
+            "name": "Bid-ask spread",
+            "status": "ok",
+            "detail": "$22.95 bid / $23.75 ask (3.4% of the mid). Last trade 2026-12-09 12:11."
           },
           {
             "name": "Exposure",
             "status": "info",
-            "detail": "Delta -0.24: moves like being short about 24 shares of PLTR right now. Profitable at expiry below $126.17 (-33.8% from here); the market prices a 46% chance it finishes in the money"
+            "detail": "Delta -0.25: moves like being short about 25 shares of PLTR right now. Profitable at expiry below $126.17 (-32.2% from here); the market prices a 47% chance it finishes in the money"
           }
         ]
       }
@@ -5805,19 +5848,19 @@
       "entryDate": "2026-11-27",
       "entryPrice": 101.35,
       "entryIsClose": false,
-      "price": 98.8,
-      "dayPct": -0.25,
-      "pnlPct": 2.52,
+      "price": 95.55,
+      "dayPct": -3.53,
+      "pnlPct": 5.72,
       "aboveWater": true,
-      "volume": 86632.0,
-      "relVolume": 0.03,
+      "volume": 572297.0,
+      "relVolume": 0.17,
       "shortPctFloat": 2.17,
       "daysToCover": 4.03,
       "shortInterestDate": "2026-11-30",
       "fiftyTwoWeekHigh": 106.72,
       "fiftyTwoWeekLow": 67.33,
       "targetMeanPrice": 111.71,
-      "trailingPE": 12.7,
+      "trailingPE": 12.3,
       "daily": [
         {
           "date": "2026-11-27",
@@ -5866,8 +5909,8 @@
         },
         {
           "date": "2026-12-10",
-          "close": 98.8,
-          "pnlPct": 2.52
+          "close": 95.55,
+          "pnlPct": 5.72
         }
       ],
       "stocktwits": {
@@ -5881,60 +5924,60 @@
         "fails": 0,
         "warns": 0,
         "lossBudgetUsedPct": 0.0,
-        "stop": 104.72,
+        "stop": 101.87,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
-        "atr": 2.37,
-        "atrPct": 2.4,
+        "atr": 2.53,
+        "atrPct": 2.64,
         "targetSource": "30% below your entry",
         "trailAtr": 2.5,
         "targetHit": null,
         "levels": {
           "entry": 101.35,
-          "stop": 104.72,
+          "stop": 101.87,
           "target": 70.94,
           "trail": null,
-          "ma20": 99.87,
-          "ma50": 99.53,
-          "ma200": 88.06,
+          "ma20": 99.71,
+          "ma50": 99.46,
+          "ma200": 88.04,
           "high52": 102.96,
-          "lowSinceEntry": 98.8,
-          "last": 98.8
+          "lowSinceEntry": 95.55,
+          "last": 95.55
         },
         "checks": [
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$27.86 above the $70.94 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
+            "detail": "$24.61 above the $70.94 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$5.92 below the $104.72 stop (2.5 normal days' moves)"
+            "detail": "$6.32 below the $101.87 stop (2.5 normal days' moves)"
           },
           {
             "name": "Loss budget",
             "status": "ok",
-            "detail": "In profit; stopping out at $104.72 would cost 3.3% from entry"
+            "detail": "In profit; stopping out at $101.87 would cost 0.5% from entry"
           },
           {
             "name": "Recent move against you",
             "status": "ok",
-            "detail": "Down -0.7% over 5 days"
+            "detail": "Down -4.0% over 5 days"
           },
           {
             "name": "New 52-week high",
             "status": "ok",
-            "detail": "4.2% below the 52-week high of $102.96 (2026-10-22)"
+            "detail": "7.8% below the 52-week high of $102.96 (2026-10-22)"
           },
           {
             "name": "Trend (50-day avg)",
             "status": "info",
-            "detail": "Below the 50-day average ($99.53), which is still rising"
+            "detail": "Below the 50-day average ($99.46), which is still rising"
           },
           {
             "name": "Strength vs QQQ (20 days)",
-            "status": "info",
-            "detail": "Roughly in line with QQQ (+0.9%)"
+            "status": "ok",
+            "detail": "Lagging QQQ by -0.3%"
           },
           {
             "name": "Earnings",
@@ -5949,7 +5992,7 @@
           {
             "name": "Analysts",
             "status": "info",
-            "detail": "Average target $112 (+13% vs price)"
+            "detail": "Average target $112 (+17% vs price)"
           }
         ],
         "thesis": null,
@@ -6730,9 +6773,9 @@
           ],
           [
             "2026-12-10",
-            98.8,
-            99.53,
-            88.06
+            95.55,
+            99.46,
+            88.04
           ]
         ]
       },
@@ -6746,33 +6789,33 @@
         "premium": 5.09,
         "premiumSource": "estimated: the contract's closing trade on 2026-11-27",
         "premiumDate": "2026-11-27",
-        "value": 5.0,
-        "valueSource": "last trade",
-        "bid": 0.0,
-        "ask": 0.0,
+        "value": 5.35,
+        "valueSource": "mid",
+        "bid": 4.1,
+        "ask": 6.6,
         "last": 5.0,
         "lastTrade": "2026-12-07 13:08",
         "volume": 1.0,
         "openInterest": 3339.0,
-        "spreadPct": null,
-        "pnlPct": -1.77,
-        "pnlDollars": -9.0,
+        "spreadPct": 46.7,
+        "pnlPct": 5.11,
+        "pnlDollars": 26.0,
         "costDollars": 509.0,
-        "iv": 0.2953,
+        "iv": 0.2811,
         "ivAtPurchase": 0.3104,
-        "realizedVol30d": 0.2326,
-        "delta": -0.234,
-        "gamma": 0.00983,
-        "thetaPerDay": -0.97,
-        "vegaPerPoint": 31.6,
-        "probItm": 34.7,
+        "realizedVol30d": 0.2541,
+        "delta": -0.263,
+        "gamma": 0.01135,
+        "thetaPerDay": -0.93,
+        "vegaPerPoint": 32.48,
+        "probItm": 37.6,
         "intrinsic": 0.0,
         "breakeven": 79.91,
-        "stock": 98.8,
-        "atStop": 3.78,
-        "atTarget": 16.46,
-        "afterGap": 3.12,
-        "halfPremiumAt": 112.84,
+        "stock": 95.55,
+        "atStop": 3.9,
+        "atTarget": 16.08,
+        "afterGap": 3.31,
+        "halfPremiumAt": 110.14,
         "rate": 0.0425,
         "dividendYield": 0.0234,
         "series": [
@@ -6808,46 +6851,51 @@
           ],
           [
             "2026-12-10",
-            5.0,
-            98.8,
-            0.2953
+            5.35,
+            95.55,
+            0.2811
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
-            "status": "info",
-            "detail": "Down 1.8%; at the $104.72 stop the put would be worth about $3.78 (-26%): 7% of that loss already taken"
+            "status": "ok",
+            "detail": "In profit +5.1%. If MET closes at the $101.87 stop, the put would be worth about $3.90 (-23% vs the $5.09 you paid, if IV is unchanged)"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $70.94 take-profit level, the put would be worth about $16.46 (+223% vs what you paid)"
+            "detail": "At the $70.94 take-profit level, the put would be worth about $16.08 (+216% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($2.54) if MET rises to about $112.84 (+14.2% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($2.54) if MET rises to about $110.14 (+15.3% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $5.09 premium, even if MET gaps up overnight. A +10% one-day jump from here would cut it to about $3.12."
+            "detail": "The $5.09 premium, even if MET gaps up overnight. A +10% one-day jump from here would cut it to about $3.31."
           },
           {
             "name": "Time decay",
             "status": "ok",
-            "detail": "Loses about 0.19% of its value per day to time, 407 days left"
+            "detail": "Loses about 0.17% of its value per day to time, 407 days left"
           },
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 29.5% (was 31.0% at purchase); the stock's own moves over 30 days annualize to 23%. Each IV point moves its value about 6.3%."
+            "detail": "IV 28.1% (was 31.0% at purchase); the stock's own moves over 30 days annualize to 25%. Each IV point moves its value about 6.1%."
+          },
+          {
+            "name": "Bid-ask spread",
+            "status": "warn",
+            "detail": "Wide: $4.10 bid / $6.60 ask (47% of the mid). Selling at the bid would cost 23% vs the mid, so use a limit order near the mid. Last trade 2026-12-07 13:08."
           },
           {
             "name": "Exposure",
             "status": "info",
-            "detail": "Delta -0.23: moves like being short about 23 shares of MET right now. Profitable at expiry below $79.91 (-19.1% from here); the market prices a 35% chance it finishes in the money"
+            "detail": "Delta -0.26: moves like being short about 26 shares of MET right now. Profitable at expiry below $79.91 (-16.4% from here); the market prices a 38% chance it finishes in the money"
           }
         ]
       }
@@ -6859,19 +6907,19 @@
       "entryDate": "2026-12-08",
       "entryPrice": 470.0,
       "entryIsClose": false,
-      "price": 460.79,
-      "dayPct": 1.08,
-      "pnlPct": 1.96,
+      "price": 448.76,
+      "dayPct": -1.56,
+      "pnlPct": 4.52,
       "aboveWater": true,
-      "volume": 715856.0,
-      "relVolume": 0.1,
+      "volume": 2091073.0,
+      "relVolume": 0.29,
       "shortPctFloat": 2.91,
       "daysToCover": 2.86,
       "shortInterestDate": "2026-11-30",
       "fiftyTwoWeekHigh": 481.24,
       "fiftyTwoWeekLow": 139.57,
       "targetMeanPrice": 418.88,
-      "trailingPE": 837.7,
+      "trailingPE": 815.9,
       "daily": [
         {
           "date": "2026-12-08",
@@ -6885,14 +6933,14 @@
         },
         {
           "date": "2026-12-10",
-          "close": 460.79,
-          "pnlPct": 1.96
+          "close": 448.76,
+          "pnlPct": 4.52
         }
       ],
       "stocktwits": {
         "messages": 60,
         "bullish": 6,
-        "bearish": 23,
+        "bearish": 22,
         "bullShare": 21.0
       },
       "exit": {
@@ -6900,60 +6948,60 @@
         "fails": 0,
         "warns": 2,
         "lossBudgetUsedPct": 0.0,
-        "stop": 522.72,
+        "stop": 515.83,
         "stopSource": "automatic: lowest close since entry + 2.5x the average daily range; it only ever moves down",
-        "atr": 26.74,
-        "atrPct": 5.8,
+        "atr": 26.83,
+        "atrPct": 5.98,
         "targetSource": "30% below your entry",
         "trailAtr": 2.5,
         "targetHit": null,
         "levels": {
           "entry": 470.0,
-          "stop": 522.72,
+          "stop": 515.83,
           "target": 329.0,
           "trail": null,
-          "ma20": 386.11,
-          "ma50": 376.65,
-          "ma200": 298.26,
+          "ma20": 385.5,
+          "ma50": 376.41,
+          "ma200": 298.2,
           "high52": 471.11,
-          "lowSinceEntry": 455.87,
-          "last": 460.79
+          "lowSinceEntry": 448.76,
+          "last": 448.76
         },
         "checks": [
           {
             "name": "Take-profit target",
             "status": "info",
-            "detail": "$131.79 above the $329.00 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
+            "detail": "$119.76 above the $329.00 target (+30.0% from entry). Once it closes there, a trailing take-profit starts 2.5 normal daily moves above the lowest close and follows the stock down; it fires only on a bounce bigger than that"
           },
           {
             "name": "Stop level",
             "status": "ok",
-            "detail": "$61.93 below the $522.72 stop (2.3 normal days' moves)"
+            "detail": "$67.07 below the $515.83 stop (2.5 normal days' moves)"
           },
           {
             "name": "Loss budget",
             "status": "ok",
-            "detail": "In profit; stopping out at $522.72 would cost 11.2% from entry"
+            "detail": "In profit; stopping out at $515.83 would cost 9.8% from entry"
           },
           {
             "name": "Recent move against you",
             "status": "ok",
-            "detail": "Down -0.2% over 5 days"
+            "detail": "Down -2.8% over 5 days"
           },
           {
             "name": "New 52-week high",
             "status": "ok",
-            "detail": "2.2% below the 52-week high of $471.11 (2026-12-08)"
+            "detail": "5.0% below the 52-week high of $471.11 (2026-12-08)"
           },
           {
             "name": "Trend (50-day avg)",
             "status": "warn",
-            "detail": "Above a rising 50-day average ($376.65): uptrend intact"
+            "detail": "Above a rising 50-day average ($376.41): uptrend intact"
           },
           {
             "name": "Strength vs QQQ (20 days)",
             "status": "warn",
-            "detail": "Beating QQQ by +44.8%: buyers still favor it"
+            "detail": "Beating QQQ by +44.1%: buyers still favor it"
           },
           {
             "name": "Earnings",
@@ -6968,12 +7016,12 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "57% bullish (prior avg 35%)"
+            "detail": "40% bullish (prior avg 35%)"
           },
           {
             "name": "Analysts",
             "status": "info",
-            "detail": "Average target $419 (-9% vs price)"
+            "detail": "Average target $419 (-7% vs price)"
           }
         ],
         "thesis": null,
@@ -7754,9 +7802,9 @@
           ],
           [
             "2026-12-10",
-            460.79,
-            376.65,
-            298.26
+            448.76,
+            376.41,
+            298.2
           ]
         ]
       },
@@ -7770,33 +7818,33 @@
         "premium": 67.15,
         "premiumSource": "estimated: the contract's closing trade on 2026-12-08",
         "premiumDate": "2026-12-08",
-        "value": 68.38,
-        "valueSource": "last trade",
-        "bid": 0.0,
-        "ask": 0.0,
+        "value": 69.5,
+        "valueSource": "mid",
+        "bid": 66.9,
+        "ask": 72.1,
         "last": 68.38,
         "lastTrade": "2026-12-09 14:16",
         "volume": 1.0,
         "openInterest": 134.0,
-        "spreadPct": null,
-        "pnlPct": 1.83,
-        "pnlDollars": 123.0,
+        "spreadPct": 7.5,
+        "pnlPct": 3.5,
+        "pnlDollars": 235.0,
         "costDollars": 6715.0,
-        "iv": 0.6231,
+        "iv": 0.6101,
         "ivAtPurchase": 0.6307,
-        "realizedVol30d": 0.7827,
-        "delta": -0.256,
-        "gamma": 0.00106,
-        "thetaPerDay": -9.82,
-        "vegaPerPoint": 156.74,
-        "probItm": 50.1,
+        "realizedVol30d": 0.7851,
+        "delta": -0.27,
+        "gamma": 0.00114,
+        "thetaPerDay": -9.52,
+        "vegaPerPoint": 156.66,
+        "probItm": 51.2,
         "intrinsic": 0.0,
         "breakeven": 322.85,
-        "stock": 460.79,
-        "atStop": 54.37,
-        "atTarget": 113.38,
-        "afterGap": 53.7,
-        "halfPremiumAt": 658.48,
+        "stock": 448.76,
+        "atStop": 53.74,
+        "atTarget": 111.59,
+        "afterGap": 54.46,
+        "halfPremiumAt": 643.45,
         "rate": 0.0425,
         "dividendYield": 0.0,
         "series": [
@@ -7814,31 +7862,31 @@
           ],
           [
             "2026-12-10",
-            68.38,
-            460.79,
-            0.6231
+            69.5,
+            448.76,
+            0.6101
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "ok",
-            "detail": "In profit +1.8%. If PANW closes at the $522.72 stop, the put would be worth about $54.37 (-19% vs the $67.15 you paid, if IV is unchanged)"
+            "detail": "In profit +3.5%. If PANW closes at the $515.83 stop, the put would be worth about $53.74 (-20% vs the $67.15 you paid, if IV is unchanged)"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $329.00 take-profit level, the put would be worth about $113.38 (+69% vs what you paid)"
+            "detail": "At the $329.00 take-profit level, the put would be worth about $111.59 (+66% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($33.58) if PANW rises to about $658.48 (+42.9% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($33.58) if PANW rises to about $643.45 (+43.4% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $67.15 premium, even if PANW gaps up overnight. A +14% one-day jump from here would cut it to about $53.70."
+            "detail": "The $67.15 premium, even if PANW gaps up overnight. A +14% one-day jump from here would cut it to about $54.46."
           },
           {
             "name": "Time decay",
@@ -7848,12 +7896,17 @@
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 62.3% (was 63.1% at purchase); the stock's own moves over 30 days annualize to 78%. Each IV point moves its value about 2.3%."
+            "detail": "IV 61.0% (was 63.1% at purchase); the stock's own moves over 30 days annualize to 79%. Each IV point moves its value about 2.3%."
+          },
+          {
+            "name": "Bid-ask spread",
+            "status": "ok",
+            "detail": "$66.90 bid / $72.10 ask (7.5% of the mid). Last trade 2026-12-09 14:16."
           },
           {
             "name": "Exposure",
             "status": "info",
-            "detail": "Delta -0.26: moves like being short about 26 shares of PANW right now. Profitable at expiry below $322.85 (-29.9% from here); the market prices a 50% chance it finishes in the money"
+            "detail": "Delta -0.27: moves like being short about 27 shares of PANW right now. Profitable at expiry below $322.85 (-28.1% from here); the market prices a 51% chance it finishes in the money"
           }
         ]
       }
@@ -7862,8 +7915,8 @@
   "options": {
     "legs": 6,
     "costDollars": 18148.0,
-    "pnlDollars": -227.0,
-    "pnlPct": -1.25,
+    "pnlDollars": 150.0,
+    "pnlPct": 0.83,
     "contractsAssumed": true
   },
   "sentiment": {
@@ -7943,9 +7996,9 @@
         },
         {
           "date": "2026-12-10",
-          "bull": 10,
-          "bear": 7,
-          "share": 58.8
+          "bull": 22,
+          "bear": 15,
+          "share": 59.5
         }
       ],
       "COST": [
@@ -8399,9 +8452,9 @@
         },
         {
           "date": "2026-12-10",
-          "bull": 22,
-          "bear": 1,
-          "share": 95.7
+          "bull": 31,
+          "bear": 3,
+          "share": 91.2
         }
       ],
       "MET": [
@@ -8494,8 +8547,8 @@
         {
           "date": "2026-12-10",
           "bull": 4,
-          "bear": 3,
-          "share": 57.1
+          "bear": 6,
+          "share": 40.0
         }
       ]
     },
@@ -8607,7 +8660,7 @@
       },
       {
         "date": "2026-12-10",
-        "share": 70.5,
+        "share": 63.6,
         "tickers": 3
       }
     ],

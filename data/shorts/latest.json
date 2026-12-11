@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T21:22:16Z",
+  "generatedAt": "2026-12-11T22:37:13Z",
   "asOf": "2026-12-11",
   "weighting": "equal weight",
   "portfolio": {
@@ -1854,8 +1854,8 @@
       "dayPct": -0.81,
       "pnlPct": 5.46,
       "aboveWater": true,
-      "volume": 40125085.0,
-      "relVolume": 0.93,
+      "volume": 40734396.0,
+      "relVolume": 0.94,
       "shortPctFloat": 1.14,
       "daysToCover": 3.23,
       "shortInterestDate": "2026-11-30",
@@ -1922,9 +1922,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 10,
-        "bearish": 11,
-        "bullShare": 48.0
+        "bullish": 13,
+        "bearish": 7,
+        "bullShare": 65.0
       },
       "exit": {
         "status": "holding",
@@ -1999,7 +1999,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "56% bullish (prior avg 58%)"
+            "detail": "57% bullish (prior avg 58%)"
           },
           {
             "name": "Analysts",
@@ -2953,8 +2953,8 @@
       "dayPct": -1.64,
       "pnlPct": 4.19,
       "aboveWater": true,
-      "volume": 2426139.0,
-      "relVolume": 1.02,
+      "volume": 2457006.0,
+      "relVolume": 1.04,
       "shortPctFloat": 2.0,
       "daysToCover": 3.23,
       "shortInterestDate": "2026-11-30",
@@ -3918,13 +3918,13 @@
         "delta": -0.299,
         "gamma": 0.00133,
         "thetaPerDay": -7.25,
-        "vegaPerPoint": 382.61,
+        "vegaPerPoint": 382.59,
         "probItm": 39.2,
         "intrinsic": 0.0,
         "breakeven": 938.15,
         "stock": 1048.88,
         "atStop": 44.32,
-        "atTarget": 204.95,
+        "atTarget": 204.96,
         "afterGap": 39.9,
         "halfPremiumAt": 1190.12,
         "rate": 0.0424,
@@ -4000,7 +4000,7 @@
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $766.34 take-profit level, the put would be worth about $204.95 (+295% vs what you paid)"
+            "detail": "At the $766.34 take-profit level, the put would be worth about $204.96 (+295% vs what you paid)"
           },
           {
             "name": "Half-premium level",
@@ -4046,8 +4046,8 @@
       "dayPct": -0.36,
       "pnlPct": 5.97,
       "aboveWater": true,
-      "volume": 18896989.0,
-      "relVolume": 0.84,
+      "volume": 19179006.0,
+      "relVolume": 0.85,
       "shortPctFloat": 2.16,
       "daysToCover": 3.7,
       "shortInterestDate": "2026-11-30",
@@ -5005,7 +5005,7 @@
         "pnlPct": 35.31,
         "pnlDollars": 274.0,
         "costDollars": 776.0,
-        "iv": 0.2895,
+        "iv": 0.2896,
         "ivAtPurchase": 0.2856,
         "realizedVol30d": 0.2326,
         "delta": -0.345,
@@ -5087,7 +5087,7 @@
             "2026-12-11",
             10.5,
             124.17,
-            0.2895
+            0.2896
           ]
         ],
         "checks": [
@@ -5119,7 +5119,7 @@
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 28.9% (was 28.6% at purchase); the stock's own moves over 30 days annualize to 23%. Each IV point moves its value about 4.6%."
+            "detail": "IV 29.0% (was 28.6% at purchase); the stock's own moves over 30 days annualize to 23%. Each IV point moves its value about 4.6%."
           },
           {
             "name": "Bid-ask spread",
@@ -5145,7 +5145,7 @@
       "dayPct": -0.57,
       "pnlPct": -5.31,
       "aboveWater": false,
-      "volume": 18576405.0,
+      "volume": 18593241.0,
       "relVolume": 0.81,
       "shortPctFloat": 2.45,
       "daysToCover": 2.04,
@@ -6109,7 +6109,7 @@
         "realizedVol30d": 0.6789,
         "delta": -0.266,
         "gamma": 0.00298,
-        "thetaPerDay": -3.59,
+        "thetaPerDay": -3.6,
         "vegaPerPoint": 62.2,
         "probItm": 49.4,
         "intrinsic": 0.0,
@@ -6232,8 +6232,8 @@
       "dayPct": -3.1,
       "pnlPct": 12.46,
       "aboveWater": true,
-      "volume": 5822578.0,
-      "relVolume": 1.75,
+      "volume": 5911997.0,
+      "relVolume": 1.77,
       "shortPctFloat": 2.17,
       "daysToCover": 4.03,
       "shortInterestDate": "2026-11-30",
@@ -7302,8 +7302,8 @@
       "dayPct": 0.16,
       "pnlPct": 6.42,
       "aboveWater": true,
-      "volume": 7901884.0,
-      "relVolume": 1.09,
+      "volume": 8120320.0,
+      "relVolume": 1.12,
       "shortPctFloat": 2.91,
       "daysToCover": 2.86,
       "shortInterestDate": "2026-11-30",
@@ -8232,7 +8232,7 @@
         "delta": -0.28,
         "gamma": 0.00118,
         "thetaPerDay": -9.54,
-        "vegaPerPoint": 156.19,
+        "vegaPerPoint": 156.18,
         "probItm": 52.6,
         "intrinsic": 0.0,
         "breakeven": 322.85,
@@ -8404,9 +8404,9 @@
         },
         {
           "date": "2026-12-11",
-          "bull": 55,
+          "bull": 59,
           "bear": 44,
-          "share": 55.6
+          "share": 57.3
         }
       ],
       "COST": [
@@ -8878,9 +8878,9 @@
         },
         {
           "date": "2026-12-11",
-          "bull": 44,
+          "bull": 45,
           "bear": 7,
-          "share": 86.3
+          "share": 86.5
         }
       ],
       "MET": [
@@ -9097,7 +9097,7 @@
       },
       {
         "date": "2026-12-11",
-        "share": 61.4,
+        "share": 61.7,
         "tickers": 5
       }
     ],

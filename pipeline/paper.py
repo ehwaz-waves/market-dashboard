@@ -23,12 +23,15 @@ SWING book (hold 1 week to ~2 months). Ideas come from the screener, the insider
 
 DAY book (experiment). Each evening the most "in play" stocks of the day (unusual volume and a big move, from the
 whole market) become tomorrow's list; Claude picks up to 8 and a bias, and may adjust it before the open. After the
-next close the day's 5-minute bars are replayed against those fixed rules:
-  - orb15: opening-range breakout. Range = 9:30-9:45. Long on a 5-minute close above it (above VWAP, with QQQ above
-    its VWAP), stop at the range low (at most 0.5 ATR away), target 2R, out by 15:55. Shorts mirror it.
-  - vwap: trend pullback after 10:30. Price has held above a rising VWAP; buy the first dip that touches VWAP and
-    closes back above. Stop just under, target 2R. Shorts mirror it.
-  Risk 0.5% of the book per trade, at most 6 trades a day; if a bar touches both stop and target, the stop counts.
+next close the day's 5-minute bars are replayed against fixed rules. No trades in the first 90 minutes:
+  - 9:30-11:00, the read: seven votes per ticker (price vs VWAP, share of closes above VWAP, VWAP slope, place in
+    the 90-minute range, move vs QQQ, up vs down volume, QQQ vs its VWAP). +4 or more = long, -4 or less = short,
+    otherwise no trade. Claude's bias is a filter: long/short allow only that side, "both" lets the read decide.
+  - after 11:00, in the read's direction only, one trade per stock: range90 = a 5-minute close beyond the 90-minute
+    high (low) on the right side of VWAP; pullback = a dip to VWAP that closes back on the trend side.
+  - stop 0.4-1.0 ATR away (beyond VWAP / the range middle / the dip), hit only by a 5-minute CLOSE beyond it, with a
+    hard stop at 1.5x that distance for real collapses; target 2R; out by 15:55; last entry 15:00.
+  Risk 0.5% of the book per trade (to the 5-minute-close stop), at most 6 trades a day.
 
 Fills include slippage. Claude (claude-opus-5-5) only approves or skips ideas, may close a position at the open,
 and picks the day-trade list; stops and sizes stay mechanical. With no API credentials the rules decide alone.
@@ -55,7 +58,8 @@ SWING = {"start": 100_000, "riskPct": 1.0, "atrStop": 2.0, "trailAtr": 2.5, "max
          "maxPerSector": 3, "maxPositionPct": 12, "slippage": 0.0005, "minObs": 3, "obsWindow": 6, "minAvgScore": 78,
          "minLastScore": 75, "watchScore": 70, "minHold": 5, "noProgressDays": 10, "maxHold": 40, "chaseAtr": 1.0}
 DAY = {"start": 100_000, "riskPct": 0.5, "maxTrades": 6, "maxPositionPct": 25, "slippage": 0.0003, "tickers": 8,
-       "lastEntry": "15:00", "exitBy": "15:55"}
+       "observeUntil": "11:00", "readNeed": 4, "lastEntry": "15:00", "exitBy": "15:55",
+       "minStopAtr": 0.4, "maxStopAtr": 1.0, "backstop": 1.5, "target": 2.0, "closeStops": True}
 
 
 def log(msg):
@@ -140,6 +144,9 @@ weaker evidence (pay, taxes, pre-planned 10b5-1 sales) unless it is unusually he
 
 DAY book (experiment): from tomorrow's in-play candidates choose at most 8 tickers for the rule-based day trades and
 a bias for each (long, short, both, or skip), from the size of today's move, the volume behind it and the backdrop.
+The rules never trade the open: from 9:30 to 11:00 they only score each ticker's direction (VWAP, VWAP slope, place in
+the 90-minute range, strength vs QQQ, up/down volume, QQQ's own trend), then trade only that direction. Your bias is a
+filter on that read: long or short allows only that side; use both when you want the first 90 minutes to decide.
 
 journal: 4-6 plain sentences on today: what the books did, whether the rules behaved as intended, one lesson or
 thing to watch. marketNote: 2-3 sentences on the backdrop for tomorrow. Use only the symbols you are given. Be brief
@@ -173,7 +180,8 @@ day-trade list. You now see pre-market prices.
 Swing orders: keep or cancel each. Cancel only for a concrete reason, such as a gap that already used up most of the
 expected move or that breaks the setup. A gap of more than 1 ATR past the signal close is cancelled automatically at
 the open anyway. Open positions: you may close one at the open only with a specific reason; the stop handles most
-risk. Day list: confirm or change each bias (long, short, both, skip) given the gap. marketNote: 1-2 sentences. Use
+risk. Day list: confirm or change each bias (long, short, both, skip) given the gap; remember no day trade happens
+before 11:00, when the first 90 minutes have set the direction, so "both" is often the right answer after a big gap. marketNote: 1-2 sentences. Use
 only the symbols you are given. Be brief and concrete."""
 
 SCHEMA_PREMARKET = {
@@ -745,6 +753,143 @@ def vwap(df):
     return (tp * df["Volume"]).cumsum() / df["Volume"].cumsum().replace(0, np.nan)
 
 
+def read_90(b, v, q, qv, atr, P=DAY):
+    """Direction read from the observation window (bars that closed before P['observeUntil'], 9:30-11:00).
+    Seven votes of +1 (long), -1 (short) or 0; a total of +/-readNeed or more is a read, anything less is neutral."""
+    until = P["observeUntil"]
+    t = b.index.strftime("%H:%M")
+    m = t < until
+    w, vw = b[m], v[m]
+    if len(w) < 12 or not atr:
+        return None
+    px, op = float(w["Close"].iloc[-1]), float(w["Open"].iloc[0])
+    vwe = float(vw.iloc[-1])
+    hi, lo = float(w["High"].max()), float(w["Low"].min())
+    pos = (px - lo) / (hi - lo) if hi > lo else 0.5
+    held = float((w["Close"] > vw).mean())                          # share of 5-minute closes above VWAP
+    slope = (vwe - float(vw.iloc[min(6, len(vw) - 1)])) / atr       # VWAP change since 10:00, in daily ranges
+    qm = q.index.strftime("%H:%M") < until if len(q) else None
+    qw = q[qm] if len(q) else q
+    if len(qw):
+        q_chg = (float(qw["Close"].iloc[-1]) / float(qw["Open"].iloc[0]) - 1) * 100
+        q_vote = 1 if float(qw["Close"].iloc[-1]) > float(qv[qm].iloc[-1]) else -1
+    else:
+        q_chg, q_vote = 0.0, 0
+    chg = (px / op - 1) * 100
+    rs = (chg - q_chg) / (atr / px * 100)                           # move vs QQQ since the open, in daily ranges
+    upv = float(w["Volume"][w["Close"] > w["Open"]].sum())
+    dnv = float(w["Volume"][w["Close"] < w["Open"]].sum())
+    udv = upv / dnv if dnv else 2.0
+    s3 = lambda x, a, b_: 1 if x >= a else -1 if x <= b_ else 0
+    votes = {"vwap": 1 if px > vwe else -1, "held": s3(held, 0.7, 0.3), "slope": s3(slope, 0.1, -0.1),
+             "range": s3(pos, 0.65, 0.35), "vsQQQ": s3(rs, 0.2, -0.2), "volume": s3(udv, 1.3, 1 / 1.3), "market": q_vote}
+    score = sum(votes.values())
+    need = P["readNeed"]
+    return {"read": "long" if score >= need else "short" if score <= -need else "neutral", "score": score, "votes": votes,
+            "px": round(px, 4), "vwap": round(vwe, 4), "hi": round(hi, 4), "lo": round(lo, 4), "pos": round(pos, 2),
+            "held": round(held, 2), "slope": round(slope, 2), "rs": round(rs, 2), "udv": round(udv, 2), "chg": round(chg, 2)}
+
+
+def day_session(day, q, tickers, equity0, P=DAY):
+    """One session of the day book. 9:30-11:00: watch only and score each ticker's direction. After 11:00: trade only in
+    the direction of that read (and of the evening bias), at most one trade per stock. Every decision uses only bars
+    that had already closed. Returns (trades, reads, number of signals)."""
+    until, slip = P["observeUntil"], P["slippage"]
+    qv = vwap(q) if len(q) else q
+    risk_amt = equity0 * P["riskPct"] / 100
+    signals, reads = [], []
+    for t in tickers:
+        if t.get("bias") == "skip":
+            continue
+        s = t["s"]
+        if s not in day.columns.get_level_values(0):
+            continue
+        b = day[s].dropna(how="all")
+        if len(b) < 40:
+            continue
+        v = vwap(b)
+        atr = t["atr"]
+        r = read_90(b, v, q, qv, atr, P)
+        if not r:
+            continue
+        times = b.index.strftime("%H:%M")
+        last = b[times <= P["exitBy"]]
+        after = (float(last["Close"].iloc[-1]) / r["px"] - 1) * 100
+        rec = {"s": s, "bias": t.get("bias", "both"), **r, "after": round(after, 2), "afterAtr": round(after / (atr / r["px"] * 100), 2),
+               "right": None if r["read"] == "neutral" else (after > 0) == (r["read"] == "long"), "traded": None}
+        reads.append(rec)
+        side = r["read"] if r["read"] != "neutral" and t.get("bias", "both") in ("both", r["read"]) else None
+        if not side:
+            rec["traded"] = "no read" if r["read"] == "neutral" else f"read {r['read']}, bias {t.get('bias')}"
+            continue
+        sign = 1 if side == "long" else -1
+        edge, mid = (r["hi"] if sign > 0 else r["lo"]), (r["hi"] + r["lo"]) / 2
+        for i in range(3, len(b)):
+            tm = times[i]
+            if tm < until:
+                continue
+            if tm > P["lastEntry"]:
+                break
+            cl, op_, h_, l_ = (float(b[k].iloc[i]) for k in ("Close", "Open", "High", "Low"))
+            vw = float(v.iloc[i])
+            sig = None
+            if sign * (cl - edge) > 0 and sign * (cl - vw) > 0:
+                # breaks out of the 90-minute range in the read's direction: stop beyond VWAP or the range middle
+                sig = ("range90", (min(vw, mid) if sign > 0 else max(vw, mid)) - sign * 0.1 * atr)
+            elif (all(sign * (float(b["Close"].iloc[j]) - float(v.iloc[j])) > 0 for j in range(i - 3, i))
+                  and ((sign > 0 and l_ <= vw + 0.1 * atr) or (sign < 0 and h_ >= vw - 0.1 * atr))
+                  and sign * (cl - vw) > 0 and sign * (cl - op_) > 0):
+                # trend intact, dips to VWAP and closes back on the trend side: stop beyond the dip
+                sig = ("pullback", (l_ if sign > 0 else h_) - sign * 0.25 * atr)
+            if sig:
+                d = min(max(sign * (cl - sig[1]), P["minStopAtr"] * atr), P["maxStopAtr"] * atr)
+                signals.append((b.index[i], s, sig[0], side, i, cl, d, rec))
+                break
+        if not any(x[1] == s for x in signals):
+            rec["traded"] = "no entry signal"
+    signals.sort(key=lambda x: x[0])
+    trades = []
+    for ts, s, strat, side, i, px, d, rec in signals[:P["maxTrades"]]:
+        b = day[s].dropna(how="all")
+        sign = 1 if side == "long" else -1
+        entry = px * (1 + sign * slip)
+        stop, back = entry - sign * d, entry - sign * P["backstop"] * d
+        target = entry + sign * P["target"] * d if P.get("target") else None
+        shares = math.floor(min(risk_amt / d, equity0 * P["maxPositionPct"] / 100 / entry))
+        if shares < 1:
+            continue
+        exit_px = exit_t = why = None
+        for j in range(i + 1, len(b)):
+            hi_, lo_, op, cl = (float(b[k].iloc[j]) for k in ("High", "Low", "Open", "Close"))
+            tm = b.index[j].strftime("%H:%M")
+            if (sign > 0 and lo_ <= back) or (sign < 0 and hi_ >= back):
+                exit_px, why = (min(op, back) if sign > 0 else max(op, back)), "hard stop"
+            elif target is not None and ((sign > 0 and hi_ >= target) or (sign < 0 and lo_ <= target)):
+                exit_px, why = target, f"target ({P['target']:g}R)"
+            elif P["closeStops"] and sign * (cl - stop) <= 0:
+                exit_px, why = cl, "stop (5-min close)"
+            elif not P["closeStops"] and ((sign > 0 and lo_ <= stop) or (sign < 0 and hi_ >= stop)):
+                exit_px, why = (min(op, stop) if sign > 0 else max(op, stop)), "stop"
+            elif tm >= P["exitBy"]:
+                exit_px, why = cl, "end of day"
+            if exit_px is not None:
+                exit_t = tm
+                break
+        if exit_px is None:
+            exit_px, exit_t, why = float(b["Close"].iloc[-1]), b.index[-1].strftime("%H:%M"), "end of day"
+        fill = exit_px * (1 - sign * slip)
+        pnl = sign * (fill - entry) * shares
+        rec["traded"] = strat
+        trades.append({"s": s, "strategy": strat, "side": side, "entryTime": ts.strftime("%H:%M"), "entry": round(entry, 4),
+                       "stop": round(stop, 4), "hardStop": round(back, 4), "target": round(target, 4) if target else None,
+                       "shares": shares, "exitTime": exit_t, "exit": round(fill, 4), "pnl": round(pnl, 2),
+                       "pnlPct": round(sign * (fill / entry - 1) * 100, 2), "r": round(pnl / (d * shares), 2), "reason": why,
+                       "readScore": rec["score"]})
+    for x in signals[P["maxTrades"]:]:
+        x[7]["traded"] = "daily trade limit"
+    return trades, reads, len(signals)
+
+
 def replay_day(st, date, events):
     """Run the plan fixed before the open against the day's 5-minute bars (no hindsight)."""
     import yfinance as yf
@@ -770,85 +915,21 @@ def replay_day(st, date, events):
         book["days"] = (book["days"] + [{"date": date, "trades": 0, "pnl": 0.0, "signals": 0, "note": "market closed or no data"}])[-260:]
         return
     q = day["QQQ"].dropna(how="all")
-    qv = vwap(q)
     equity0 = book["equity"]
-    risk_amt = equity0 * DAY["riskPct"] / 100
-    signals = []
-    for t in active:
-        s = t["s"]
-        if s not in day.columns.get_level_values(0):
-            continue
-        b = day[s].dropna(how="all")
-        if len(b) < 20:
-            continue
-        v = vwap(b)
-        times = [x.strftime("%H:%M") for x in b.index]
-        atr = t["atr"]
-        orb = b.iloc[:3]
-        orh, orl = float(orb["High"].max()), float(orb["Low"].min())
-        rng_ok = 0.1 * atr <= orh - orl <= 0.8 * atr
-        for i in range(3, len(b)):
-            tm = times[i]
-            if tm > DAY["lastEntry"]:
-                break
-            cl, vw = float(b["Close"].iloc[i]), float(v.iloc[i])
-            qc = float(q["Close"].reindex([b.index[i]]).iloc[0]) if b.index[i] in q.index else None
-            qw = float(qv.reindex([b.index[i]]).iloc[0]) if b.index[i] in qv.index else None
-            mkt_up = qc is not None and qw is not None and qc > qw
-            mkt_dn = qc is not None and qw is not None and qc < qw
-            if rng_ok and not any(x[1] == s and x[2] == "orb15" for x in signals):
-                if t["bias"] in ("long", "both") and cl > orh and cl > vw and mkt_up:
-                    signals.append((b.index[i], s, "orb15", "long", i, cl, max(orl, cl - 0.5 * atr)))
-                elif t["bias"] in ("short", "both") and cl < orl and cl < vw and mkt_dn:
-                    signals.append((b.index[i], s, "orb15", "short", i, cl, min(orh, cl + 0.5 * atr)))
-            if tm >= "10:30" and i >= 6 and not any(x[1] == s and x[2] == "vwap" for x in signals):
-                above = all(float(b["Close"].iloc[j]) > float(v.iloc[j]) for j in range(i - 6, i))
-                below = all(float(b["Close"].iloc[j]) < float(v.iloc[j]) for j in range(i - 6, i))
-                lo, hi_, op = float(b["Low"].iloc[i]), float(b["High"].iloc[i]), float(b["Open"].iloc[i])
-                if t["bias"] in ("long", "both") and above and v.iloc[i] > v.iloc[i - 6] and lo <= vw * 1.0015 and cl > vw and cl > op and mkt_up:
-                    signals.append((b.index[i], s, "vwap", "long", i, cl, min(lo, vw) - 0.15 * atr))
-                elif t["bias"] in ("short", "both") and below and v.iloc[i] < v.iloc[i - 6] and hi_ >= vw * 0.9985 and cl < vw and cl < op and mkt_dn:
-                    signals.append((b.index[i], s, "vwap", "short", i, cl, max(hi_, vw) + 0.15 * atr))
-    signals.sort(key=lambda x: x[0])
-    trades = []
-    for ts, s, strat, side, i, px, stop in signals[:DAY["maxTrades"]]:
-        b = day[s].dropna(how="all")
-        sign = 1 if side == "long" else -1
-        entry = px * (1 + sign * DAY["slippage"])
-        risk_ps = sign * (entry - stop)
-        if risk_ps <= 0:
-            continue
-        shares = math.floor(min(risk_amt / risk_ps, equity0 * DAY["maxPositionPct"] / 100 / entry))
-        if shares < 1:
-            continue
-        target = entry + sign * 2 * risk_ps
-        exit_px, exit_t, why = None, None, None
-        for j in range(i + 1, len(b)):
-            hi_, lo, op, cl = (float(b[k].iloc[j]) for k in ("High", "Low", "Open", "Close"))
-            tm = b.index[j].strftime("%H:%M")
-            if (side == "long" and lo <= stop) or (side == "short" and hi_ >= stop):
-                exit_px, why = (min(op, stop) if side == "long" else max(op, stop)), "stop"
-            elif (side == "long" and hi_ >= target) or (side == "short" and lo <= target):
-                exit_px, why = target, "target (2R)"
-            elif tm >= DAY["exitBy"]:
-                exit_px, why = cl, "end of day"
-            if exit_px is not None:
-                exit_t = tm
-                break
-        if exit_px is None:
-            exit_px, exit_t, why = float(b["Close"].iloc[-1]), b.index[-1].strftime("%H:%M"), "end of day"
-        fill = exit_px * (1 - sign * DAY["slippage"])
-        pnl = sign * (fill - entry) * shares
-        trades.append({"date": date, "s": s, "strategy": strat, "side": side, "entryTime": ts.strftime("%H:%M"), "entry": round(entry, 4),
-                       "stop": round(stop, 4), "target": round(target, 4), "shares": shares, "exitTime": exit_t, "exit": round(fill, 4),
-                       "pnl": round(pnl, 2), "pnlPct": round(sign * (fill / entry - 1) * 100, 2), "r": round(pnl / (risk_ps * shares), 2), "reason": why})
+    trades, reads, n_sig = day_session(day, q, active, equity0)
+    for t in trades:
+        t["date"] = date
     pnl = sum(t["pnl"] for t in trades)
     book["equity"] = round(equity0 + pnl, 2)
     book["trades"] = (book["trades"] + trades)[-400:]
+    book["reads"] = (book.get("reads", []) + [{"date": date, **r} for r in reads])[-800:]
     book["equityCurve"] = [e for e in book["equityCurve"] if e["d"] != date] + [{"d": date, "equity": book["equity"]}]
-    book["days"] = (book["days"] + [{"date": date, "trades": len(trades), "pnl": round(pnl, 2), "signals": len(signals)}])[-260:]
+    book["days"] = (book["days"] + [{"date": date, "trades": len(trades), "pnl": round(pnl, 2), "signals": n_sig}])[-260:]
     book["lastReplay"] = date
-    events.append(f"Day book: {len(trades)} trades from {len(signals)} signals, {pnl / equity0 * 100:+.2f}%")
+    calls = [r for r in reads if r["read"] != "neutral"]
+    events.append(f"Day book: 90-minute reads {sum(r['read'] == 'long' for r in calls)} long, {sum(r['read'] == 'short' for r in calls)} short, "
+                  f"{len(reads) - len(calls)} neutral ({sum(1 for r in calls if r['right'])} of {len(calls)} right by the close); "
+                  f"{len(trades)} trades, {pnl / equity0 * 100:+.2f}%")
     for t in trades:
         events.append(f"  {t['strategy']} {t['side']} {t['s']} {t['entryTime']}-{t['exitTime']}: {t['r']:+.2f}R ({t['reason']})")
 
@@ -1040,6 +1121,7 @@ def run_morning(st):
 
 def run(mode="close"):
     st = load_state()
+    st["rules"] = {"swing": SWING, "day": DAY}
     if mode == "morning":
         run_morning(st)
     elif run_close(st) == "retry":

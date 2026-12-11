@@ -1046,7 +1046,11 @@ const hideS = hiddenLines.has("SENT") ? "none" : null;
 
   // ---------- LLM paper trades ----------
   const SETUP_TXT = { breakout: "Breakout", pullback: "Pullback", insider: "Insider buying", breakdown: "Breakdown" };
-  const STRAT_TXT = { orb15: "Opening-range breakout", vwap: "VWAP pullback" };
+  const STRAT_TXT = { range90: "90-min range breakout", pullback: "Pullback to VWAP", orb15: "Opening-range breakout (old rules)", vwap: "VWAP pullback (old rules)" };
+  const VOTE_TXT = { vwap: ["VWAP", "Price above (▲) or below (▼) VWAP at 11:00"], held: ["Held", "Closed on one side of VWAP for 70%+ of the 5-minute bars"],
+    slope: ["Slope", "VWAP rising or falling since 10:00"], range: ["Range", "In the top or bottom third of its 9:30–11:00 range"],
+    vsQQQ: ["vs QQQ", "Up or down more than QQQ since the open, in daily ranges"], volume: ["Volume", "Volume on up bars vs down bars, 1.3× or more"],
+    market: ["QQQ", "QQQ above or below its own VWAP"] };
   const NOTE_TXT = { close: "Evening journal", outlook: "Outlook for the next session", premarket: "Pre-market check", morning: "Morning" };
   const ppSort = { watch: { key: "rank", dir: -1 } };
   const rTxt = (v) => (v == null ? "–" : (v > 0 ? "+" : "") + Number(v).toFixed(2) + "R");
@@ -1234,13 +1238,30 @@ const hideS = hiddenLines.has("SENT") ? "none" : null;
     const p = d.day.plan;
     if (!p) { $("#pp-plan").innerHTML = emptyBox("No plan yet: the evening run makes the next session's list."); return; }
     const checked = p.checkedAt ? `checked pre-market by ${byTxt(p.checkedBy)} at ${whenTxt(p.checkedAt)}` : "pre-market check not run yet";
-    $("#pp-plan").innerHTML = `<p class="pp-meta">Plan for <b>${dShort(p.date)}</b> · picked by ${byTxt(p.by)} at ${whenTxt(p.madeAt)} · ${checked}</p>` +
+    $("#pp-plan").innerHTML = `<p class="pp-meta">Plan for <b>${dShort(p.date)}</b> · picked by ${byTxt(p.by)} at ${whenTxt(p.madeAt)} · ${checked} · no trades before 11:00: the first 90 minutes set the direction</p>` +
       (p.tickers.length ? `<div class="table-wrap"><table><thead><tr><th class="l">Ticker</th><th class="l">Company</th><th>Move that day</th><th>Week</th><th>Volume vs normal</th><th>Daily range (ATR)</th><th>Pre-market gap</th><th class="l">Insiders, 30 days</th><th class="l">Bias</th><th class="l">Note</th></tr></thead><tbody>` +
         p.tickers.map((t) => `<tr${t.bias === "skip" ? ' class="dim"' : ""}><td class="l"><a class="sym" href="${quote(t.s)}" target="_blank" rel="noopener">${esc(t.s)}</a></td><td class="l name" title="${esc(t.name)}">${esc(t.name || "")}</td>
           <td class="${cls(t.r1d)}"><b>${sgn(t.r1d)}</b></td><td class="${cls(t.r1w)}">${sgn(t.r1w)}</td><td>${t.relVol == null ? "–" : fmt(t.relVol, 1) + "×"}</td><td>${fmt(t.atrPct, 1)}%</td>
           <td class="${cls(t.preGap)}">${sgn(t.preGap, 2)}</td><td class="l">${insChips(t.insider)}</td><td class="l">${sidePill(t.bias)}${t.biasEvening ? ` <span class="muted">was ${esc(t.biasEvening)}</span>` : ""}</td><td class="note">${esc(t.note || "")}</td></tr>`).join("") + "</tbody></table></div>"
         : emptyBox("Claude skipped every candidate for this session: no day trades.")) +
       (p.watchedButSkipped.length ? `<p class="fine">Also in play, not picked: ${p.watchedButSkipped.map(esc).join(", ")}</p>` : "");
+  }
+
+  function paperReads(d) {
+    const rs = d.day.reads || [];
+    if (!rs.length) { $("#pp-reads").innerHTML = emptyBox("The first read is recorded after the next replayed session."); return; }
+    const last = rs[rs.length - 1].date, today = rs.filter((r) => r.date === last);
+    const calls = rs.filter((r) => r.read !== "neutral"), right = calls.filter((r) => r.right).length;
+    const sideStat = (side) => { const c = calls.filter((r) => r.read === side); return c.length ? `${side} ${c.filter((r) => r.right).length}/${c.length}` : ""; };
+    const chip = (k, v) => `<span class="sig ${v > 0 ? "buy" : v < 0 ? "sell" : "routine"}" title="${esc(VOTE_TXT[k][1])}">${VOTE_TXT[k][0]} ${v > 0 ? "▲" : v < 0 ? "▼" : "–"}</span>`;
+    $("#pp-reads").innerHTML = `<p class="pp-meta">${dShort(last)}: what the first 90 minutes said, and what the stock did from 11:00 to the close. So far: <b>${calls.length ? Math.round((right / calls.length) * 100) + "%" : "–"}</b> of ${calls.length} calls right (${[sideStat("long"), sideStat("short")].filter(Boolean).join(", ") || "none"}), ${rs.length - calls.length} neutral.</p>` +
+      `<div class="table-wrap"><table><thead><tr><th class="l">Ticker</th><th class="l">Bias</th><th class="l">Read at 11:00</th><th class="l">The seven votes</th><th>9:30–11:00</th><th>vs QQQ</th><th>Up/down volume</th><th>11:00 → close</th><th class="l">Right?</th><th class="l">Trade</th></tr></thead><tbody>` +
+      today.map((r) => `<tr><td class="l"><a class="sym" href="${quote(r.s)}" target="_blank" rel="noopener">${esc(r.s)}</a></td><td class="l">${sidePill(r.bias)}</td>
+        <td class="l">${r.read === "neutral" ? '<span class="pill neutral">neutral</span>' : sidePill(r.read)} <span class="muted">${r.score > 0 ? "+" : ""}${r.score} of 7</span></td>
+        <td class="l">${Object.keys(VOTE_TXT).map((k) => chip(k, (r.votes || {})[k] || 0)).join("")}</td>
+        <td class="${cls(r.chg)}">${sgn(r.chg, 2)}</td><td class="${cls(r.rs)}">${r.rs == null ? "–" : (r.rs > 0 ? "+" : "") + fmt(r.rs, 2) + " ATR"}</td><td>${fmt(r.udv, 2)}</td>
+        <td class="${cls(r.after)}"><b>${sgn(r.after, 2)}</b></td><td class="l">${r.right == null ? '<span class="muted">–</span>' : r.right ? '<span class="pos">✓</span>' : '<span class="neg">✗</span>'}</td>
+        <td class="l">${esc(STRAT_TXT[r.traded] || r.traded || "–")}</td></tr>`).join("") + "</tbody></table></div>";
   }
 
   function paperDayTrades(d) {
@@ -1274,6 +1295,7 @@ const hideS = hiddenLines.has("SENT") ? "none" : null;
     paperWatch();
     paperClosed(d);
     paperPlan(d);
+    paperReads(d);
     paperDayTrades(d);
   }
 

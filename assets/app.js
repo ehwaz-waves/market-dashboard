@@ -826,7 +826,7 @@ const hideS = hiddenLines.has("SENT") ? "none" : null;
   const money = (v) => (v == null ? "–" : (v < 0 ? "−" : "") + "$" + (Math.abs(v) >= 1e9 ? (Math.abs(v) / 1e9).toFixed(2) + "B" : Math.abs(v) >= 1e6 ? (Math.abs(v) / 1e6).toFixed(1) + "M" : Math.abs(v) >= 1e3 ? Math.round(Math.abs(v) / 1e3) + "K" : Math.round(Math.abs(v))));
   const MICRO = 300;  // $M: below this, market caps and "% of the company" get unreliable and trades are noisy
   const ROLE_TXT = { top: "Top exec", officer: "Officer", director: "Director", owner: "10% owner" };
-  const insSort = { unusual: { key: "score", dir: -1 }, companies: { key: "rank", dir: -1 } };
+  const insSort = { unusual: { key: "date", dir: -1 }, companies: { key: "rank", dir: -1 } };
 
   // Company-level signals for a window: clusters, and a change of pace vs the 60 days before (30-day window only).
   function insSignals(c, win) {

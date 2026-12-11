@@ -874,8 +874,8 @@ def run_close(st):
         return "retry"
     today = common.iso(C["SPY"].dropna().index[-1])
     if not common.session_is_final(dt.date.fromisoformat(today)):
-        log(f"the {today} session has not closed yet: nothing to do")
-        return
+        log(f"the {today} session has not closed yet (final from 4:15pm ET): stopping without changes (try again later)")
+        return "retry"
     book = st["swing"]
     events = []
     if book.get("lastClose") == today:

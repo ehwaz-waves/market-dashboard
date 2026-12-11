@@ -2,9 +2,11 @@ name: LLM paper trades (evening review + pre-market check)
 
 on:
   schedule:
-    # Weekdays 22:15 UTC = 5:15pm EST / 6:15pm EDT: fills, stops, new ideas, day-trade replay, Claude's review,
-    # tomorrow's plan. (Kept well before midnight UTC, when Yahoo has served blank daily bars.)
-    - cron: "15 22 * * 1-5"
+    # Right after the close: day-trade replay, fills, stops, new ideas, Claude's review, tomorrow's plan.
+    # Weekdays 21:20 UTC = 4:20pm EST / 5:20pm EDT. GitHub often starts scheduled runs late (up to ~1.5 h) and
+    # sometimes drops one, so 22:30 UTC is a backup; whichever runs second finds the session done and changes nothing.
+    - cron: "20 21 * * 1-5"
+    - cron: "30 22 * * 1-5"
     # Weekdays 11:30 UTC = 6:30am EST / 7:30am EDT: pre-market check. Scheduled runs often start an hour late,
     # so this leaves room; a run that starts after 9:30 ET changes nothing.
     - cron: "30 11 * * 1-5"
@@ -39,7 +41,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MODE: ${{ github.event.schedule == '30 11 * * 1-5' && 'morning' || inputs.mode || 'close' }}
-        # Exit code 75 = Yahoo's prices for the day aren't complete yet: nothing was saved, so wait and try again.
+        # Exit code 75 = the session hasn't closed yet or Yahoo's prices aren't complete: nothing was saved, so wait and retry.
         run: |
           for i in 1 2 3 4; do
             rc=0; python -m pipeline paper --mode "$MODE" || rc=$?

@@ -35,7 +35,7 @@ Angular: copy `angular/market-data.service.ts` and `market-data.models.ts` into 
 - `risk.yml`: weekdays 21:30 UTC (1:30pm PST / 2:30pm PDT)
 - `screen.yml`: weekdays 12:40 UTC (7:40am EST / 8:40am EDT)
 - `insider.yml`: weekdays 23:30 UTC (6:30pm EST / 7:30pm EDT)
-- `paper.yml`: weekdays 22:15 UTC (evening review: fills, stops, new ideas, day-trade replay, tomorrow's plan) and 11:30 UTC (pre-market check; it changes nothing if it starts after the 9:30 ET open)
+- `paper.yml`: weekdays 21:20 UTC, right after the close, with a 22:30 UTC backup (day-trade replay, fills, stops, new ideas, Claude's review, tomorrow's plan), and 11:30 UTC (pre-market check; it changes nothing if it starts after the 9:30 ET open)
 
 Any of them can also be started by hand from the Actions tab ("Run workflow").
 

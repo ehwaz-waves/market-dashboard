@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T21:22:10Z",
+  "generatedAt": "2026-12-14T22:45:30Z",
   "asOf": "2026-12-14",
   "weighting": "equal weight",
   "portfolio": {
@@ -240,7 +240,7 @@
       },
       {
         "t": "2026-12-09T15:30",
-        "pnl": 0.359
+        "pnl": 0.361
       },
       {
         "t": "2026-12-10T09:30",
@@ -268,7 +268,7 @@
       },
       {
         "t": "2026-12-10T15:30",
-        "pnl": 3.869
+        "pnl": 3.87
       },
       {
         "t": "2026-12-11T09:30",
@@ -324,7 +324,7 @@
       },
       {
         "t": "2026-12-14T15:30",
-        "pnl": 6.371
+        "pnl": 6.372
       }
     ]
   },
@@ -878,7 +878,7 @@
       },
       {
         "t": "2026-12-09T15:30",
-        "pnl": 1.235
+        "pnl": 1.233
       },
       {
         "t": "2026-12-10T09:30",
@@ -1514,7 +1514,7 @@
       },
       {
         "t": "2026-12-09T15:30",
-        "pnl": -10.371
+        "pnl": -10.359
       },
       {
         "t": "2026-12-10T09:30",
@@ -1978,7 +1978,7 @@
       },
       {
         "t": "2026-12-10T15:30",
-        "pnl": 6.547
+        "pnl": 6.555
       },
       {
         "t": "2026-12-11T09:30",
@@ -2034,7 +2034,7 @@
       },
       {
         "t": "2026-12-14T15:30",
-        "pnl": 8.491
+        "pnl": 8.494
       }
     ]
   },
@@ -2050,8 +2050,8 @@
       "dayPct": -1.77,
       "pnlPct": 7.12,
       "aboveWater": true,
-      "volume": 46054798.0,
-      "relVolume": 1.06,
+      "volume": 46435656.0,
+      "relVolume": 1.07,
       "shortPctFloat": 1.14,
       "daysToCover": 3.23,
       "shortInterestDate": "2026-11-30",
@@ -2123,9 +2123,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 4,
-        "bearish": 11,
-        "bullShare": 27.0
+        "bullish": 6,
+        "bearish": 12,
+        "bullShare": 33.0
       },
       "exit": {
         "status": "holding",
@@ -2200,7 +2200,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "58% bullish (prior avg 63%)"
+            "detail": "57% bullish (prior avg 63%)"
           },
           {
             "name": "Analysts",
@@ -3020,7 +3020,7 @@
         "delta": -0.336,
         "gamma": 0.00353,
         "thetaPerDay": -3.13,
-        "vegaPerPoint": 127.19,
+        "vegaPerPoint": 127.18,
         "probItm": 45.6,
         "intrinsic": 0.0,
         "breakeven": 299.2,
@@ -3160,7 +3160,7 @@
       "dayPct": -1.17,
       "pnlPct": 5.32,
       "aboveWater": true,
-      "volume": 2851743.0,
+      "volume": 2853001.0,
       "relVolume": 1.2,
       "shortPctFloat": 2.0,
       "daysToCover": 3.23,
@@ -3168,7 +3168,7 @@
       "fiftyTwoWeekHigh": 1123.67,
       "fiftyTwoWeekLow": 844.06,
       "targetMeanPrice": 1115.78,
-      "trailingPE": 47.3,
+      "trailingPE": 49.9,
       "daily": [
         {
           "date": "2026-11-27",
@@ -3234,8 +3234,8 @@
       "stocktwits": {
         "messages": 60,
         "bullish": 12,
-        "bearish": 11,
-        "bullShare": 52.0
+        "bearish": 12,
+        "bullShare": 50.0
       },
       "exit": {
         "status": "holding",
@@ -3310,7 +3310,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "ok",
-            "detail": "Bullishness fading: 33% vs 59% before"
+            "detail": "Bullishness fading: 31% vs 59% before"
           },
           {
             "name": "Analysts",
@@ -4124,47 +4124,47 @@
         "pnlPct": 17.94,
         "pnlDollars": 930.0,
         "costDollars": 5185.0,
-        "iv": 0.2392,
-        "ivAtPurchase": 0.2565,
+        "iv": 0.2381,
+        "ivAtPurchase": 0.2554,
         "realizedVol30d": 0.2127,
-        "delta": -0.315,
-        "gamma": 0.00136,
-        "thetaPerDay": -7.29,
-        "vegaPerPoint": 385.88,
-        "probItm": 41.0,
+        "delta": -0.316,
+        "gamma": 0.00137,
+        "thetaPerDay": -7.34,
+        "vegaPerPoint": 386.13,
+        "probItm": 41.2,
         "intrinsic": 0.0,
         "breakeven": 938.15,
         "stock": 1036.56,
-        "atStop": 47.92,
-        "atTarget": 204.95,
-        "afterGap": 43.52,
-        "halfPremiumAt": 1193.88,
+        "atStop": 47.88,
+        "atTarget": 205.47,
+        "afterGap": 43.46,
+        "halfPremiumAt": 1193.25,
         "rate": 0.0426,
-        "dividendYield": 0.004,
+        "dividendYield": 0.0053,
         "series": [
           [
             "2026-11-27",
             51.85,
             1097.81,
-            0.2565
+            0.2554
           ],
           [
             "2026-11-30",
             52.42,
             1079.73,
-            0.2463
+            0.2452
           ],
           [
             "2026-12-02",
             50.6,
             1090.29,
-            0.2491
+            0.248
           ],
           [
             "2026-12-03",
             45.94,
             1095.26,
-            0.24
+            0.2389
           ],
           [
             "2026-12-04",
@@ -4206,29 +4206,29 @@
             "2026-12-14",
             61.15,
             1036.56,
-            0.2392
+            0.2381
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "ok",
-            "detail": "In profit +17.9%. If COST closes at the $1083.01 stop, the put would be worth about $47.92 (-8% vs the $51.85 you paid, if IV is unchanged)"
+            "detail": "In profit +17.9%. If COST closes at the $1083.01 stop, the put would be worth about $47.88 (-8% vs the $51.85 you paid, if IV is unchanged)"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $766.34 take-profit level, the put would be worth about $204.95 (+295% vs what you paid)"
+            "detail": "At the $766.34 take-profit level, the put would be worth about $205.47 (+296% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($25.93) if COST rises to about $1193.88 (+15.2% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($25.93) if COST rises to about $1193.25 (+15.1% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $51.85 premium, even if COST gaps up overnight. A +6% one-day jump from here would cut it to about $43.52."
+            "detail": "The $51.85 premium, even if COST gaps up overnight. A +6% one-day jump from here would cut it to about $43.46."
           },
           {
             "name": "Time decay",
@@ -4238,7 +4238,7 @@
           {
             "name": "Implied volatility",
             "status": "info",
-            "detail": "IV 23.9% (was 25.7% at purchase); the stock's own moves over 30 days annualize to 21%. Each IV point moves its value about 6.3%."
+            "detail": "IV 23.8% (was 25.5% at purchase); the stock's own moves over 30 days annualize to 21%. Each IV point moves its value about 6.3%."
           },
           {
             "name": "Bid-ask spread",
@@ -4264,7 +4264,7 @@
       "dayPct": -1.26,
       "pnlPct": 7.16,
       "aboveWater": true,
-      "volume": 19685731.0,
+      "volume": 19696771.0,
       "relVolume": 0.88,
       "shortPctFloat": 2.16,
       "daysToCover": 3.7,
@@ -4272,7 +4272,7 @@
       "fiftyTwoWeekHigh": 135.16,
       "fiftyTwoWeekLow": 102.15,
       "targetMeanPrice": 136.8,
-      "trailingPE": 46.6,
+      "trailingPE": 44.4,
       "daily": [
         {
           "date": "2026-11-27",
@@ -4337,9 +4337,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 15,
-        "bearish": 7,
-        "bullShare": 68.0
+        "bullish": 13,
+        "bearish": 8,
+        "bullShare": 62.0
       },
       "exit": {
         "status": "holding",
@@ -4414,7 +4414,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "ok",
-            "detail": "Bullishness fading: 54% vs 70% before"
+            "detail": "Bullishness fading: 50% vs 70% before"
           },
           {
             "name": "Analysts",
@@ -5228,53 +5228,53 @@
         "pnlPct": 36.6,
         "pnlDollars": 284.0,
         "costDollars": 776.0,
-        "iv": 0.2809,
-        "ivAtPurchase": 0.2842,
+        "iv": 0.281,
+        "ivAtPurchase": 0.2843,
         "realizedVol30d": 0.2293,
         "delta": -0.36,
-        "gamma": 0.01028,
+        "gamma": 0.01027,
         "thetaPerDay": -1.13,
-        "vegaPerPoint": 47.92,
+        "vegaPerPoint": 47.91,
         "probItm": 47.8,
         "intrinsic": 0.0,
         "breakeven": 112.24,
         "stock": 122.6,
         "atStop": 8.52,
-        "atTarget": 26.76,
+        "atTarget": 26.75,
         "afterGap": 7.04,
-        "halfPremiumAt": 150.42,
+        "halfPremiumAt": 150.43,
         "rate": 0.0426,
-        "dividendYield": 0.0079,
+        "dividendYield": 0.0078,
         "series": [
           [
             "2026-11-27",
             7.76,
             132.87,
-            0.2842
+            0.2843
           ],
           [
             "2026-11-30",
             8.35,
             129.77,
-            0.2792
+            0.2793
           ],
           [
             "2026-12-01",
             8.86,
             127.1,
-            0.2732
+            0.2733
           ],
           [
             "2026-12-02",
             9.06,
             126.39,
-            0.2729
+            0.273
           ],
           [
             "2026-12-03",
             9.4,
             125.79,
-            0.2762
+            0.2763
           ],
           [
             "2026-12-04",
@@ -5316,7 +5316,7 @@
             "2026-12-14",
             10.6,
             122.6,
-            0.2809
+            0.281
           ]
         ],
         "checks": [
@@ -5328,12 +5328,12 @@
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $92.44 take-profit level, the put would be worth about $26.76 (+245% vs what you paid)"
+            "detail": "At the $92.44 take-profit level, the put would be worth about $26.75 (+245% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($3.88) if WMT rises to about $150.42 (+22.7% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($3.88) if WMT rises to about $150.43 (+22.7% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
@@ -5374,7 +5374,7 @@
       "dayPct": -2.19,
       "pnlPct": -3.0,
       "aboveWater": false,
-      "volume": 16502691.0,
+      "volume": 16587465.0,
       "relVolume": 0.72,
       "shortPctFloat": 2.45,
       "daysToCover": 2.04,
@@ -5382,7 +5382,7 @@
       "fiftyTwoWeekHigh": 212.94,
       "fiftyTwoWeekLow": 106.37,
       "targetMeanPrice": 223.06,
-      "trailingPE": 115.7,
+      "trailingPE": 118.0,
       "daily": [
         {
           "date": "2026-11-27",
@@ -6472,7 +6472,7 @@
       "dayPct": -0.78,
       "pnlPct": 13.14,
       "aboveWater": true,
-      "volume": 6531359.0,
+      "volume": 6531362.0,
       "relVolume": 1.93,
       "shortPctFloat": 2.17,
       "daysToCover": 4.03,
@@ -6480,7 +6480,7 @@
       "fiftyTwoWeekHigh": 106.72,
       "fiftyTwoWeekLow": 67.33,
       "targetMeanPrice": 111.12,
-      "trailingPE": 11.4,
+      "trailingPE": 11.5,
       "daily": [
         {
           "date": "2026-11-27",
@@ -7553,8 +7553,8 @@
       "dayPct": -2.2,
       "pnlPct": 8.48,
       "aboveWater": true,
-      "volume": 5823395.0,
-      "relVolume": 0.8,
+      "volume": 5928619.0,
+      "relVolume": 0.81,
       "shortPctFloat": 2.91,
       "daysToCover": 2.86,
       "shortInterestDate": "2026-11-30",
@@ -7591,9 +7591,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 3,
+        "bullish": 4,
         "bearish": 12,
-        "bullShare": 20.0
+        "bullShare": 25.0
       },
       "exit": {
         "status": "under pressure",
@@ -7667,8 +7667,8 @@
           },
           {
             "name": "Crowd (Stocktwits)",
-            "status": "ok",
-            "detail": "Bullishness fading: 23% vs 37% before"
+            "status": "info",
+            "detail": "29% bullish (prior avg 37%)"
           },
           {
             "name": "Analysts",
@@ -8488,7 +8488,7 @@
         "delta": -0.292,
         "gamma": 0.00124,
         "thetaPerDay": -9.5,
-        "vegaPerPoint": 155.21,
+        "vegaPerPoint": 155.2,
         "probItm": 53.9,
         "intrinsic": 0.0,
         "breakeven": 322.85,
@@ -8496,7 +8496,7 @@
         "atStop": 57.51,
         "atTarget": 111.9,
         "afterGap": 59.36,
-        "halfPremiumAt": 645.62,
+        "halfPremiumAt": 645.61,
         "rate": 0.0426,
         "dividendYield": 0.0,
         "series": [
@@ -8545,7 +8545,7 @@
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($33.58) if PANW rises to about $645.62 (+50.1% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($33.58) if PANW rises to about $645.61 (+50.1% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
@@ -8684,9 +8684,9 @@
         },
         {
           "date": "2026-12-14",
-          "bull": 60,
-          "bear": 43,
-          "share": 58.3
+          "bull": 63,
+          "bear": 48,
+          "share": 56.8
         }
       ],
       "COST": [
@@ -8921,8 +8921,8 @@
         {
           "date": "2026-12-14",
           "bull": 4,
-          "bear": 8,
-          "share": 33.3
+          "bear": 9,
+          "share": 30.8
         }
       ],
       "WMT": [
@@ -9097,8 +9097,8 @@
         {
           "date": "2026-12-14",
           "bull": 6,
-          "bear": 5,
-          "share": 54.5
+          "bear": 6,
+          "share": 50.0
         }
       ],
       "PLTR": [
@@ -9336,9 +9336,9 @@
         },
         {
           "date": "2026-12-14",
-          "bull": 3,
+          "bull": 4,
           "bear": 10,
-          "share": 23.1
+          "share": 28.6
         }
       ]
     },
@@ -9470,7 +9470,7 @@
       },
       {
         "date": "2026-12-14",
-        "share": 48.2,
+        "share": 47.6,
         "tickers": 5
       }
     ],

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounce or Bust .com: today's sell-off next to 2000 and 2008</title>
+<meta name="description" content="SPY's 2026 decline next to the dot-com and 2008 bear markets, the odds of a rally before a bigger crash since 1928, and the news from all three eras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="crt" id="crt" hidden></div>
+
+<header class="top win" id="top">
+  <div>
+    <a class="logo" href="#top" aria-label="Bounce or Bust .com home">
+      <span class="word">Bounce <span class="or">or</span> Bust</span><span class="ball" aria-hidden="true"></span><span class="dotcom">.com</span>
+    </a>
+    <div class="tagline">Is this the rally before the crash? SPY 2026 next to 2000 and 2008.</div>
+  </div>
+  <div class="counter" title="Trading sessions since SPY's record close">
+    <div class="lbl">Trading sessions<br>since the top</div>
+    <div class="digits" id="counter" aria-live="polite"></div>
+  </div>
+  <nav class="topnav" aria-label="Sections">
+    <a class="btn" href="#charts">Charts</a>
+    <a class="btn" href="#odds">Odds</a>
+    <a class="btn" href="#history">2000 vs 2008</a>
+    <a class="btn" href="#today">Today</a>
+    <a class="btn" href="#news">News</a>
+    <button class="btn" id="fx" type="button" aria-pressed="false" title="CRT scanlines">FX</button>
+  </nav>
+</header>
+
+<div class="marquee" aria-label="Headlines from 2000, 2008 and 2026">
+  <div class="tag" id="mq-tag">LIVE</div>
+  <div class="track"><div class="run" id="mq"></div></div>
+</div>
+
+<section class="tiles" id="tiles" aria-label="Prices since the October 6 top"></section>
+<p class="tiles-note" id="tiles-note"></p>
+
+<main>
+  <div class="row main" id="charts">
+    <section class="win" aria-labelledby="ov-h">
+      <div class="bar"><h2 id="ov-h">CRASH.EXE <span class="sub">% below the top, by trading session</span></h2><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+      <div class="body">
+        <div class="toolbar">
+          <label>Index <span class="seg" id="ov-sym"><button type="button" data-v="SPY" aria-pressed="true">SPY</button><button type="button" data-v="QQQ" aria-pressed="false">QQQ</button></span></label>
+          <label>Show <span class="seg" id="ov-range"><button type="button" data-v="60" aria-pressed="true">First 60</button><button type="button" data-v="250" aria-pressed="false">First 250</button><button type="button" data-v="all" aria-pressed="false">Top → bottom</button></span></label>
+          <label title="The five past S&amp;P 500 declines whose first sessions looked most like this one (SPY only)"><input type="checkbox" id="ov-analogs"> Lookalikes</label>
+        </div>
+        <div class="screen">
+          <div class="hero" id="ov-hero"></div>
+          <div class="chartbox" id="ov-chart"></div>
+          <div class="legend" id="ov-legend"></div>
+        </div>
+        <div class="statusbar">
+          <button class="btn" type="button" id="ov-table">Prices.xls</button>
+          <span class="grow" id="ov-status"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="win" aria-labelledby="era-h">
+      <div class="bar"><h2 id="era-h">TOP2BOTTOM.EXE <span class="sub">one bear market, start to finish</span></h2><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+      <div class="body">
+        <div class="era-nav">
+          <button class="btn" type="button" id="era-prev" aria-label="Previous era">‹</button>
+          <div class="era-title" id="era-title">Dot-com 2000</div>
+          <button class="btn" type="button" id="era-next" aria-label="Next era">›</button>
+        </div>
+        <div class="screen">
+          <div class="era-head" id="era-head"></div>
+          <div class="chartbox" id="era-chart"></div>
+          <div class="rallies" id="era-rallies"></div>
+        </div>
+        <div class="statusbar">
+          <button class="btn" type="button" id="era-table">Prices.xls</button>
+          <span class="grow">Shaded: every rally of 10%+ on the way down. Dots: news (hover).</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="win" id="odds" aria-labelledby="odds-h">
+    <div class="bar"><h2 id="odds-h">ODDS.EXE <span class="sub">what happened after every 10% S&amp;P 500 drop since 1928</span></h2><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+    <div class="body">
+      <div class="toolbar">
+        <label>Sample <span class="seg" id="odds-sample">
+          <button type="button" data-v="all" aria-pressed="true">All since 1928</button>
+          <button type="button" data-v="since1950" aria-pressed="false">Since 1950</button>
+          <button type="button" data-v="matched" aria-pressed="false">Like today</button>
+        </span></label>
+        <span class="fine" id="odds-note"></span>
+      </div>
+      <div class="odds">
+        <div class="sunken panel" id="odds-rows"></div>
+        <div class="side">
+          <div class="sunken panel" id="odds-bear"></div>
+          <div class="sunken panel" id="odds-levels"></div>
+        </div>
+      </div>
+      <div class="statusbar">
+        <button class="btn" type="button" id="odds-table">Events.xls</button>
+        <span class="grow wrap" id="odds-rules"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" id="lookalikes" aria-labelledby="look-h">
+    <div class="bar"><h2 id="look-h">LOOKALIKES.EXE <span class="sub">the 5 past declines that started most like this one, and what came next</span></h2><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+    <div class="body">
+      <div class="screen" style="padding:10px">
+        <div class="legend" style="padding:0 0 8px"><span><span class="key" style="background:var(--s-now)"></span> This decline (S&amp;P 500)</span><span><span class="key" style="background:var(--ghost)"></span> Past decline, then the next year</span><span class="note" id="look-note"></span></div>
+        <div class="looks" id="looks"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="banner" id="history">How the last two "rallies before the crash" happened <span class="hr"></span></div>
+  <div class="row two">
+    <section class="win" aria-labelledby="h2000">
+      <div class="bar"><h3 id="h2000">SUMMER2000.TXT</h3><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+      <div class="body"><div class="doc sunken">
+        <h3>The fall</h3>
+        <p>The Nasdaq peaked on March 10, 2000 at 5,048.62; the S&amp;P 500 on March 24 at 1,527.46. Three blows landed in four weeks: Barron's "Burning Up" cash-burn story (Mar 20), the Microsoft antitrust ruling (Apr 3, Nasdaq −7.6%) and a hot inflation report on April 14 that knocked the Nasdaq down 9.7% in a day and 25% for the week. That day the S&amp;P closed 11.2% under its record, its first 10% close, 15 sessions after the top.</p>
+        <h3>The rally: what fueled it</h3>
+        <ol>
+          <li><b>The Fed signaled it was done.</b> Its sixth hike in a year (May 16, to 6.5%) turned out to be the last. A soft May jobs report (June 2) raised hopes of a soft landing, and on June 28 the Fed held rates and hinted that its tightening was nearly over.</li>
+          <li><b>The most beaten-down stocks bounced hardest.</b> From its May 23 low (−37%), the Nasdaq had its best week ever (+19% to June 2) and rose 35% by July 17.</li>
+          <li><b>Earnings still looked great.</b> Second-quarter profits were growing fast and the "new economy" story was intact. Investors trained by a decade of buying dips bought this one.</li>
+          <li><b>The broad market barely broke.</b> The S&amp;P went from its −11% close straight back to 1,520.77 on September 1, just 0.4% under the record.</li>
+        </ol>
+        <h3>What killed it</h3>
+        <p>September brought profit warnings (Intel −22% on Sep 22, Apple −52% on Sep 29), a sinking euro and oil near 10-year highs. Then came dot-com shutdowns, a contested election, losses on telecom vendor loans and a recession from March 2001. The scandals (Enron, WorldCom) surfaced only after prices fell. The S&amp;P bottomed on October 9, 2002 at 776.76 (−49%), the Nasdaq at 1,114.11 (−78%).</p>
+        <h3>Timing</h3>
+        <p>For the S&amp;P the rally started at the first 10% close and lasted about 100 sessions. For the Nasdaq it started 2½ months after the top, from a much deeper hole. Both ended at a lower high, and the S&amp;P's next three rallies (19% to 21% each) failed too.</p>
+        <div class="src">Sources: price data from Yahoo Finance; <a href="https://money.cnn.com/2000/06/28/markets/markets_newyork/" target="_blank" rel="noopener">CNN Money, Jun 28, 2000</a><a href="https://www.internetnews.com/it-management/nasdaqs-best-week-ever/" target="_blank" rel="noopener">InternetNews</a><a href="https://en.wikipedia.org/wiki/Dot-com_bubble" target="_blank" rel="noopener">Dot-com bubble</a></div>
+      </div></div>
+    </section>
+    <section class="win" aria-labelledby="h2008">
+      <div class="bar"><h3 id="h2008">SPRING2008.TXT</h3><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+      <div class="body"><div class="doc sunken">
+        <h3>The fall</h3>
+        <p>The S&amp;P topped on October 9, 2007 at 1,565.15. It first closed 10% under the record on November 26, <b>33 sessions later, the same count as this year</b> (Nov 20). That first bounce (+7.7% into Dec 10) faded, much like this year's +7.2%. January brought a global sell-off and an emergency Fed cut, and Bear Stearns collapsed in March. By March 10 the S&amp;P was 18.6% under its record, about 8.5 points below its first 10% close.</p>
+        <h3>The rally: what fueled it</h3>
+        <ol>
+          <li><b>Fed firepower.</b> A $200 billion lending program for dealers (Mar 11, S&amp;P +3.7%), the Bear Stearns rescue and emergency loans to dealers (Mar 16), a ¾-point cut (Mar 18, S&amp;P +4.2%), then a last cut to 2% with a hint of a pause (Apr 30).</li>
+          <li><b>"The worst is over."</b> Banks raised fresh capital and strategists called the bottom.</li>
+          <li><b>Risk appetite came back.</b> Visa's record $17.9 billion IPO (Mar 19), plus stimulus checks from late April.</li>
+        </ol>
+        <p>The S&amp;P rose 12% to 1,426.63 by May 19, still 8.9% under its record.</p>
+        <h3>What killed it</h3>
+        <p>Oil ran to $147 in July and inflation fears returned, IndyMac failed, and Fannie Mae and Freddie Mac needed rescuing. Then Lehman (Sep 15) and AIG (Sep 16). The S&amp;P bottomed on March 9, 2009 at 676.53 (−57%).</p>
+        <h3>The 2008 path in numbers</h3>
+        <p>First 10% close → <b>another ~9 points down</b> → <b>a 12% relief rally</b> over ~50 sessions → the crash. If this year follows that script, the S&amp;P would first trade near <b data-k="spx.l185"></b> (−18.6%), then bounce toward <b data-k="spx.l185r"></b>.</p>
+        <div class="src">Sources: price data from Yahoo Finance; <a href="https://www.advisorperspectives.com/articles/2022/06/01/bear-stearns-a-lesson-in-bear-market-bounces" target="_blank" rel="noopener">Advisor Perspectives</a><a href="https://thedailyrecord.com/2008/03/28/investors-call-stock-markets-bottom-despite-economic-headwinds/" target="_blank" rel="noopener">The Daily Record, Mar 28, 2008</a><a href="https://en.wikipedia.org/wiki/2008_financial_crisis" target="_blank" rel="noopener">2008 financial crisis</a></div>
+      </div></div>
+    </section>
+  </div>
+
+  <div class="row two">
+    <section class="win" aria-labelledby="par-h">
+      <div class="bar"><h3 id="par-h">PARALLELS.HTM <span class="sub">then and now</span></h3><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+      <div class="body" style="overflow-x:auto">
+        <table class="cmp">
+          <thead><tr><th scope="col"></th><th scope="col"><span class="k" style="background:var(--s-dot)"></span>Dot-com 2000</th><th scope="col"><span class="k" style="background:var(--s-gfc)"></span>2008 crisis</th><th scope="col"><span class="k" style="background:var(--s-now)"></span>AI 2026</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The boom</th><td>Internet and telecom build-out</td><td>Housing and mortgage credit</td><td class="now">AI data centers and chips</td></tr>
+            <tr><th scope="row">Cracked first</th><td>Nasdaq: −37% in 10 weeks</td><td>Subprime lenders, then banks</td><td class="now">Chips and AI: Nvidia <b data-k="t.NVDA"></b>, CoreWeave <b data-k="t.CRWV"></b>, QQQ <b data-k="t.QQQ"></b> since <span data-k="peak">Oct 6</span></td></tr>
+            <tr><th scope="row">Money loop</th><td>Equipment makers lent customers the money to buy their gear; carriers swapped capacity and booked it as sales</td><td>Off-balance-sheet SIVs and CDOs</td><td class="now">Chip and cloud firms invest in, lend to or guarantee their own customers</td></tr>
+            <tr><th scope="row">Toxic credit</th><td>Telecom junk bonds and vendor loans</td><td>Subprime bonds; bond insurers and AIG</td><td class="now">Private credit; life insurers' private loans and Bermuda reinsurance</td></tr>
+            <tr><th scope="row">The Fed</th><td>Hiked into the top, paused in June (rally), cut from Jan 2001</td><td>Cut from Sep 2007, emergency cuts, Bear rescue (rally)</td><td class="now">Hiking: Sep and Dec 2026, two more hikes pencilled in</td></tr>
+            <tr><th scope="row">Oil</th><td>About $37 in Sep 2000, a 10-year high</td><td>$147 in Jul 2008</td><td class="now">Over $100 in March (Iran war); <b data-k="t.BZ=F.px"></b> now</td></tr>
+            <tr><th scope="row">Mega-IPO</th><td>Palm (Mar 2000)</td><td>Visa, $17.9B (Mar 2008)</td><td class="now">Anthropic, $81B (Nov 2026), the biggest ever</td></tr>
+            <tr><th scope="row">Scandal</th><td>Enron, WorldCom (2001–02, after the fall)</td><td>Bear funds, Madoff (2008)</td><td class="now">Nvidia CEO affair, federal probes, weak internal controls</td></tr>
+            <tr><th scope="row">Washington</th><td>Microsoft breakup ruling; contested election</td><td>Short-sale bans; TARP vote</td><td class="now">Midterm sweep; trading and manipulation allegations; tariffs; Iran war</td></tr>
+            <tr><th scope="row">S&amp;P after <span data-k="spx.sessions">47</span> sessions</th><td data-k="spx.then.dotcom">−5.1%</td><td data-k="spx.then.gfc">−6.2%</td><td class="now"><b data-k="spx.dd"></b> today</td></tr>
+            <tr><th scope="row">Top to bottom</th><td>−49% in 31 months</td><td>−57% in 17 months</td><td class="now">?</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="win" aria-labelledby="fuel-h">
+      <div class="bar"><h3 id="fuel-h">RALLYFUEL.CHK <span class="sub">what powered the 2000 and 2008 rallies, and is it here now?</span></h3><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+      <div class="body"><div class="doc sunken">
+        <ul class="check">
+          <li><span class="ic no" aria-label="Missing">✗</span><div><b>The Fed signals it is done</b><span class="then">2000: last hike May 16, pause June 28. 2008: cuts plus the Bear rescue.</span><br>Now: missing. The Fed hiked on Dec 9 and pencilled in two more hikes for 2027.</div></li>
+          <li><span class="ic part" aria-label="Partly">~</span><div><b>A rescue that ends the panic</b><span class="then">2008: JPMorgan's takeover of Bear Stearns with Fed backing.</span><br>Now: partly. Nvidia's board brought Huang back after "input from senior levels" of government (S&amp;P +4.7% that day). Nothing similar for private credit.</div></li>
+          <li><span class="ic part" aria-label="Partly">~</span><div><b>Earnings hold up</b><span class="then">2000: second-quarter tech profits still grew fast.</span><br>Now: mixed. Nvidia's late 10-Q did not restate its numbers, but AI growth is slowing (Anthropic's revenue growth fell to 47% from 144%).</div></li>
+          <li><span class="ic yes" aria-label="Present">✓</span><div><b>Oil and inflation ease</b><span class="then">Neither rally had it: rising oil helped end both.</span><br>Now: present. Brent is <span data-k="t.BZ=F.px"></span>, down from over $100, on Iran peace hopes. Core inflation is still 3.3%.</div></li>
+          <li><span class="ic yes" aria-label="Present">✓</span><div><b>Fear is already high</b><span class="then">Both rallies started from washed-out lows.</span><br>Now: present. The VIX peaked at <span data-k="t.^VIX.hi"></span> on <span data-k="t.^VIX.hiDate"></span> (<span data-k="t.^VIX.px"></span> now). The Nasdaq had its worst week since March 2020 in November, and Nvidia is <span data-k="t.NVDA"></span> since the <span data-k="peak">Oct 6</span> top.</div></li>
+          <li><span class="ic yes" aria-label="Present">✓</span><div><b>A policy put</b><span class="then">2008: short-sale bans and bailouts sparked sharp bounces.</span><br>Now: present. Policy news drove the two biggest up days of the past two years (Apr 9, 2025: +9.5% on the tariff pause; Nov 23, 2026: +4.7%).</div></li>
+        </ul>
+        <div class="score">3 present, 2 partly, 1 missing. The missing one, a Fed that stops tightening, was the main fuel in both 2000 and 2008. Watch the next Fed meeting.</div>
+      </div></div>
+    </section>
+  </div>
+
+  <div class="banner" id="today">Today's crisis files <span class="hr"></span><small>as of <span data-k="asof"></span></small></div>
+  <div class="files">
+    <section class="win" aria-labelledby="f1">
+      <div class="bar"><h3 id="f1">SCANDAL.DOC <span class="sub">Nvidia and Jensen Huang</span></h3><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+      <div class="body"><div class="doc sunken">
+        <h3>What happened</h3>
+        <ul>
+          <li><b>Oct 29:</b> A report says US officials suspected Alice Huang, a former executive at Nvidia customer Megaspeed, of Chinese intelligence ties. China and Megaspeed deny it.</li>
+          <li><b>Nov 8–12:</b> Jensen Huang apologizes to staff for an affair; the board investigates; he resigns, and CFO Colette Kress becomes interim CEO.</li>
+          <li><b>Nov 16–20:</b> The chair says the board will not bring him back. A report of an SEC accounting probe sinks Nvidia 14% on Nov 20.</li>
+          <li><b>Nov 23:</b> The board reinstates him, citing "input from senior levels of the United States government." Nvidia +31.5%.</li>
+          <li><b>Dec 1–4:</b> Testimony to Congress, a shareholder suit against the board, and a delayed 10-Q.</li>
+          <li><b>Dec 9:</b> The 10-Q reports material weaknesses in internal controls (no restatement so far) and SEC, DOJ and Commerce probes of Megaspeed-related matters. Huang's salary is cut to $1.</li>
+        </ul>
+        <h3>Why it matters</h3>
+        <p>Nvidia is the center of the AI trade, and it is <b data-k="t.NVDA"></b> since the <span data-k="peak">Oct 6</span> top. It also helps finance its own customers (see CIRCULAR.EXE), so a weaker Nvidia means less money flowing around the loop.</p>
+        <h3>Then</h3>
+        <p>Enron, WorldCom and Tyco surfaced after the 2000 top and fed the second leg down. In 2008 it was the Bear Stearns fund managers and Madoff. Scandals tend to show up during a decline, not before it.</p>
+        <h3>Watch</h3>
+        <p>The board's independent probe, the SEC accounting probe, any restatement, and Senate Banking hearings once Democrats take over in January.</p>
+        <div class="src"><a href="https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html" target="_blank" rel="noopener">CNBC</a><a href="https://www.npr.org/2026/12/09/nx-s1-6071012/nvidia-jensen-huang-salary" target="_blank" rel="noopener">NPR</a><a href="https://www.axios.com/2026/12/03/jensen-huang-hearing" target="_blank" rel="noopener">Axios</a><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm" target="_blank" rel="noopener">Nvidia 8-K</a><a href="https://en.wikipedia.org/wiki/Jensen_Huang_scandal" target="_blank" rel="noopener">Wikipedia</a></div>
+      </div></div>
+    </section>
+
+    <section class="win" aria-labelledby="f2">
+      <div class="bar"><h3 id="f2">TOXIC_CREDIT.XLS <span class="sub">private credit and life insurers</span></h3><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+      <div class="body"><div class="doc sunken">
+        <h3>The worry</h3>
+        <p>Private credit (loans made by funds instead of banks) has grown into a market of about $3 trillion. Life insurers are among its biggest buyers, often through insurers owned by private-equity firms, and many reserves are reinsured in Bermuda. The NAIC's 2026 risk dashboard names private credit, structured securities and offshore reinsurance as its main concerns, and says about 46% of reserve credit is ceded to Bermuda. Treasury met state regulators about it in May.</p>
+        <h3>The cracks</h3>
+        <ul>
+          <li><b>Sep 2025:</b> First Brands and Tricolor collapse amid alleged double-pledged collateral.</li>
+          <li><b>Feb 2026:</b> Blue Owl stops quarterly withdrawals at a retail credit fund; record withdrawal requests elsewhere.</li>
+          <li><b>2026:</b> Reuters, citing MSCI, reports that more than a tenth of private-credit fund loans were marked down by at least half.</li>
+          <li><b>Dec 10–11:</b> Life insurers fall hard (MetLife −7.6%, Prudential −7.3%, Brighthouse −12% then −16%). Blue Owl shelves a $25 billion data-center sale.</li>
+        </ul>
+        <h3>The counterpoint</h3>
+        <p>Fitch does not expect broad rating pressure in its base case, and most insurer assets are still public bonds. Public credit is calm so far: the high-yield bond fund HYG is <b data-k="t.HYG"></b> since the top. In 2008, credit cracked months before stocks did.</p>
+        <h3>Then</h3>
+        <p>2008's version was the bond insurers (Ambac lost its AAA in January 2008) and AIG, rescued in September. The spring 2008 rally happened while that problem was still festering.</p>
+        <div class="src"><a href="https://content.naic.org/sites/default/files/2026-macroprudential-risk-dashboard-summary-report.pdf" target="_blank" rel="noopener">NAIC dashboard</a><a href="https://www.royalgazette.com/reinsurance/business/article/20260511/island-under-scrutiny-as-bessent-and-naic-discuss-life-sector/" target="_blank" rel="noopener">Royal Gazette</a><a href="https://www.forbes.com/sites/mayrarodriguezvalladares/2026/09/18/the-private-equity-and-private-credit-loop-threatening-life-insurers/" target="_blank" rel="noopener">Forbes</a><a href="https://www.insurancebusinessmag.com/us/news/breaking-news/rising-private-credit-defaults-draw-focus-to-insurers-growing-exposure-576534.aspx" target="_blank" rel="noopener">Insurance Business</a><a href="https://www.cnbc.com/2026/02/24/private-credit-3-trillion-boom-bankruptcies-fraud-blue-owl-redemptions-tricolor-first-brands-bdc.html" target="_blank" rel="noopener">CNBC</a></div>
+      </div></div>
+    </section>
+
+    <section class="win" aria-labelledby="f3">
+      <div class="bar"><h3 id="f3">CIRCULAR.EXE <span class="sub">the AI money loop</span></h3><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+      <div class="body"><div class="doc sunken">
+        <h3>How the loop works</h3>
+        <p>Chip and cloud companies invest in, lend to or guarantee their own customers, and the customers spend the money on those companies' chips and capacity. Deals announced since 2025 include Nvidia's plan to invest up to $100 billion in OpenAI as it deploys Nvidia systems, an OpenAI–AMD chip deal that came with warrants for up to 10% of AMD, Oracle's reported $300 billion debt-funded cloud contract with OpenAI, and Nvidia's agreement to buy unused CoreWeave capacity.</p>
+        <h3>Where it is cracking</h3>
+        <ul>
+          <li>Nscale paused Anthropic's West Virginia campus until financing closes, expected in Q1 2027. It had faced delays getting an Nvidia credit guarantee for bridge financing.</li>
+          <li>Hyperscaler bond sales "slowed to a trickle" (Fortune), and data-center bond spreads widened.</li>
+          <li>Investors price a 29% chance of an Oracle default within five years, up from under 10% a year ago. Oracle is <b data-k="t.ORCL"></b> since <span data-k="peak">Oct 6</span>.</li>
+          <li>CoreWeave is <b data-k="t.CRWV"></b> since <span data-k="peak">Oct 6</span>. OpenAI and Nscale pushed their IPOs to 2027.</li>
+        </ul>
+        <h3>Then</h3>
+        <p>The closest match is 2000's vendor financing. Lucent, Nortel and others lent billions to the start-up carriers that bought their equipment; McKinsey put the nine biggest makers' exposure at about $25 billion. When carriers like Winstar failed, the sales and the loans went bad together. Fitch says an AI credit event would look more like the dot-com bust than 2008.</p>
+        <div class="src"><a href="https://fortune.com/2026/12/12/ai-debt-boom-hyperscaler-bond-stock-offerings-fed-rate-hikes-credit-bust-contagion-circular-financing/" target="_blank" rel="noopener">Fortune</a><a href="https://finance.yahoo.com/technology/ai/articles/nscale-pauses-construction-major-data-232902967.html" target="_blank" rel="noopener">Yahoo Finance</a><a href="https://finance.yahoo.com/markets/stocks/articles/ai-lot-warning-signs-circular-202122349.html" target="_blank" rel="noopener">Sen. Schiff on circular debt</a><a href="https://www.euromoney.com/article/b1320mr21mqtt6/vendor-finance-the-accidental-credit-investors" target="_blank" rel="noopener">Euromoney (2000s vendor finance)</a></div>
+      </div></div>
+    </section>
+
+    <section class="win" aria-labelledby="f4">
+      <div class="bar"><h3 id="f4">WHITEHOUSE.TXT <span class="sub">Trump and the tape: manipulation allegations</span></h3><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+      <div class="body"><div class="doc sunken">
+        <h3>The allegations</h3>
+        <ul>
+          <li><b>Apr 9, 2025:</b> "THIS IS A GREAT TIME TO BUY!!!" Four hours later came a 90-day tariff pause and the S&amp;P rose 9.5%. Lawmakers asked for probes; the administration denied manipulation.</li>
+          <li><b>Mar 23, 2026:</b> A post about Iran talks moved stocks and oil; Iran denied the talks. Big trades just before the post drew manipulation claims, including from some right-wing commentators.</li>
+          <li><b>2026 disclosures:</b> 3,642 trades in Trump's accounts in Q1, including Nvidia shares bought before chip-export decisions. The White House says family members manage the assets; Eric Trump says the family does not direct trades.</li>
+          <li><b>Mid-2026:</b> Trump said his children have "inside information" while denying anything illegal.</li>
+          <li><b>Nov 23, 2026:</b> Trump said he had spoken to Nvidia's board before it reinstated Huang.</li>
+        </ul>
+        <h3>Where it stands</h3>
+        <p>No charges or regulatory findings against the President. The one finding so far: the CFTC fined a fired White House teleprompter operator $172,000 for prediction-market bets on non-public information. Democrats take control of Congress in January.</p>
+        <h3>Why it matters for a rally</h3>
+        <p>Policy news produced the two biggest up days of the past two years (Apr 9, 2025: +9.5%; Nov 23, 2026: +4.7%). In 2008, government action (short-sale bans, bailouts) also sparked sharp rallies that did not last.</p>
+        <div class="src"><a href="https://www.npr.org/2025/04/10/nx-s1-5360062/why-some-are-accusing-trump-of-manipulating-stock-markets" target="_blank" rel="noopener">NPR</a><a href="https://www.cnbc.com/2026/08/13/trump-stock-trades-warren-garcia.html" target="_blank" rel="noopener">CNBC</a><a href="https://www.mediamatters.org/us-iran-relations/right-wing-media-accused-trump-obvious-stock-market-manipulation" target="_blank" rel="noopener">Media Matters</a><a href="https://en.wikipedia.org/wiki/Insider_trading_allegations_during_the_second_Trump_administration" target="_blank" rel="noopener">Wikipedia</a></div>
+      </div></div>
+    </section>
+
+    <section class="win" aria-labelledby="f5">
+      <div class="bar"><h3 id="f5">MACRO.TXT <span class="sub">the Fed, oil and politics</span></h3><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+      <div class="body"><div class="doc sunken">
+        <ul>
+          <li><b>Fed:</b> Chair Kevin Warsh's Fed hiked in September (the first hike since 2023) and again on Dec 9, to 4–4.25%, and projects two more hikes in 2027. Core PCE inflation was 3.3% in October.</li>
+          <li><b>Oil:</b> The Iran war took Brent from about $72 to over $100 in March. It is <span data-k="t.BZ=F.px"></span> now, after a House vote to curb the war.</li>
+          <li><b>Politics:</b> Democrats won the House and Senate on Nov 3. Two days later the Nasdaq fell 5.5% on fears of curbs on data-center building.</li>
+          <li><b>Yields:</b> The 10-year Treasury yield went above 5% in November.</li>
+        </ul>
+        <h3>The 2000 echo</h3>
+        <p>In 2000 the Fed was also hiking into a falling tech market, and the rally came when it stopped. In 2008 the Fed was cutting hard, and the rally came after the rescue. Today looks more like 2000, minus the pause.</p>
+        <div class="src"><a href="https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html" target="_blank" rel="noopener">CNBC</a><a href="https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/" target="_blank" rel="noopener">CBS News</a><a href="https://www.cnbc.com/2026/12/11/oil-wti-brent-hormuz-iran-israel.html" target="_blank" rel="noopener">CNBC (oil)</a><a href="https://www.cnbc.com/2026/11/20/sp-500-correction-market-sell-off.html" target="_blank" rel="noopener">CNBC (five forces)</a></div>
+      </div></div>
+    </section>
+  </div>
+
+  <section class="win" id="news" aria-labelledby="news-h">
+    <div class="bar"><h2 id="news-h">PORTAL NEWS <span class="sub">three eras side by side</span></h2><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+    <div class="body">
+      <div class="chips" id="news-cats" role="group" aria-label="Filter by topic"></div>
+      <div class="cols" id="news-cols"></div>
+    </div>
+  </section>
+
+  <section class="win chat" aria-labelledby="chat-h">
+    <div class="bar"><h3 id="chat-h">mIRC <span class="sub">#bagholders (satire)</span></h3><div class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></div></div>
+    <div class="body"><div class="log sunken" id="chat"></div></div>
+  </section>
+</main>
+
+<footer class="win">
+  <p><b>How this works.</b> Prices are daily closes from Yahoo Finance, refreshed each weekday evening (last close: <span data-k="asof"></span>). SPY and QQQ are unadjusted closes. The odds come from every time the S&amp;P 500 index closed 10% under its 52-week high since 1928. They are base rates from a few dozen past declines, not a forecast, and the ranges show how wide the uncertainty is. News items link their sources; allegations are labeled as allegations.</p>
+  <p>This is information to help you think, not financial advice. <span class="blink">★</span> Best viewed at 800×600. Part of <a href="../">Market Radar</a>.</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <div class="win">
+    <div class="bar"><h2 id="dlg-h">Prices.xls</h2><div class="ctl"><button class="btn x" type="button" id="dlg-x" aria-label="Close" style="min-height:0;padding:0 6px">×</button></div></div>
+    <div class="tablewrap" id="dlg-body"></div>
+  </div>
+</dialog>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="app.js?v=1"></script>
+</body>
+</html>

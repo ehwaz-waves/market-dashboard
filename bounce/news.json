@@ -1,0 +1,1354 @@
+{
+ "updated": "2026-12-13",
+ "cats": {
+  "market": "Market",
+  "fed": "Fed & rates",
+  "credit": "Toxic credit",
+  "circular": "Circular money",
+  "scandal": "Scandal",
+  "washington": "Washington",
+  "macro": "Oil & macro",
+  "ipo": "IPO mania"
+ },
+ "items": [
+  {
+   "era": "2000",
+   "d": "2000-01-10",
+   "cat": "ipo",
+   "t": "AOL agrees to buy Time Warner for about $165 billion in stock",
+   "x": "The biggest merger ever, paid for with dot-com stock. It became the symbol of the top.",
+   "src": [
+    [
+     "Wikipedia: Dot-com bubble",
+     "https://en.wikipedia.org/wiki/Dot-com_bubble"
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2000-03-10",
+   "cat": "market",
+   "t": "Nasdaq closes at a record 5,048.62",
+   "x": "Up 86% in 1999 alone. It would not see that level again for 15 years.",
+   "src": [
+    [
+     "Wikipedia: Dot-com bubble",
+     "https://en.wikipedia.org/wiki/Dot-com_bubble"
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2000-03-20",
+   "cat": "credit",
+   "t": "Barron's \"Burning Up\" warns dozens of dot-coms could run out of cash within a year",
+   "x": "The cash-burn story: companies funded by stock sales were spending far faster than they earned.",
+   "src": [
+    [
+     "Wikipedia: Dot-com bubble",
+     "https://en.wikipedia.org/wiki/Dot-com_bubble"
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2000-03-24",
+   "cat": "market",
+   "t": "S&P 500 tops out at 1,527.46",
+   "x": "It would not close higher again until May 30, 2007.",
+   "src": [
+    [
+     "Yahoo Finance prices",
+     "https://finance.yahoo.com/quote/%5EGSPC/history/"
+    ]
+   ],
+   "pin": "S&P top"
+  },
+  {
+   "era": "2000",
+   "d": "2000-04-03",
+   "cat": "washington",
+   "t": "Judge rules Microsoft broke antitrust law; Nasdaq falls 7.6%",
+   "x": "The tech leader of the decade suddenly faced a breakup.",
+   "src": [
+    [
+     "Wikipedia: United States v. Microsoft",
+     "https://en.wikipedia.org/wiki/United_States_v._Microsoft_Corp."
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2000-04-14",
+   "cat": "fed",
+   "t": "Hot inflation data sparks a rout: Nasdaq −9.7%, S&P −5.8%",
+   "x": "The S&P closed 11.2% under its record, its first 10% close. The Nasdaq lost 25% that week.",
+   "src": [
+    [
+     "Wikipedia: Dot-com bubble",
+     "https://en.wikipedia.org/wiki/Dot-com_bubble"
+    ]
+   ],
+   "pin": "Apr 14 rout"
+  },
+  {
+   "era": "2000",
+   "d": "2000-05-16",
+   "cat": "fed",
+   "t": "Fed raises rates half a point to 6.5%, the last hike of the cycle",
+   "x": "Six hikes in a year. Markets began to bet this was the end.",
+   "src": [
+    [
+     "Federal Reserve: rate history",
+     "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+    ]
+   ],
+   "pin": "Last Fed hike"
+  },
+  {
+   "era": "2000",
+   "d": "2000-05-23",
+   "cat": "market",
+   "t": "Nasdaq's spring low: 3,164.55, down 37% from its top",
+   "x": "This is where the big tech rally started, about 2½ months after the peak.",
+   "src": [
+    [
+     "Yahoo Finance prices",
+     "https://finance.yahoo.com/quote/%5EIXIC/history/"
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2000-06-02",
+   "cat": "fed",
+   "t": "A soft jobs report caps the Nasdaq's best week ever (+19%)",
+   "x": "Weak hiring meant the Fed could stop. \"Soft landing\" became the story.",
+   "src": [
+    [
+     "InternetNews: Nasdaq's best week ever",
+     "https://www.internetnews.com/it-management/nasdaqs-best-week-ever/"
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2000-06-07",
+   "cat": "washington",
+   "t": "Judge orders Microsoft broken in two (overturned on appeal in 2001)",
+   "x": "Markets shrugged it off; the rally kept going.",
+   "src": [
+    [
+     "Wikipedia: United States v. Microsoft",
+     "https://en.wikipedia.org/wiki/United_States_v._Microsoft_Corp."
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2000-06-28",
+   "cat": "fed",
+   "t": "Fed holds rates and hints its tightening is near an end",
+   "x": "The pause fed the summer rally in tech.",
+   "src": [
+    [
+     "CNN Money, Jun 28, 2000",
+     "https://money.cnn.com/2000/06/28/markets/markets_newyork/"
+    ]
+   ],
+   "pin": "Fed pauses"
+  },
+  {
+   "era": "2000",
+   "d": "2000-07-17",
+   "cat": "market",
+   "t": "Nasdaq's rebound peaks at 4,274.67, up 35% from the May low",
+   "x": "Still 15% under its March record: a classic lower high.",
+   "src": [
+    [
+     "Yahoo Finance prices",
+     "https://finance.yahoo.com/quote/%5EIXIC/history/"
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2000-09-01",
+   "cat": "market",
+   "t": "S&P 500 gets back to 1,520.77, just 0.4% under its record",
+   "x": "The broad market's rally top. From here it fell 49% over two years.",
+   "src": [
+    [
+     "Yahoo Finance prices",
+     "https://finance.yahoo.com/quote/%5EGSPC/history/"
+    ]
+   ],
+   "pin": "Rally top"
+  },
+  {
+   "era": "2000",
+   "d": "2000-09-22",
+   "cat": "market",
+   "t": "Intel's sales warning sinks its stock 22%; central banks step in to prop up the euro",
+   "x": "The start of the profit-warning season, with oil near 10-year highs.",
+   "src": [
+    [
+     "Wikipedia: Dot-com bubble",
+     "https://en.wikipedia.org/wiki/Dot-com_bubble"
+    ]
+   ],
+   "pin": "Intel warns"
+  },
+  {
+   "era": "2000",
+   "d": "2000-09-29",
+   "cat": "market",
+   "t": "Apple warns on sales; its stock falls 52% in a day",
+   "x": "Tech warnings spread from chips to PCs.",
+   "src": [
+    [
+     "Yahoo Finance prices",
+     "https://finance.yahoo.com/quote/AAPL/history/"
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2000-11-07",
+   "cat": "washington",
+   "t": "Election night ends without a winner; Pets.com says it is shutting down",
+   "x": "Five weeks of recount uncertainty while dot-coms folded.",
+   "src": [
+    [
+     "Wikipedia: Bush v. Gore",
+     "https://en.wikipedia.org/wiki/Bush_v._Gore"
+    ],
+    [
+     "Wikipedia: Pets.com",
+     "https://en.wikipedia.org/wiki/Pets.com"
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2001-01-03",
+   "cat": "fed",
+   "t": "Surprise Fed rate cut; Nasdaq jumps 14% in a day",
+   "x": "Another rally that faded within weeks.",
+   "src": [
+    [
+     "Federal Reserve: rate history",
+     "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+    ]
+   ],
+   "pin": "Surprise cut"
+  },
+  {
+   "era": "2000",
+   "d": "2001-03-01",
+   "when": "Mar 2001",
+   "cat": "macro",
+   "t": "Recession begins (as later dated by the NBER)",
+   "x": "Profits fell hard, which the market had not priced in during the 2000 rally.",
+   "src": [
+    [
+     "Wikipedia: Early 2000s recession",
+     "https://en.wikipedia.org/wiki/Early_2000s_recession"
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2001-04-18",
+   "when": "Apr 2001",
+   "cat": "circular",
+   "t": "Winstar goes bankrupt and sues Lucent over a $2 billion vendor-financing deal",
+   "x": "Equipment makers had lent their customers the money to buy their gear. When customers failed, the loans did too.",
+   "src": [
+    [
+     "eWeek: Vendor financing backfires",
+     "https://www.eweek.com/news/vendor-financing-backfires/"
+    ],
+    [
+     "Euromoney: The accidental credit investors",
+     "https://www.euromoney.com/article/b1320mr21mqtt6/vendor-finance-the-accidental-credit-investors"
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2001-07-09",
+   "cat": "credit",
+   "t": "Webvan stops taking orders",
+   "x": "One of the most hyped IPOs of 1999 runs out of money.",
+   "src": [
+    [
+     "Wikipedia: Webvan",
+     "https://en.wikipedia.org/wiki/Webvan"
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2001-09-17",
+   "cat": "market",
+   "t": "Markets reopen after 9/11; S&P −4.9%",
+   "x": "The S&P hit its 2001 low four days later, then rallied 21% into January.",
+   "src": [
+    [
+     "Wikipedia: Economic effects of the September 11 attacks",
+     "https://en.wikipedia.org/wiki/Economic_effects_arising_from_the_September_11_attacks"
+    ]
+   ],
+   "pin": "9/11"
+  },
+  {
+   "era": "2000",
+   "d": "2001-12-02",
+   "cat": "scandal",
+   "t": "Enron files for bankruptcy after hiding debt in off-balance-sheet partnerships",
+   "x": "The first of the big accounting scandals, which surfaced only after prices fell.",
+   "src": [
+    [
+     "Wikipedia: Enron scandal",
+     "https://en.wikipedia.org/wiki/Enron_scandal"
+    ]
+   ],
+   "pin": "Enron"
+  },
+  {
+   "era": "2000",
+   "d": "2002-01-28",
+   "cat": "circular",
+   "t": "Global Crossing files for bankruptcy; capacity swaps that padded revenue come under scrutiny",
+   "x": "Telecom carriers had traded network capacity back and forth and booked it as sales.",
+   "src": [
+    [
+     "Wikipedia: Global Crossing",
+     "https://en.wikipedia.org/wiki/Global_Crossing"
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2002-06-25",
+   "cat": "scandal",
+   "t": "WorldCom admits $3.8 billion of expenses were booked as investments",
+   "x": "It filed for bankruptcy a month later, the largest in US history at the time.",
+   "src": [
+    [
+     "Wikipedia: WorldCom scandal",
+     "https://en.wikipedia.org/wiki/WorldCom_scandal"
+    ]
+   ],
+   "pin": "WorldCom"
+  },
+  {
+   "era": "2000",
+   "d": "2002-07-30",
+   "cat": "washington",
+   "t": "Sarbanes–Oxley signed into law",
+   "x": "Congress's answer to the scandals: CEOs must personally certify their books.",
+   "src": [
+    [
+     "Wikipedia: Sarbanes–Oxley Act",
+     "https://en.wikipedia.org/wiki/Sarbanes%E2%80%93Oxley_Act"
+    ]
+   ]
+  },
+  {
+   "era": "2000",
+   "d": "2002-10-09",
+   "cat": "market",
+   "t": "The bottom: S&P 776.76 (−49%), Nasdaq 1,114.11 (−78%)",
+   "x": "31 months from the S&P top, with four rallies of 12% to 21% along the way.",
+   "src": [
+    [
+     "Yahoo Finance prices",
+     "https://finance.yahoo.com/quote/%5EGSPC/history/"
+    ]
+   ],
+   "pin": "Bottom"
+  },
+  {
+   "era": "2008",
+   "d": "2007-06-20",
+   "when": "Jun 2007",
+   "cat": "credit",
+   "t": "Two Bear Stearns hedge funds collapse on subprime bets",
+   "x": "The first big crack, four months before the stock market top.",
+   "src": [
+    [
+     "Wikipedia: Bear Stearns",
+     "https://en.wikipedia.org/wiki/Bear_Stearns"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2007-08-09",
+   "cat": "credit",
+   "t": "BNP Paribas freezes three funds; the ECB pumps in emergency cash",
+   "x": "Banks stop trusting each other's mortgage paper.",
+   "src": [
+    [
+     "Wikipedia: 2008 financial crisis",
+     "https://en.wikipedia.org/wiki/2008_financial_crisis"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2007-09-18",
+   "cat": "fed",
+   "t": "Fed starts cutting: half a point to 4.75%",
+   "x": "Stocks rallied to a record three weeks later.",
+   "src": [
+    [
+     "Federal Reserve: rate history",
+     "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2007-10-09",
+   "cat": "market",
+   "t": "S&P 500 record close: 1,565.15",
+   "x": "The top of the cycle.",
+   "src": [
+    [
+     "Yahoo Finance prices",
+     "https://finance.yahoo.com/quote/%5EGSPC/history/"
+    ]
+   ],
+   "pin": "S&P top"
+  },
+  {
+   "era": "2008",
+   "d": "2007-10-24",
+   "cat": "credit",
+   "t": "Merrill Lynch posts a $7.9 billion write-down; CEO Stan O'Neal is out within a week",
+   "x": "Wall Street's losses turn out far bigger than first said.",
+   "src": [
+    [
+     "Wikipedia: Merrill Lynch",
+     "https://en.wikipedia.org/wiki/Merrill_Lynch"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2007-11-04",
+   "cat": "scandal",
+   "t": "Citigroup's Chuck Prince resigns as subprime losses mount",
+   "x": "Months earlier he had said that while the music is playing, \"you've got to get up and dance.\"",
+   "src": [
+    [
+     "Wikipedia: Citigroup",
+     "https://en.wikipedia.org/wiki/Citigroup"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2007-11-26",
+   "cat": "market",
+   "t": "S&P closes 10.1% under its record, 33 sessions after the top",
+   "x": "The same session count as 2026's first 10% close (Nov 20). It bounced 7.7% into Dec 10, then broke lower.",
+   "src": [
+    [
+     "Yahoo Finance prices",
+     "https://finance.yahoo.com/quote/%5EGSPC/history/"
+    ]
+   ],
+   "pin": "−10% close"
+  },
+  {
+   "era": "2008",
+   "d": "2007-12-13",
+   "cat": "circular",
+   "t": "Citigroup brings $49 billion of SIV assets onto its balance sheet",
+   "x": "Off-balance-sheet vehicles came home when their funding dried up.",
+   "src": [
+    [
+     "Wikipedia: Structured investment vehicle",
+     "https://en.wikipedia.org/wiki/Structured_investment_vehicle"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-01-11",
+   "cat": "credit",
+   "t": "Bank of America agrees to buy Countrywide",
+   "x": "The biggest subprime lender is rescued by a rival.",
+   "src": [
+    [
+     "Wikipedia: Countrywide Financial",
+     "https://en.wikipedia.org/wiki/Countrywide_Financial"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-01-18",
+   "cat": "credit",
+   "t": "Bond insurer Ambac loses its AAA rating at Fitch",
+   "x": "The insurers that guaranteed mortgage bonds were themselves at risk. Today's version: life insurers and private credit.",
+   "src": [
+    [
+     "Wikipedia: Monoline insurance",
+     "https://en.wikipedia.org/wiki/Monoline_insurance"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-01-22",
+   "cat": "fed",
+   "t": "Emergency three-quarter-point Fed cut after a global sell-off",
+   "x": "The first unscheduled cut since 2001.",
+   "src": [
+    [
+     "Federal Reserve: rate history",
+     "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+    ]
+   ],
+   "pin": "Emergency cut"
+  },
+  {
+   "era": "2008",
+   "d": "2008-01-24",
+   "cat": "scandal",
+   "t": "Société Générale reveals a €4.9 billion rogue-trading loss",
+   "x": "Unwinding the trader's positions had added to the January sell-off.",
+   "src": [
+    [
+     "Wikipedia: Jérôme Kerviel",
+     "https://en.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Kerviel"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-02-13",
+   "when": "Feb 2008",
+   "cat": "credit",
+   "t": "The auction-rate securities market freezes",
+   "x": "Investors told their money was \"cash-like\" could not get it out.",
+   "src": [
+    [
+     "Wikipedia: Auction rate security",
+     "https://en.wikipedia.org/wiki/Auction_rate_security"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-03-10",
+   "cat": "market",
+   "t": "S&P closes at 1,273.37, 18.6% under its record",
+   "x": "The low before the relief rally: about 8.5 points deeper than the first 10% close.",
+   "src": [
+    [
+     "Yahoo Finance prices",
+     "https://finance.yahoo.com/quote/%5EGSPC/history/"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-03-11",
+   "cat": "fed",
+   "t": "Fed unveils a $200 billion lending program for dealers; S&P +3.7%",
+   "x": "The Term Securities Lending Facility let dealers swap mortgage bonds for Treasuries.",
+   "src": [
+    [
+     "Wikipedia: Term Securities Lending Facility",
+     "https://en.wikipedia.org/wiki/Term_Securities_Lending_Facility"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-03-16",
+   "cat": "credit",
+   "t": "JPMorgan buys Bear Stearns for $2 a share with Fed backing; Fed opens lending to dealers",
+   "x": "The rescue ended the panic, for a while.",
+   "src": [
+    [
+     "Wikipedia: Bear Stearns",
+     "https://en.wikipedia.org/wiki/Bear_Stearns"
+    ],
+    [
+     "Wikipedia: Primary Dealer Credit Facility",
+     "https://en.wikipedia.org/wiki/Primary_Dealer_Credit_Facility"
+    ]
+   ],
+   "pin": "Bear rescue"
+  },
+  {
+   "era": "2008",
+   "d": "2008-03-18",
+   "cat": "fed",
+   "t": "Fed cuts three-quarters of a point to 2.25%; S&P +4.2%",
+   "x": "Rates had gone from 5.25% to 2.25% in six months.",
+   "src": [
+    [
+     "Federal Reserve: rate history",
+     "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-03-19",
+   "cat": "ipo",
+   "t": "Visa's $17.9 billion IPO, then the largest in US history",
+   "x": "A blockbuster listing in the middle of the crisis.",
+   "src": [
+    [
+     "Wikipedia: Visa Inc.",
+     "https://en.wikipedia.org/wiki/Visa_Inc."
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-03-28",
+   "cat": "market",
+   "t": "Investors start calling the bottom",
+   "x": "\"The worst is likely over\" became the spring's refrain.",
+   "src": [
+    [
+     "The Daily Record, Mar 28, 2008",
+     "https://thedailyrecord.com/2008/03/28/investors-call-stock-markets-bottom-despite-economic-headwinds/"
+    ],
+    [
+     "Advisor Perspectives: Bear Stearns, a lesson in bear market bounces",
+     "https://www.advisorperspectives.com/articles/2022/06/01/bear-stearns-a-lesson-in-bear-market-bounces"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-04-28",
+   "cat": "washington",
+   "t": "Stimulus tax-rebate checks start arriving",
+   "x": "Fresh cash for consumers during the rally.",
+   "src": [
+    [
+     "Wikipedia: Economic Stimulus Act of 2008",
+     "https://en.wikipedia.org/wiki/Economic_Stimulus_Act_of_2008"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-04-30",
+   "cat": "fed",
+   "t": "Fed cuts to 2% and hints at a pause",
+   "x": "Markets read it as \"the Fed has done enough.\"",
+   "src": [
+    [
+     "Federal Reserve: rate history",
+     "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-05-19",
+   "cat": "market",
+   "t": "The relief rally tops out at 1,426.63, +12% from March",
+   "x": "Still 8.9% under the record. From here the S&P fell 53%.",
+   "src": [
+    [
+     "Yahoo Finance prices",
+     "https://finance.yahoo.com/quote/%5EGSPC/history/"
+    ]
+   ],
+   "pin": "Rally top"
+  },
+  {
+   "era": "2008",
+   "d": "2008-06-19",
+   "cat": "scandal",
+   "t": "Two former Bear Stearns fund managers arrested (later acquitted)",
+   "x": "Prosecutors went after the people behind the first funds to fail.",
+   "src": [
+    [
+     "Wikipedia: Bear Stearns",
+     "https://en.wikipedia.org/wiki/Bear_Stearns"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-07-11",
+   "cat": "macro",
+   "t": "IndyMac is seized; oil hits a record $147",
+   "x": "An oil shock on top of a credit crisis killed the spring rally.",
+   "src": [
+    [
+     "Wikipedia: IndyMac",
+     "https://en.wikipedia.org/wiki/IndyMac"
+    ]
+   ],
+   "pin": "Oil $147"
+  },
+  {
+   "era": "2008",
+   "d": "2008-07-15",
+   "cat": "washington",
+   "t": "SEC emergency order curbs naked short-selling of Fannie, Freddie and big banks",
+   "x": "Government action in the market sparked a 7% bounce into August.",
+   "src": [
+    [
+     "Wikipedia: Naked short selling",
+     "https://en.wikipedia.org/wiki/Naked_short_selling"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-09-07",
+   "cat": "credit",
+   "t": "Fannie Mae and Freddie Mac placed in conservatorship",
+   "x": "The government takes over the mortgage giants.",
+   "src": [
+    [
+     "Wikipedia: Federal takeover of Fannie Mae and Freddie Mac",
+     "https://en.wikipedia.org/wiki/Federal_takeover_of_Fannie_Mae_and_Freddie_Mac"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-09-15",
+   "cat": "credit",
+   "t": "Lehman files for bankruptcy; Merrill sold to Bank of America",
+   "x": "The crash phase begins.",
+   "src": [
+    [
+     "Wikipedia: Bankruptcy of Lehman Brothers",
+     "https://en.wikipedia.org/wiki/Bankruptcy_of_Lehman_Brothers"
+    ]
+   ],
+   "pin": "Lehman"
+  },
+  {
+   "era": "2008",
+   "d": "2008-09-16",
+   "cat": "credit",
+   "t": "AIG rescued with an $85 billion Fed loan",
+   "x": "An insurance giant brought down by credit it had guaranteed.",
+   "src": [
+    [
+     "Wikipedia: American International Group",
+     "https://en.wikipedia.org/wiki/American_International_Group"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-09-19",
+   "cat": "washington",
+   "t": "SEC bans short sales in about 800 financial stocks; Treasury guarantees money funds",
+   "x": "Another policy rally that lasted days.",
+   "src": [
+    [
+     "Wikipedia: 2008 financial crisis",
+     "https://en.wikipedia.org/wiki/2008_financial_crisis"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-09-29",
+   "cat": "washington",
+   "t": "House rejects the bailout bill; S&P −8.8%",
+   "x": "Politics as a market event.",
+   "src": [
+    [
+     "Wikipedia: Emergency Economic Stabilization Act of 2008",
+     "https://en.wikipedia.org/wiki/Emergency_Economic_Stabilization_Act_of_2008"
+    ]
+   ],
+   "pin": "TARP fails"
+  },
+  {
+   "era": "2008",
+   "d": "2008-10-03",
+   "cat": "washington",
+   "t": "TARP signed into law",
+   "x": "$700 billion, and stocks fell 18% the next week anyway.",
+   "src": [
+    [
+     "Wikipedia: Emergency Economic Stabilization Act of 2008",
+     "https://en.wikipedia.org/wiki/Emergency_Economic_Stabilization_Act_of_2008"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-11-25",
+   "cat": "fed",
+   "t": "Fed announces mortgage-bond purchases (QE1 begins)",
+   "x": "The start of a 24% rally into January, which also failed.",
+   "src": [
+    [
+     "Federal Reserve: rate history",
+     "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2008-12-11",
+   "cat": "scandal",
+   "t": "Bernard Madoff arrested over a $50 billion Ponzi scheme",
+   "x": "The biggest fraud of the era, exposed when clients asked for their money back.",
+   "src": [
+    [
+     "Wikipedia: Madoff investment scandal",
+     "https://en.wikipedia.org/wiki/Madoff_investment_scandal"
+    ]
+   ]
+  },
+  {
+   "era": "2008",
+   "d": "2009-03-09",
+   "cat": "market",
+   "t": "The bottom: S&P 676.53 (−57%)",
+   "x": "17 months from the top.",
+   "src": [
+    [
+     "Yahoo Finance prices",
+     "https://finance.yahoo.com/quote/%5EGSPC/history/"
+    ]
+   ],
+   "pin": "Bottom"
+  },
+  {
+   "era": "2026",
+   "d": "2025-04-09",
+   "cat": "washington",
+   "t": "\"THIS IS A GREAT TIME TO BUY!!!\" Hours later, a 90-day tariff pause sends the S&P up 9.5%",
+   "x": "Senators asked for probes of insider trading or manipulation; the administration denied it. Ethics experts said there was no clear evidence.",
+   "src": [
+    [
+     "NPR, Apr 10, 2025",
+     "https://www.npr.org/2025/04/10/nx-s1-5360062/why-some-are-accusing-trump-of-manipulating-stock-markets"
+    ],
+    [
+     "Fortune, Apr 10, 2025",
+     "https://fortune.com/2025/04/10/donald-trump-tariffs-insider-trading-market-manipulation-elizabeth-warren-aoc"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2025-09-30",
+   "when": "Sep 2025",
+   "cat": "credit",
+   "t": "First Brands and Tricolor collapse amid alleged double-pledged collateral",
+   "x": "Private-credit lenders found the same assets pledged twice. Tricolor executives were later charged.",
+   "src": [
+    [
+     "CNBC, Feb 24, 2026",
+     "https://www.cnbc.com/2026/02/24/private-credit-3-trillion-boom-bankruptcies-fraud-blue-owl-redemptions-tricolor-first-brands-bdc.html"
+    ],
+    [
+     "Wikipedia: 2025–2026 private credit crisis",
+     "https://en.wikipedia.org/wiki/2025%E2%80%932026_private_credit_crisis"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2025-10-14",
+   "when": "Oct 2025",
+   "cat": "credit",
+   "t": "Jamie Dimon: \"When you see one cockroach, there's probably more\"",
+   "x": "JPMorgan's chief on the private-credit losses.",
+   "src": [
+    [
+     "Wikipedia: 2025–2026 private credit crisis",
+     "https://en.wikipedia.org/wiki/2025%E2%80%932026_private_credit_crisis"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-02-19",
+   "cat": "credit",
+   "t": "Blue Owl stops quarterly withdrawals at a retail private-credit fund",
+   "x": "Other non-traded credit funds then got record withdrawal requests, including Blackstone's flagship BCRED (7.9%).",
+   "src": [
+    [
+     "CNBC, Feb 24, 2026",
+     "https://www.cnbc.com/2026/02/24/private-credit-3-trillion-boom-bankruptcies-fraud-blue-owl-redemptions-tricolor-first-brands-bdc.html"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-03-13",
+   "when": "Mar 2026",
+   "cat": "macro",
+   "t": "Iran war: oil tops $100 as the Strait of Hormuz is choked",
+   "x": "The IEA called it the largest supply disruption in the history of the oil market. Brent was about $72 before the war.",
+   "src": [
+    [
+     "Al Jazeera, Mar 13, 2026",
+     "https://www.aljazeera.com/amp/economy/2026/3/13/oil-stays-above-100-a-barrel-amid-irans-stranglehold-on-strait-of-hormuz"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-03-23",
+   "cat": "washington",
+   "t": "A Trump post about Iran talks swings stocks; Iran denies the talks; trades just before the post draw manipulation claims",
+   "x": "Critics, including some right-wing commentators, called it manipulation. These are allegations; no regulator has made a finding.",
+   "src": [
+    [
+     "Media Matters",
+     "https://www.mediamatters.org/us-iran-relations/right-wing-media-accused-trump-obvious-stock-market-manipulation"
+    ],
+    [
+     "Wikipedia: Insider trading allegations",
+     "https://en.wikipedia.org/wiki/Insider_trading_allegations_during_the_second_Trump_administration"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-05-11",
+   "when": "May 2026",
+   "cat": "credit",
+   "t": "Treasury Secretary Bessent meets state insurance regulators on life insurers' private credit",
+   "x": "Topics: capital rules, private letter ratings and offshore (Bermuda) reinsurance.",
+   "src": [
+    [
+     "Royal Gazette, May 11, 2026",
+     "https://www.royalgazette.com/reinsurance/business/article/20260511/island-under-scrutiny-as-bessent-and-naic-discuss-life-sector/"
+    ],
+    [
+     "Insurance Business",
+     "https://www.insurancebusinessmag.com/reinsurance/news/breaking-news/us-treasury-joins-scrutiny-of-1-52-trillion-bermuda-reinsurance-market-574857.aspx"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-05-15",
+   "when": "May 2026",
+   "cat": "washington",
+   "t": "Disclosures show 3,642 trades in Trump's accounts in Q1, including Nvidia",
+   "x": "Critics flagged Nvidia purchases ($1–5 million range) before chip-export decisions. The White House says the assets are run by his family and there is no conflict.",
+   "src": [
+    [
+     "Wikipedia: Insider trading allegations",
+     "https://en.wikipedia.org/wiki/Insider_trading_allegations_during_the_second_Trump_administration"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-07-02",
+   "when": "Jun–Jul 2026",
+   "cat": "washington",
+   "t": "Trump says his children have \"inside information\" but denies anything illegal",
+   "x": "He said he told them to \"stay away.\" Sources differ on the date of the interview.",
+   "src": [
+    [
+     "Wikipedia: Insider trading allegations",
+     "https://en.wikipedia.org/wiki/Insider_trading_allegations_during_the_second_Trump_administration"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-08-13",
+   "cat": "washington",
+   "t": "Sen. Warren and Rep. Garcia demand Trump name who runs his stock accounts",
+   "x": "Eric Trump said the family does not direct individual trades.",
+   "src": [
+    [
+     "CNBC, Aug 13, 2026",
+     "https://www.cnbc.com/2026/08/13/trump-stock-trades-warren-garcia.html"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-08-20",
+   "when": "Aug 2026",
+   "cat": "washington",
+   "t": "CFTC fines a fired White House teleprompter operator $172,000 over prediction-market bets",
+   "x": "He used non-public information on Kalshi. The finding concerns him, not the President.",
+   "src": [
+    [
+     "Wikipedia: Insider trading allegations",
+     "https://en.wikipedia.org/wiki/Insider_trading_allegations_during_the_second_Trump_administration"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-09-16",
+   "cat": "fed",
+   "t": "Fed raises rates for the first time since 2023, to 3.75–4%",
+   "x": "Chair Kevin Warsh's Fed is fighting oil- and tariff-driven inflation.",
+   "src": [
+    [
+     "CNBC, Sep 16, 2026",
+     "https://www.cnbc.com/2026/09/16/fed-rate-decision-september-2026.html"
+    ],
+    [
+     "Al Jazeera, Sep 16, 2026",
+     "https://www.aljazeera.com/economy/2026/9/16/us-fed-raises-interest-rates-as-inflation-weighs-on-economy"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-09-18",
+   "cat": "credit",
+   "t": "Forbes: \"The private equity and private credit loop threatening life insurers\"",
+   "x": "Insurers owned by private-equity firms buy the loans their owners make.",
+   "src": [
+    [
+     "Forbes, Sep 18, 2026",
+     "https://www.forbes.com/sites/mayrarodriguezvalladares/2026/09/18/the-private-equity-and-private-credit-loop-threatening-life-insurers/"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-10-06",
+   "cat": "market",
+   "t": "S&P 500 record close: 7,818.93",
+   "x": "The top so far.",
+   "src": [
+    [
+     "Yahoo Finance prices",
+     "https://finance.yahoo.com/quote/%5EGSPC/history/"
+    ]
+   ],
+   "pin": "S&P top"
+  },
+  {
+   "era": "2026",
+   "d": "2026-10-13",
+   "when": "Mid-Oct 2026",
+   "cat": "market",
+   "t": "Global chip sell-off on AI-spending doubts",
+   "x": "Memory makers led: SK Hynix −10% and Samsung −7.4% on Oct 13.",
+   "src": [
+    [
+     "Yahoo Finance: Global chip selloff deepens",
+     "https://finance.yahoo.com/technology/articles/global-chip-selloff-deepens-ai-085657296.html"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-10-29",
+   "cat": "scandal",
+   "t": "Report: US officials suspected a former Megaspeed executive close to Jensen Huang of Chinese intelligence ties",
+   "x": "Megaspeed, an Nvidia customer, is accused of smuggling chips to China. China called the report \"groundless\"; Megaspeed says the reports are unsupported.",
+   "src": [
+    [
+     "Wikipedia: Jensen Huang scandal",
+     "https://en.wikipedia.org/wiki/Jensen_Huang_scandal"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-10-30",
+   "when": "Oct 29–30",
+   "cat": "market",
+   "t": "Alphabet −13% on AI spending and slower search; Intel −29% on a weak outlook",
+   "x": "Earnings season turns against the AI trade.",
+   "src": [
+    [
+     "Yahoo Finance prices",
+     "https://finance.yahoo.com/quote/INTC/history/"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-11-04",
+   "cat": "washington",
+   "t": "Democrats win the House and Senate in the midterms",
+   "x": "Sen. Elizabeth Warren is expected to chair the Banking Committee in 2027.",
+   "src": [
+    [
+     "CNBC: midterm results",
+     "https://www.cnbc.com/2026/11/04/2026-midterm-election-results-live-updates.html"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-11-05",
+   "cat": "market",
+   "t": "Midterm rout: Nasdaq −5.5%, S&P −4.4%; AMD −17%",
+   "x": "Fears that the new majorities will curb data-center building. Reports also cited forced selling by leveraged funds. The chip index fell 12%.",
+   "src": [
+    [
+     "CNN, Nov 5, 2026",
+     "https://www.cnn.com/2026/11/05/investing/tech-heavy-nasdaq-plunges"
+    ],
+    [
+     "Axios, Nov 5, 2026",
+     "https://www.axios.com/2026/11/05/nasdaq-plummets-correction"
+    ]
+   ],
+   "pin": "Midterm rout"
+  },
+  {
+   "era": "2026",
+   "d": "2026-11-08",
+   "cat": "scandal",
+   "t": "Huang apologizes to staff for an affair; Nvidia's board opens an investigation",
+   "x": "The board said it had no reason to believe national security or company secrets were compromised.",
+   "src": [
+    [
+     "Wikipedia: Jensen Huang scandal",
+     "https://en.wikipedia.org/wiki/Jensen_Huang_scandal"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-11-12",
+   "cat": "scandal",
+   "t": "Jensen Huang resigns as Nvidia CEO; CFO Colette Kress is interim CEO",
+   "x": "The board had accepted his resignation the day before.",
+   "src": [
+    [
+     "Tom's Hardware",
+     "https://www.tomshardware.com/tech-industry/nvidia-reinstates-jensen-huang-as-ceo-following-unanimous-vote-by-company-board-11-day-exit-from-company-saw-stock-prices-fall-by-24-percent-after-affair-scandal"
+    ]
+   ],
+   "pin": "Huang quits"
+  },
+  {
+   "era": "2026",
+   "d": "2026-11-16",
+   "when": "Nov 16–17",
+   "cat": "scandal",
+   "t": "Nvidia's chair says the board \"does not intend to reinstate\" Huang",
+   "x": "It hired a search firm for a new CEO. The Commerce Department also tightened chip-export rules that week.",
+   "src": [
+    [
+     "CNBC, Nov 20, 2026",
+     "https://www.cnbc.com/2026/11/20/sp-500-correction-market-sell-off.html"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-11-19",
+   "cat": "ipo",
+   "t": "Anthropic's IPO raises $81 billion at $83 a share, the biggest IPO ever",
+   "x": "Priced above its range, it opened at $111.50 and closed day one at $97.17 (+17%). It fell 8.5% the next day.",
+   "src": [
+    [
+     "Forbes, Nov 19, 2026",
+     "https://www.forbes.com/sites/fionariley/2026/11/19/anthropic-ipo-live-stock-closes-day-at-97-up-more-than-17/"
+    ],
+    [
+     "Bloomberg live blog",
+     "https://www.bloomberg.com/news/live-blog/2026-11-19/anthropic-trading-debut-live-updates"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-11-20",
+   "cat": "market",
+   "t": "AI rout: S&P −3.7% into a correction, Nasdaq −5.3%; Nvidia −14% on a report of an SEC accounting probe",
+   "x": "Seventh straight down day. CNBC's five forces: IPO cash-outs, Nvidia, broken trend lines, the Fed, slowing earnings growth.",
+   "src": [
+    [
+     "CNBC, Nov 20, 2026",
+     "https://www.cnbc.com/2026/11/20/sp-500-correction-market-sell-off.html"
+    ]
+   ],
+   "pin": "AI rout"
+  },
+  {
+   "era": "2026",
+   "d": "2026-11-23",
+   "cat": "scandal",
+   "t": "Nvidia reinstates Huang; the stock jumps 31.5% and the S&P 4.7%",
+   "x": "The board said it \"received input from senior levels of the United States government\"; Trump said he had spoken to the board.",
+   "src": [
+    [
+     "CNBC, Nov 23, 2026",
+     "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html"
+    ],
+    [
+     "Nvidia 8-K",
+     "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+    ],
+    [
+     "NBC News",
+     "https://www.nbcnews.com/business/markets/stocks-rebound-ai-tech-selloff-nvidia-rcna610833"
+    ]
+   ],
+   "pin": "Huang back"
+  },
+  {
+   "era": "2026",
+   "d": "2026-11-30",
+   "cat": "market",
+   "t": "S&P 500 −3.1% for November, its worst November since 2008",
+   "x": "The Nasdaq fell 3.8%; on Nov 20 it had wiped out its 2026 gain.",
+   "src": [
+    [
+     "Chase: November 2026 recap",
+     "https://www.chase.com/personal/investments/learning-and-insights/article/november-2026-stock-market-recap"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-12-03",
+   "cat": "scandal",
+   "t": "Huang testifies to Congress about the affair; subpoenas of board members weighed",
+   "x": "SPY's bounce off the Nov 20 low topped out the same day, up 7.2%.",
+   "src": [
+    [
+     "Axios, Dec 3, 2026",
+     "https://www.axios.com/2026/12/03/jensen-huang-hearing"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-12-04",
+   "cat": "scandal",
+   "t": "Shareholder suit targets Nvidia's board; Nvidia delays its 10-Q, citing material weaknesses",
+   "x": "The Delaware suit (Jennis v. Huang) claims the directors breached their duties.",
+   "src": [
+    [
+     "Bloomberg, Dec 7, 2026",
+     "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-board-sued-by-investor-for-rehiring-huang-after-affairs"
+    ],
+    [
+     "NBC News",
+     "https://www.nbcnews.com/business/corporations/nvidia-cuts-jensen-huangs-salary-1-acknowledges-probes-rcna613779"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-12-09",
+   "cat": "scandal",
+   "t": "Nvidia's late 10-Q: SEC, DOJ and Commerce probing Megaspeed-related matters; Huang's salary cut to $1",
+   "x": "Nvidia says the control weaknesses did not cause a misstatement, but could in future reports.",
+   "src": [
+    [
+     "CNBC, Dec 9, 2026",
+     "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html"
+    ],
+    [
+     "NPR, Dec 9, 2026",
+     "https://www.npr.org/2026/12/09/nx-s1-6071012/nvidia-jensen-huang-salary"
+    ],
+    [
+     "Nvidia 10-Q",
+     "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-12-09",
+   "cat": "fed",
+   "t": "Fed hikes again, to 4–4.25%, and pencils in two more hikes for 2027",
+   "x": "The Fed hiked despite pressure from the President for cuts.",
+   "src": [
+    [
+     "CNBC, Dec 9, 2026",
+     "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+    ],
+    [
+     "CBS News",
+     "https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/"
+    ]
+   ],
+   "pin": "Fed hikes"
+  },
+  {
+   "era": "2026",
+   "d": "2026-12-10",
+   "cat": "circular",
+   "t": "S&P −2.9%: sticky inflation, and Nscale pauses Anthropic's West Virginia data center for lack of financing",
+   "x": "Nscale says full financing \"is not yet secured\"; Anthropic had committed $45 billion over six years. Blue Owl also shelved a $25 billion data-center sale.",
+   "src": [
+    [
+     "AP via Spectrum News",
+     "https://spectrumlocalnews.com/nc/triad/business/2026/12/10/the-s-p-500-sinks-2-9--as-inflation-stays-high"
+    ],
+    [
+     "Yahoo Finance: Nscale pause",
+     "https://finance.yahoo.com/technology/ai/articles/nscale-pauses-construction-major-data-232902967.html"
+    ],
+    [
+     "Bloomberg, Dec 10, 2026",
+     "https://www.bloomberg.com/news/articles/2026-12-10/us-stocks-slide-amid-ai-rate-hike-worries-wall-street-reacts"
+    ]
+   ],
+   "pin": "Data-center pause"
+  },
+  {
+   "era": "2026",
+   "d": "2026-12-10",
+   "cat": "credit",
+   "t": "Life insurers slide: MetLife −7.6%, Prudential −7.3%, Brighthouse −12% (and −16% more the next day)",
+   "x": "Private-asset managers fell too: Apollo −5.8%, Blackstone −5.5%, KKR −5.3%.",
+   "src": [
+    [
+     "Yahoo Finance prices",
+     "https://finance.yahoo.com/quote/MET/history/"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-12-11",
+   "cat": "macro",
+   "t": "Oil falls below $85 after a House vote to curb the Iran war and Netanyahu's ouster",
+   "x": "Markets are pricing the chance of peace, not peace itself.",
+   "src": [
+    [
+     "CNBC, Dec 11, 2026",
+     "https://www.cnbc.com/2026/12/11/oil-wti-brent-hormuz-iran-israel.html"
+    ]
+   ]
+  },
+  {
+   "era": "2026",
+   "d": "2026-12-12",
+   "cat": "circular",
+   "t": "Fortune: the AI debt boom is drying up; Oracle default odds priced at 29%",
+   "x": "Hyperscaler bond sales slowed to a trickle; OpenAI and Nscale pushed IPOs to 2027. Fitch says an AI credit event would look more like dot-com than 2008.",
+   "src": [
+    [
+     "Fortune, Dec 12, 2026",
+     "https://fortune.com/2026/12/12/ai-debt-boom-hyperscaler-bond-stock-offerings-fed-rate-hikes-credit-bust-contagion-circular-financing/"
+    ]
+   ]
+  }
+ ]
+}

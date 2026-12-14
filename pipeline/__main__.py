@@ -4,6 +4,7 @@
   python -m pipeline screen [--force]                full-market weekly unusual-activity screen (before the open)
   python -m pipeline paper --mode morning|close        LLM paper trading (before the open / after the close)
   python -m pipeline insider [--backfill]             unusual insider buys/sells + trends (daily)
+  python -m pipeline bounce                          Bounce or Bust page: today vs 2000 and 2008 (daily)
   python -m pipeline refresh                         re-apply data/manual.json + notes index (no network,
                                                      standard library only - used by the daily Claude task)
 """
@@ -30,6 +31,7 @@ def main(argv=None):
     pp.add_argument("--mode", choices=["morning", "close"], default="close", help="morning = before the open, close = after the close")
     ins = sub.add_parser("insider", help="unusual insider buying and selling (SEC Form 4 via OpenInsider)")
     ins.add_argument("--backfill", action="store_true", help="re-download a full year for the weekly trend")
+    sub.add_parser("bounce", help="Bounce or Bust page: today's decline vs 2000 and 2008, odds since 1928")
     a = p.parse_args(argv)
 
     if a.cmd == "risk":
@@ -47,6 +49,9 @@ def main(argv=None):
     elif a.cmd == "insider":
         from . import insider
         insider.run(backfill=a.backfill)
+    elif a.cmd == "bounce":
+        from . import bounce
+        bounce.run()
     elif a.cmd == "sentiment":
         from . import sentiment
         sentiment.run()

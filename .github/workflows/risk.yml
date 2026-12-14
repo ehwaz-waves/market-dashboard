@@ -36,6 +36,9 @@ jobs:
       - name: Update short positions
         continue-on-error: true
         run: python -m pipeline shorts
+      - name: Bounce or Bust page (today vs 2000 and 2008)
+        continue-on-error: true
+        run: python -m pipeline bounce
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"

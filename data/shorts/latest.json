@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T21:23:12Z",
+  "generatedAt": "2026-12-15T22:47:05Z",
   "asOf": "2026-12-15",
   "weighting": "equal weight",
   "portfolio": {
@@ -2246,8 +2246,8 @@
       "dayPct": -1.5,
       "pnlPct": 8.52,
       "aboveWater": true,
-      "volume": 39390870.0,
-      "relVolume": 0.9,
+      "volume": 39657586.0,
+      "relVolume": 0.91,
       "shortPctFloat": 1.14,
       "daysToCover": 3.23,
       "shortInterestDate": "2026-11-30",
@@ -2325,8 +2325,8 @@
       "stocktwits": {
         "messages": 60,
         "bullish": 12,
-        "bearish": 10,
-        "bullShare": 55.0
+        "bearish": 7,
+        "bullShare": 63.0
       },
       "exit": {
         "status": "holding",
@@ -3203,33 +3203,33 @@
         "premium": 20.8,
         "premiumSource": "estimated: the contract's closing trade on 2026-11-27",
         "premiumDate": "2026-11-27",
-        "value": 29.27,
+        "value": 29.3,
         "valueSource": "mid",
-        "bid": 28.9,
+        "bid": 28.95,
         "ask": 29.65,
         "last": 29.0,
         "lastTrade": "2026-12-15 15:51",
         "volume": 74.0,
         "openInterest": 6905.0,
-        "spreadPct": 2.6,
-        "pnlPct": 40.75,
-        "pnlDollars": 848.0,
+        "spreadPct": 2.4,
+        "pnlPct": 40.87,
+        "pnlDollars": 850.0,
         "costDollars": 2080.0,
-        "iv": 0.296,
+        "iv": 0.2962,
         "ivAtPurchase": 0.2981,
         "realizedVol30d": 0.2621,
         "delta": -0.354,
         "gamma": 0.00364,
         "thetaPerDay": -3.1,
-        "vegaPerPoint": 127.58,
+        "vegaPerPoint": 127.57,
         "probItm": 47.6,
         "intrinsic": 0.0,
         "breakeven": 299.2,
         "stock": 327.68,
-        "atStop": 23.78,
-        "atTarget": 68.79,
-        "afterGap": 15.57,
-        "halfPremiumAt": 408.51,
+        "atStop": 23.8,
+        "atTarget": 68.81,
+        "afterGap": 15.6,
+        "halfPremiumAt": 408.64,
         "rate": 0.0427,
         "dividendYield": 0.0032,
         "series": [
@@ -3307,31 +3307,31 @@
           ],
           [
             "2026-12-15",
-            29.27,
+            29.3,
             327.68,
-            0.296
+            0.2962
           ]
         ],
         "checks": [
           {
             "name": "Your stop, in put terms",
             "status": "ok",
-            "detail": "In profit +40.8%. If AAPL closes at the $344.64 stop, the put would be worth about $23.78 (+14% vs the $20.80 you paid, if IV is unchanged)"
+            "detail": "In profit +40.9%. If AAPL closes at the $344.64 stop, the put would be worth about $23.80 (+14% vs the $20.80 you paid, if IV is unchanged)"
           },
           {
             "name": "At your take-profit",
             "status": "info",
-            "detail": "At the $250.73 take-profit level, the put would be worth about $68.79 (+231% vs what you paid)"
+            "detail": "At the $250.73 take-profit level, the put would be worth about $68.81 (+231% vs what you paid)"
           },
           {
             "name": "Half-premium level",
             "status": "info",
-            "detail": "The put is worth half what you paid ($10.40) if AAPL rises to about $408.51 (+24.7% from here). Many option traders cut a long put there"
+            "detail": "The put is worth half what you paid ($10.40) if AAPL rises to about $408.64 (+24.7% from here). Many option traders cut a long put there"
           },
           {
             "name": "Most you can lose",
             "status": "info",
-            "detail": "The $20.80 premium, even if AAPL gaps up overnight. A +15% one-day jump from here would cut it to about $15.57."
+            "detail": "The $20.80 premium, even if AAPL gaps up overnight. A +15% one-day jump from here would cut it to about $15.60."
           },
           {
             "name": "Time decay",
@@ -3346,7 +3346,7 @@
           {
             "name": "Bid-ask spread",
             "status": "ok",
-            "detail": "$28.90 bid / $29.65 ask (2.6% of the mid). Last trade 2026-12-15 15:51."
+            "detail": "$28.95 bid / $29.65 ask (2.4% of the mid). Last trade 2026-12-15 15:51."
           },
           {
             "name": "Exposure",
@@ -3367,8 +3367,8 @@
       "dayPct": -2.39,
       "pnlPct": 7.58,
       "aboveWater": true,
-      "volume": 1971845.0,
-      "relVolume": 0.82,
+      "volume": 1980114.0,
+      "relVolume": 0.83,
       "shortPctFloat": 2.0,
       "daysToCover": 3.23,
       "shortInterestDate": "2026-11-30",
@@ -3445,9 +3445,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 10,
-        "bearish": 16,
-        "bullShare": 38.0
+        "bullish": 8,
+        "bearish": 15,
+        "bullShare": 35.0
       },
       "exit": {
         "status": "holding",
@@ -4342,7 +4342,7 @@
         "delta": -0.35,
         "gamma": 0.00149,
         "thetaPerDay": -6.98,
-        "vegaPerPoint": 391.9,
+        "vegaPerPoint": 391.88,
         "probItm": 44.7,
         "intrinsic": 0.0,
         "breakeven": 938.15,
@@ -4482,7 +4482,7 @@
       "dayPct": -1.83,
       "pnlPct": 8.85,
       "aboveWater": true,
-      "volume": 20574465.0,
+      "volume": 20590010.0,
       "relVolume": 0.92,
       "shortPctFloat": 2.16,
       "daysToCover": 3.7,
@@ -4560,9 +4560,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 17,
+        "bullish": 16,
         "bearish": 11,
-        "bullShare": 61.0
+        "bullShare": 59.0
       },
       "exit": {
         "status": "holding",
@@ -5603,8 +5603,8 @@
       "dayPct": 1.18,
       "pnlPct": -4.21,
       "aboveWater": false,
-      "volume": 12242549.0,
-      "relVolume": 0.53,
+      "volume": 12618027.0,
+      "relVolume": 0.55,
       "shortPctFloat": 2.45,
       "daysToCover": 2.04,
       "shortInterestDate": "2026-11-30",
@@ -5681,9 +5681,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 24,
-        "bearish": 6,
-        "bullShare": 80.0
+        "bullish": 23,
+        "bearish": 7,
+        "bullShare": 77.0
       },
       "exit": {
         "status": "under pressure",
@@ -5758,7 +5758,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "81% bullish (prior avg 78%)"
+            "detail": "80% bullish (prior avg 78%)"
           },
           {
             "name": "Analysts",
@@ -6572,7 +6572,7 @@
         "pnlPct": -10.08,
         "pnlDollars": -290.0,
         "costDollars": 2883.0,
-        "iv": 0.5845,
+        "iv": 0.5846,
         "ivAtPurchase": 0.5948,
         "realizedVol30d": 0.6516,
         "delta": -0.271,
@@ -6654,7 +6654,7 @@
             "2026-12-15",
             25.92,
             177.96,
-            0.5845
+            0.5846
           ]
         ],
         "checks": [
@@ -6712,7 +6712,7 @@
       "dayPct": -3.12,
       "pnlPct": 15.86,
       "aboveWater": true,
-      "volume": 5843267.0,
+      "volume": 5862774.0,
       "relVolume": 1.69,
       "shortPctFloat": 2.17,
       "daysToCover": 4.03,
@@ -6790,9 +6790,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 8,
+        "bullish": 7,
         "bearish": 4,
-        "bullShare": 67.0
+        "bullShare": 64.0
       },
       "exit": {
         "status": "holding",
@@ -7680,7 +7680,7 @@
         "ivAtPurchase": 0.3083,
         "realizedVol30d": 0.334,
         "delta": -0.398,
-        "gamma": 0.01346,
+        "gamma": 0.01347,
         "thetaPerDay": -1.05,
         "vegaPerPoint": 33.78,
         "probItm": 54.0,
@@ -7804,7 +7804,7 @@
       "dayPct": 2.21,
       "pnlPct": 6.46,
       "aboveWater": true,
-      "volume": 5920748.0,
+      "volume": 5930082.0,
       "relVolume": 0.81,
       "shortPctFloat": 2.91,
       "daysToCover": 2.86,
@@ -7847,9 +7847,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 11,
+        "bullish": 12,
         "bearish": 8,
-        "bullShare": 58.0
+        "bullShare": 60.0
       },
       "exit": {
         "status": "under pressure",
@@ -7924,7 +7924,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "50% bullish (prior avg 37%)"
+            "detail": "53% bullish (prior avg 37%)"
           },
           {
             "name": "Analysts",
@@ -8738,13 +8738,13 @@
         "pnlPct": 8.71,
         "pnlDollars": 585.0,
         "costDollars": 6715.0,
-        "iv": 0.62,
+        "iv": 0.6201,
         "ivAtPurchase": 0.631,
         "realizedVol30d": 0.7658,
         "delta": -0.28,
         "gamma": 0.00118,
         "thetaPerDay": -9.69,
-        "vegaPerPoint": 155.41,
+        "vegaPerPoint": 155.4,
         "probItm": 52.7,
         "intrinsic": 0.0,
         "breakeven": 322.85,
@@ -8790,7 +8790,7 @@
             "2026-12-15",
             73.0,
             439.64,
-            0.62
+            0.6201
           ]
         ],
         "checks": [
@@ -8841,8 +8841,8 @@
   "options": {
     "legs": 6,
     "costDollars": 18148.0,
-    "pnlDollars": 3548.0,
-    "pnlPct": 19.55,
+    "pnlDollars": 3550.0,
+    "pnlPct": 19.56,
     "contractsAssumed": true
   },
   "sentiment": {
@@ -9498,9 +9498,9 @@
         },
         {
           "date": "2026-12-15",
-          "bull": 42,
-          "bear": 10,
-          "share": 80.8
+          "bull": 45,
+          "bear": 11,
+          "share": 80.4
         }
       ],
       "MET": [
@@ -9628,9 +9628,9 @@
         },
         {
           "date": "2026-12-15",
-          "bull": 8,
+          "bull": 9,
           "bear": 8,
-          "share": 50.0
+          "share": 52.9
         }
       ]
     },
@@ -9767,7 +9767,7 @@
       },
       {
         "date": "2026-12-15",
-        "share": 56.7,
+        "share": 57.2,
         "tickers": 5
       }
     ],

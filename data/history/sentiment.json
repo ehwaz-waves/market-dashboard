@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:45:17Z",
+  "generatedAt": "2026-12-15T22:46:52Z",
   "note": "Recorded daily from Dec 2026 on; these sources keep no free history.",
   "rows": [
     {
@@ -159,6 +159,22 @@
       "qqqOptions": {
         "volumePC": 1.161,
         "openInterestPC": 0.991,
+        "expirations": 8
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "stocktwits": {
+        "messages": 300,
+        "tagged": 68,
+        "bullish": 27,
+        "bearish": 41,
+        "bullShare": 39.7,
+        "windowHours": 1.7
+      },
+      "qqqOptions": {
+        "volumePC": 1.195,
+        "openInterestPC": 0.948,
         "expirations": 8
       }
     }

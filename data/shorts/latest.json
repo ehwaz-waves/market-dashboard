@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T21:49:27Z",
+  "generatedAt": "2026-12-16T22:04:20Z",
   "asOf": "2026-12-16",
   "weighting": "equal weight",
   "portfolio": {
@@ -2442,8 +2442,8 @@
       "dayPct": -0.34,
       "pnlPct": 8.83,
       "aboveWater": true,
-      "volume": 53930130.0,
-      "relVolume": 1.23,
+      "volume": 54126911.0,
+      "relVolume": 1.24,
       "shortPctFloat": 1.14,
       "daysToCover": 3.23,
       "shortInterestDate": "2026-11-30",
@@ -2525,9 +2525,9 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 15,
+        "bullish": 16,
         "bearish": 2,
-        "bullShare": 88.0
+        "bullShare": 89.0
       },
       "exit": {
         "status": "holding",
@@ -2602,7 +2602,7 @@
           {
             "name": "Crowd (Stocktwits)",
             "status": "info",
-            "detail": "65% bullish (prior avg 62%)"
+            "detail": "66% bullish (prior avg 62%)"
           },
           {
             "name": "Analysts",
@@ -3574,7 +3574,7 @@
       "dayPct": 0.17,
       "pnlPct": 7.42,
       "aboveWater": true,
-      "volume": 2407551.0,
+      "volume": 2420140.0,
       "relVolume": 1.01,
       "shortPctFloat": 2.0,
       "daysToCover": 3.23,
@@ -4554,7 +4554,7 @@
         "delta": -0.349,
         "gamma": 0.00146,
         "thetaPerDay": -7.18,
-        "vegaPerPoint": 391.41,
+        "vegaPerPoint": 391.4,
         "probItm": 44.6,
         "intrinsic": 0.0,
         "breakeven": 938.15,
@@ -4700,8 +4700,8 @@
       "dayPct": -0.77,
       "pnlPct": 9.56,
       "aboveWater": true,
-      "volume": 21761402.0,
-      "relVolume": 0.97,
+      "volume": 22182621.0,
+      "relVolume": 0.99,
       "shortPctFloat": 2.16,
       "daysToCover": 3.7,
       "shortInterestDate": "2026-11-30",
@@ -5832,7 +5832,7 @@
       "dayPct": 2.81,
       "pnlPct": -7.14,
       "aboveWater": false,
-      "volume": 17112117.0,
+      "volume": 17299476.0,
       "relVolume": 0.75,
       "shortPctFloat": 2.45,
       "daysToCover": 2.04,
@@ -5915,7 +5915,7 @@
       ],
       "stocktwits": {
         "messages": 60,
-        "bullish": 32,
+        "bullish": 33,
         "bearish": 1,
         "bullShare": 97.0
       },
@@ -6952,7 +6952,7 @@
       "dayPct": 0.83,
       "pnlPct": 15.16,
       "aboveWater": true,
-      "volume": 4964703.0,
+      "volume": 4965765.0,
       "relVolume": 1.42,
       "shortPctFloat": 2.17,
       "daysToCover": 4.03,
@@ -8055,8 +8055,8 @@
       "dayPct": 3.56,
       "pnlPct": 3.13,
       "aboveWater": true,
-      "volume": 7276814.0,
-      "relVolume": 0.99,
+      "volume": 7423886.0,
+      "relVolume": 1.01,
       "shortPctFloat": 2.9,
       "daysToCover": 2.86,
       "shortInterestDate": "2026-11-30",
@@ -9220,9 +9220,9 @@
         },
         {
           "date": "2026-12-16",
-          "bull": 74,
+          "bull": 76,
           "bear": 40,
-          "share": 64.9
+          "share": 65.5
         }
       ],
       "COST": [
@@ -9784,9 +9784,9 @@
         },
         {
           "date": "2026-12-16",
-          "bull": 57,
+          "bull": 59,
           "bear": 5,
-          "share": 91.9
+          "share": 92.2
         }
       ],
       "MET": [
@@ -10064,7 +10064,7 @@
       },
       {
         "date": "2026-12-16",
-        "share": 69.9,
+        "share": 70.1,
         "tickers": 5
       }
     ],

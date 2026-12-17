@@ -402,9 +402,30 @@ def closed_trades(items):
     return sorted(out, key=lambda t: t.get("exitDate") or "", reverse=True)
 
 
+def closed_only(cfg):
+    """No open positions: the page shows just the Closed trades log, so there is nothing to download. latest.json
+    is rewritten only when the log changes, so the hourly job doesn't commit a new timestamp every hour."""
+    out = {"generatedAt": common.utc_now_iso(), "asOf": None, "weighting": None,
+           "portfolio": {"pnlPct": None, "aboveWater": False, "series": []}, "series": {},
+           "positions": [], "options": None, "sentiment": None,
+           "closed": closed_trades(cfg.get("closed") or [])}
+    strip = lambda d: {k: v for k, v in d.items() if k != "generatedAt"}  # noqa: E731
+    same = strip(common.read_json(OUT, {}) or {}) == strip(out)
+    if not same:
+        common.write_json(OUT, out)
+    # The sized local snapshot would still list the closed positions, and the page prefers it when it exists.
+    if PRIVATE_OUT.exists():
+        PRIVATE_OUT.unlink()
+        log(f"  removed {PRIVATE_OUT.name}: no open positions to size")
+    log(f"No open positions; {len(out['closed'])} closed trades" + (" (unchanged)" if same else ""))
+    return out
+
+
 def run(st_pages=6):
     cfg = common.read_json(POS_FILE)
     positions = cfg["positions"]
+    if not positions:
+        return closed_only(cfg)
     syms = [p["symbol"] for p in positions]
     daily = sources.yahoo_download(syms + ["QQQ", "^IRX"], period="2y", fields=("Close", "High", "Low", "Volume"))
     c, v, hi_px, lo_px = daily["Close"], daily["Volume"], daily["High"], daily["Low"]

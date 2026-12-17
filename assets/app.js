@@ -524,6 +524,9 @@
   function renderShorts() {
     const p = state.shorts;
     if (!p) { $("#p-cards").textContent = "No positions published yet."; return; }
+    // Every short closed: summary cards over the Closed trades log, and the live sections (charts, exit plans, puts) hide.
+    $("#p-open").hidden = !p.positions.length;
+    if (!p.positions.length) { renderNoneOpen(p); renderClosed(p); return; }
     const color = {};
     p.positions.forEach((r, i) => (color[r.symbol] = POS_COLORS[i % POS_COLORS.length]));
     const pnlCls = (v) => (v == null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "");
@@ -655,6 +658,20 @@ const hideS = hiddenLines.has("SENT") ? "none" : null;
   const vegaTxt = (o) => (o.vegaPerPoint == null ? "–" : showUsd() ? "$" + fmt(o.vegaPerPoint, 0) : fmt(ofValue(o.vegaPerPoint, o), 1) + "%");
   const openChecks = new Set(); // exit cards whose Checks dropdown is open (survives re-renders)
   const hiddenLines = new Set(); // P&L chart lines toggled off from the cards above it ("ALL" = the all-shorts line)
+  function renderNoneOpen(p) {
+    const list = p.closed || []; // newest exit first
+    const done = list.filter((t) => t.pnlPct != null);
+    const n = (r) => done.filter((t) => t.result === r).length;
+    const avg = done.length ? d3.mean(done, (t) => t.pnlPct) : null;
+    const cls = (v) => (v == null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "");
+    $("#p-cards").innerHTML = `<div class="card total"><div class="lbl">Open shorts</div><div class="num">None</div>
+        <div class="lbl">${list.length ? `All closed · last exit <span style="white-space:nowrap">${esc(list[0].exitDate)}</span>` : "Nothing tracked yet"}</div></div>` +
+      (done.length ? `<div class="card"><div class="lbl">Closed trades</div><div class="num">${list.length}</div>
+        <div class="lbl">${n("win")} won · ${n("loss")} lost</div></div>
+        <div class="card"><div class="lbl">Average short P&amp;L</div><div class="num ${cls(avg)}">${sgn(avg, 2)}</div>
+        <div class="lbl">per trade, equal weight</div></div>` : "");
+  }
+
   function renderClosed(p) {
     const list = p.closed || [];
     $("#p-closed-sec").hidden = !list.length;

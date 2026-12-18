@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=27">
+<link rel="stylesheet" href="assets/style.css?v=28">
 </head>
 <body>
 <header class="top">
@@ -19,7 +19,6 @@
     <a href="#sentiment" data-tab="sentiment">Options &amp; sentiment</a>
     <a href="#insider" data-tab="insider">Insider buys</a>
     <a href="#shorts" data-tab="shorts">My shorts</a>
-    <a href="#paper" data-tab="paper">LLM paper trades</a>
   </nav>
   <div class="stamp" id="stamp"></div>
 </header>
@@ -253,70 +252,10 @@
     <div id="p-closed-sec" hidden><h2 class="sec">Closed trades</h2>
     <div class="table-wrap"><table id="p-closed"></table></div></div>
   </section>
-  <section id="tab-paper" class="tab" hidden>
-    <div class="cards" id="pp-cards"></div>
-    <div class="pp-notes" id="pp-notes"></div>
-    <div class="chart-pair">
-      <div class="pair-col">
-        <div class="controls pair-hd"><b>Swing book vs the market</b> <span class="fine">% since the start, virtual $100,000. Hover for details.</span></div>
-        <div class="chartbox" id="pp-chart-swing"></div>
-      </div>
-      <div class="pair-col">
-        <div class="controls pair-hd"><b>Day-trading experiment</b> <span class="fine">% since the start, a separate virtual $100,000.</span></div>
-        <div class="chartbox" id="pp-chart-day"></div>
-      </div>
-    </div>
-
-    <h2 class="sec">Swing book: hold one week to two months</h2>
-    <h3 class="sub">Orders for the next open</h3>
-    <div id="pp-orders"></div>
-    <h3 class="sub">Open positions</h3>
-    <div id="pp-positions"></div>
-    <h3 class="sub">Building: ideas gathering evidence before they become orders</h3>
-    <div class="controls">
-      <input type="search" id="pp-wsearch" placeholder="Ticker or company">
-      <label>Side <select id="pp-wside"><option value="">Long and short</option><option value="long">Long</option><option value="short">Short</option></select></label>
-      <label>Setup <select id="pp-wsetup"><option value="">All</option><option value="breakout">Breakout</option><option value="pullback">Pullback</option><option value="insider">Insider buying</option><option value="breakdown">Breakdown (short)</option></select></label>
-      <label class="check"><input type="checkbox" id="pp-wins"> Insiders buying</label>
-      <span class="count" id="pp-wcount"></span>
-    </div>
-    <div class="table-wrap scroll"><table id="pp-watch"></table></div>
-    <p class="fine">An idea becomes an order when it shows up on 3 of the last 6 sessions, averages 78+ over its last 3 and its trigger has fired (✓). Scores are out of 100.</p>
-    <h3 class="sub">Closed trades</h3>
-    <div id="pp-closed"></div>
-
-    <h2 class="sec">Day-trading experiment</h2>
-    <div id="pp-plan"></div>
-    <h3 class="sub">The 90-minute read</h3>
-    <div id="pp-reads"></div>
-    <h3 class="sub">Day trades</h3>
-    <div id="pp-daytrades"></div>
-
-    <details class="explain" style="margin-top:16px">
-      <summary>How this works</summary>
-      <p><b>Two virtual books, run twice a day.</b> Nothing here is real money. Each book starts with a virtual $100,000. The <b>evening run</b> (after the close) fills orders at that day's open price, checks stops, scores every idea, replays the day trades and asks Claude (Anthropic's Opus 5.5 model) to review. The <b>morning run</b> (before 9:30 ET) looks at pre-market prices and lets Claude cancel an order or change a day-trade bias. Once the market opens nothing changes, so no decision is made with hindsight.</p>
-      <p><b>Swing book: building a trade over several days.</b> Every evening about 300 stocks are scored: stocks near their highs or lows, strong stocks that pulled back, and companies whose insiders are buying (from the Insider buys tab). An idea that scores 70 or more joins the <b>Building</b> list. It becomes an order only when it has appeared on at least 3 of the last 6 sessions, averages 78 or more over its last 3, and its trigger has fired. Claude then approves or skips it, and it fills at the next open. If the stock opens more than one daily range past the signal price, the order is cancelled rather than chased.</p>
-      <p><b>Why these indicators.</b> Indicators built for daily noise (fast RSI, intraday patterns) say little about the next month. These hold up better over weeks and months:</p>
-      <ul>
-        <li><b>Trend:</b> price above a rising 50-day and 200-day average, and above the 10-week average on the weekly chart.</li>
-        <li><b>Relative strength:</b> 3-month and 12-month return against the S&amp;P 500. Leaders tend to keep leading for a while (momentum).</li>
-        <li><b>Nearness to the 52-week high or low:</b> new highs with volume behind them are a classic start of multi-week moves, and new lows are the start of moves down.</li>
-        <li><b>Accumulation:</b> volume on up days vs down days over 20 sessions, and whether volume is rising.</li>
-        <li><b>Insider buying:</b> several insiders, or a top executive, buying with their own money has historically preceded above-average returns over the following months.</li>
-        <li><b>Pullbacks:</b> in a strong uptrend, a dip to the 50-day average on fading volume, entered only after a day that closes above the prior day's high.</li>
-      </ul>
-      <p><b>How the insider data is used.</b> Every evening the rules read the Insider buys tab's data (SEC Form 4 open-market trades, last 30 days). It counts as <b>buying</b> when 3 or more insiders buy faster than their usual pace, when buying starts after 60 quiet days, when a CEO, CFO or chair buys $250K or more, or when an executive or director makes an unusually large purchase. Heavy <b>selling</b> counts too, but less, since insiders sell for many ordinary reasons. Insider buying is its own setup, and it adds points to a breakout or pullback, while heavy selling takes points away. A short gets points when insiders are selling and is <b>blocked</b> while they are buying. An open position is flagged when insiders trade against it (⚠️), and Claude sees each idea's insider activity, including the biggest purchases, when it decides. Purchases by 10% owners, which are often funds, show in the totals but don't make a signal on their own. In the tables, a green or red chip counts as a signal and a grey one doesn't. Hover a chip for the details.</p>
-      <p><b>Swing risk rules.</b> Each trade risks 1% of the book. The stop starts 2 daily ranges (ATR) away, moves to breakeven once the trade is up 1R (one unit of that risk), and from +2R trails 2.5 ATR behind the best close. There is no rule-based exit in the first 5 sessions apart from the stop. After that a trade is closed if it closes through its 50-day average, makes no progress in 10 sessions, or reaches 40 sessions. At most 8 positions, 3 per sector and 2 new per day. No new longs while the QQQ risk regime is risk-off.</p>
-      <p><b>Day-trading experiment.</b> Each evening the most "in play" stocks of the day, with unusual volume and a big move across the whole market, become tomorrow's list. Claude picks up to 8 and a direction for each: long, short, or both, which lets the morning decide. After the next close the day's 5-minute bars are replayed against rules fixed in advance. <b>Nothing is traded in the first 90 minutes.</b> From 9:30 to 11:00 the rules only watch, and score each stock's direction with seven votes: price above or below VWAP (the day's volume-weighted average price), how consistently it held that side, whether VWAP is rising or falling, where it sits in its 9:30–11:00 range, its move against QQQ, volume on up bars vs down bars, and whether QQQ itself is above its VWAP. A score of +4 or more of 7 is a long read, −4 or less a short read, and anything in between means no trade. After 11:00 a stock is traded only in the direction of its read, and only if Claude's bias allows it, at most once a day. <b>90-minute range breakout</b>: a 5-minute close beyond the 9:30–11:00 high (or low), on the right side of VWAP. <b>Pullback to VWAP</b>: a dip that touches VWAP and closes back on the trend side. The stop sits beyond VWAP, the range middle or the dip, 0.4 to 1 daily range (ATR) away, and only a 5-minute <i>close</i> beyond it counts, so brief wicks don't stop a trade out. A hard stop at 1.5 times that distance covers a real collapse. The target is 2R, everything is out by 3:55, and the last entry is at 3:00. Each trade risks 0.5% of the book, with at most 6 a day. The "90-minute read" table records every day's read and what the stock did afterwards, to show whether the first 90 minutes really predict the rest of the day.</p>
-      <p><b>What Claude does and doesn't do.</b> Claude approves or skips the rules' ideas, writing a thesis and what would prove it wrong. It can close a position at the next open, picks the day-trade list, and writes the journal. Stops and position sizes stay mechanical. Without an API key the rules decide alone, and the notes say so.</p>
-      <p><b>Caveats.</b> Fills use the open price or a 5-minute close plus a little slippage. Real fills, especially in fast day-trading names, can be worse. A few weeks of results is mostly luck, so judge the rules after dozens of trades.</p>
-    </details>
-    <p class="fine" id="pp-asof"></p>
-  </section>
 </main>
 
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="assets/app.js?v=55"></script>
+<script src="assets/app.js?v=56"></script>
 </body>
 </html>

@@ -177,25 +177,6 @@ tr.warnrow td { background: rgba(242,201,76,.07); }
 #tab-insider td.why { white-space: normal; min-width: 220px; max-width: 360px; }
 #tab-insider td.name { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 
-/* LLM paper trades */
-h3.sub { font-size: 13px; font-weight: 600; color: #c5cad3; margin: 16px 0 6px; }
-.pp-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin: 2px 0 6px; }
-.pp-note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid #a78bfa; border-radius: 8px; padding: 10px 16px; }
-.pp-note.rules { border-left-color: #555; }
-.pp-note .hd { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-.pp-note .hd b { color: var(--text); }
-.pp-note .tx { font-family: Spectral, Georgia, serif; font-size: 16px; line-height: 1.55; color: #d7dbe2; }
-.pp-meta { font-size: 13px; color: #c5cad3; margin: 4px 0 8px; }
-.empty { color: var(--muted); padding: 22px 14px; text-align: center; font-size: 13px; background: var(--panel); border: 1px dashed var(--line); border-radius: 8px; }
-.chartbox .empty { border: 0; padding: 60px 14px; }
-.pill.neutral { background: #2a2f3a; color: #c5cad3; }
-tr.dim td { opacity: .55; }
-#tab-paper td.note { min-width: 220px; max-width: 380px; font-size: 12px; }
-#tab-paper td.name { max-width: 180px; }
-details.dd { margin-top: 8px; }
-details.dd summary { cursor: pointer; color: var(--muted); font-size: 12px; margin-bottom: 6px; width: fit-content; }
-details.dd summary:hover { color: var(--text); }
-
 /* Long tables: a fixed-height box you scroll inside (the header stays put), with a gutter on each side so the
    mouse can sit outside the box and scroll the page on to the next section. */
 .table-wrap.scroll { max-height: min(58vh, 540px); overflow: auto; margin: 0 48px; overscroll-behavior: auto; }

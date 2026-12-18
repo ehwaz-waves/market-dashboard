@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-17",
-  "generatedAt": "2026-12-17T22:02:12Z",
+  "asOf": "2026-12-18",
+  "generatedAt": "2026-12-18T22:01:13Z",
   "indicators": [
     {
       "id": "qqq_trend",
@@ -8,19 +8,19 @@
       "label": "QQQ vs 50/200-day MA",
       "weight": 1.5,
       "forward": false,
-      "value": -2.71,
+      "value": -1.23,
       "score": -1,
-      "note": "QQQ 667.39: -2.7% vs 200-day, -1.8% vs 50-day; 50-day below 200-day (last death cross 2026-12-15)",
+      "note": "QQQ 677.90: -1.2% vs 200-day, -0.0% vs 50-day; 50-day below 200-day (last death cross 2026-12-15)",
       "details": {
-        "close": 667.39,
-        "sma50": 679.53,
-        "sma200": 686.0,
+        "close": 677.9,
+        "sma50": 678.13,
+        "sma200": 686.35,
         "lastCross": {
           "date": "2026-12-15",
           "type": "death"
         }
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo Finance",
       "state": "bearish"
     },
@@ -30,24 +30,24 @@
       "label": "QQQ vs VWAP (20-day + anchored)",
       "weight": 0.5,
       "forward": false,
-      "value": 3.56,
+      "value": 5.04,
       "score": 0,
-      "note": "QQQ 667.39: +3.6% vs 20-day VWAP $644.43 (falling), +3.7% vs VWAP from the 2026-11-20 low ($643.68), -1.1% vs VWAP from the 2026-10-06 high ($674.92). Last session closed +0.86% vs its intraday VWAP ($661.85)",
+      "note": "QQQ 677.90: +5.0% vs 20-day VWAP $645.37 (falling), +5.0% vs VWAP from the 2026-11-20 low ($645.37), +0.5% vs VWAP from the 2026-10-06 high ($674.85). Last session closed +0.65% vs its intraday VWAP ($673.40)",
       "details": {
-        "close": 667.39,
-        "vwap": 644.43,
+        "close": 677.9,
+        "vwap": 645.37,
         "vwapWindow": 20,
         "vwapRising": false,
-        "avwapLow": 643.68,
+        "avwapLow": 645.37,
         "avwapLowAnchor": "2026-11-20",
-        "pctVsAvwapLow": 3.68,
-        "avwapHigh": 674.92,
+        "pctVsAvwapLow": 5.04,
+        "avwapHigh": 674.85,
         "avwapHighAnchor": "2026-10-06",
-        "pctVsAvwapHigh": -1.11,
-        "sessionVwap": 661.85,
-        "sessionPctVsVwap": 0.86
+        "pctVsAvwapHigh": 0.45,
+        "sessionVwap": 673.4,
+        "sessionPctVsVwap": 0.65
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo Finance (daily bars; 5-min bars for the session VWAP)",
       "state": "neutral"
     },
@@ -68,15 +68,15 @@
       "label": "Equal- vs cap-weight (QQEW/QQQ)",
       "weight": 0.5,
       "forward": false,
-      "value": 0.225,
+      "value": 0.2246,
       "score": 1,
-      "note": "Equal-weight keeping up: ratio +2.6% vs its 50-day",
+      "note": "Equal-weight keeping up: ratio +2.4% vs its 50-day",
       "details": {
-        "vs50dPct": 2.57,
-        "change20dPct": 3.81,
+        "vs50dPct": 2.36,
+        "change20dPct": 3.54,
         "qqqNearHigh": false
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo Finance",
       "state": "bullish"
     },
@@ -86,9 +86,9 @@
       "label": "Weekly RSI(14) on QQQ",
       "weight": 0.5,
       "forward": false,
-      "value": 47.4,
+      "value": 49.3,
       "score": 0,
-      "note": "Weekly RSI 47.4",
+      "note": "Weekly RSI 49.3",
       "details": {
         "divergence": false
       },
@@ -102,12 +102,12 @@
       "label": "Weekly MACD(12,26,9) on QQQ",
       "weight": 0.5,
       "forward": false,
-      "value": -9.146,
+      "value": -8.476,
       "score": -1,
       "note": "Weekly MACD below its signal line",
       "details": {
-        "macd": -9.663,
-        "signal": -0.516,
+        "macd": -8.824,
+        "signal": -0.349,
         "crossDown6w": false
       },
       "asOf": "2026-12-18",
@@ -120,17 +120,17 @@
       "label": "VIX vs 3-month VIX",
       "weight": 0.75,
       "forward": true,
-      "value": 0.926,
-      "score": 0,
-      "note": "VIX 20.4 / VIX3M 22.0 = 0.93",
+      "value": 0.857,
+      "score": 1,
+      "note": "VIX 17.4 / VIX3M 20.3 = 0.86: normal upward curve",
       "details": {
-        "vix": 20.38,
-        "vix3m": 22.01,
-        "vxn": 27.11
+        "vix": 17.39,
+        "vix3m": 20.29,
+        "vxn": 23.53
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo Finance (CBOE indices)",
-      "state": "neutral"
+      "state": "bullish"
     },
     {
       "id": "vvix",
@@ -138,11 +138,11 @@
       "label": "VVIX (volatility of VIX)",
       "weight": 0.25,
       "forward": true,
-      "value": 92.99,
+      "value": 87.58,
       "score": 1,
-      "note": "VVIX 93.0",
+      "note": "VVIX 87.6",
       "details": {},
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo Finance (CBOE)",
       "state": "bullish"
     },
@@ -152,16 +152,16 @@
       "label": "High-yield spread (ICE BofA OAS)",
       "weight": 1.0,
       "forward": false,
-      "value": 3.89,
+      "value": 3.71,
       "score": -1,
-      "note": "HY spread 3.89%: +129bp from its 1-year low of 2.60%, +42bp in 20 days",
+      "note": "HY spread 3.71%: +111bp from its 1-year low of 2.60%, +19bp in 20 days",
       "details": {
         "low1y": 2.6,
-        "wideningBp": 129.0
+        "wideningBp": 111.0
       },
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "source": "FRED (ICE BofA BAMLH0A0HYM2)",
-      "change20d": 0.42,
+      "change20d": 0.19,
       "state": "bearish"
     },
     {
@@ -170,14 +170,14 @@
       "label": "HYG/IEF ratio",
       "weight": 0.5,
       "forward": false,
-      "value": 0.8365,
+      "value": 0.8361,
       "score": -1,
-      "note": "HYG/IEF -0.7% vs 50-day, -0.6% vs 200-day",
+      "note": "HYG/IEF -0.7% vs 50-day, -0.7% vs 200-day",
       "details": {
-        "sma50": 0.8428,
-        "sma200": 0.8415
+        "sma50": 0.8423,
+        "sma200": 0.8416
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo Finance",
       "state": "bearish"
     },
@@ -187,15 +187,15 @@
       "label": "Real 10-year yield (DFII10)",
       "weight": 0.35,
       "forward": false,
-      "value": 2.81,
+      "value": 2.86,
       "score": 0,
-      "note": "Real 10y 2.81%, -11bp over 1 month",
+      "note": "Real 10y 2.86%, -3bp over 1 month",
       "details": {
-        "change1mBp": -11.0
+        "change1mBp": -3.0
       },
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "source": "FRED (DFII10)",
-      "change20d": -0.11,
+      "change20d": -0.03,
       "state": "neutral"
     },
     {
@@ -204,14 +204,14 @@
       "label": "2s10s curve (T10Y2Y)",
       "weight": 0.25,
       "forward": false,
-      "value": 0.19,
+      "value": 0.18,
       "score": 1,
-      "note": "2s10s +0.19, -14bp in 3 months",
+      "note": "2s10s +0.18, -9bp in 3 months",
       "details": {
-        "change3mBp": -14.0,
+        "change3mBp": -9.0,
         "invertedLast2y": false
       },
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "source": "FRED (T10Y2Y)",
       "state": "bullish"
     },
@@ -237,13 +237,13 @@
       "label": "US dollar index (DXY)",
       "weight": 0.25,
       "forward": false,
-      "value": 106.07,
+      "value": 106.44,
       "score": -1,
-      "note": "DXY 106.07, +5.8% over 3 months",
+      "note": "DXY 106.44, +6.0% over 3 months",
       "details": {
-        "change3mPct": 5.83
+        "change3mPct": 5.99
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo Finance (ICE)",
       "state": "bearish"
     },
@@ -269,13 +269,13 @@
       "label": "CBOE equity put/call (5-day avg)",
       "weight": 0.25,
       "forward": true,
-      "value": 0.646,
+      "value": 0.636,
       "score": 0,
-      "note": "Equity put/call 0.69, 5-day avg 0.65",
+      "note": "Equity put/call 0.58, 5-day avg 0.64",
       "details": {
-        "latest": 0.69
+        "latest": 0.58
       },
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "source": "CBOE",
       "state": "neutral"
     },
@@ -314,14 +314,14 @@
       "label": "TQQQ shares outstanding",
       "weight": 0.25,
       "forward": false,
-      "value": 637.1,
+      "value": 633.3,
       "score": -1,
-      "note": "637M shares, 100th percentile of the past year",
+      "note": "633M shares, 99th percentile of the past year",
       "details": {
-        "percentile1y": 100.0,
-        "change3mPct": 26.6
+        "percentile1y": 99.0,
+        "change3mPct": 27.5
       },
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "source": "ProShares",
       "state": "bearish"
     },
@@ -361,10 +361,10 @@
         "windowEnds": "2027-01-16",
         "referenceLevel": 550,
         "referenceSymbol": "QQQ",
-        "referenceClose": 667.39,
-        "pctAboveReference": 21.34
+        "referenceClose": 677.9,
+        "pctAboveReference": 23.25
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo Finance (^NDX)",
       "state": "bearish"
     },
@@ -426,7 +426,7 @@
           }
         ]
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "SEC EDGAR XBRL",
       "state": "neutral"
     },
@@ -446,7 +446,7 @@
           3.89
         ]
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "SEC EDGAR XBRL",
       "state": "bearish"
     },
@@ -456,17 +456,17 @@
       "label": "AI credit stress (BDCs, HY spread vs QQQ)",
       "weight": 0.5,
       "forward": false,
-      "value": -3.21,
+      "value": -1.49,
       "score": 0,
-      "note": "BDCs (BIZD) -3.2% in 20 days, -3.4% vs 50-day; HY spread +42bp in 20 days",
+      "note": "BDCs (BIZD) -1.5% in 20 days, -2.3% vs 50-day; HY spread +19bp in 20 days",
       "details": {
-        "bizdVs50dPct": -3.45,
-        "hyOas20dBp": 42.0,
-        "orclVsQqq20dPct": 4.13,
+        "bizdVs50dPct": -2.33,
+        "hyOas20dBp": 19.0,
+        "orclVsQqq20dPct": 3.66,
         "qqqNearHigh": false,
         "missing": "ORCL and CRWV bond spreads need a paid bond-price feed; add notes by hand."
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo Finance, FRED",
       "state": "neutral"
     },
@@ -476,14 +476,14 @@
       "label": "Semis leadership (SMH/QQQ, NVDA/QQQ)",
       "weight": 0.75,
       "forward": false,
-      "value": -2.47,
+      "value": -3.18,
       "score": -1,
-      "note": "SMH/QQQ -2.5% vs its 50-day, NVDA/QQQ -19.6%: semis leadership broken",
+      "note": "SMH/QQQ -3.2% vs its 50-day, NVDA/QQQ -18.2%: semis leadership broken",
       "details": {
-        "smhVs50dPct": -2.47,
-        "nvdaVs50dPct": -19.58
+        "smhVs50dPct": -3.18,
+        "nvdaVs50dPct": -18.21
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo Finance",
       "state": "bearish"
     },
@@ -504,15 +504,15 @@
       "label": "Dealer gamma (S&P 500 GEX)",
       "weight": 0.75,
       "forward": true,
-      "value": -0.09,
-      "score": -1,
-      "note": "Dealers short gamma (GEX -0.1B): hedging amplifies moves; sharp drops are likelier",
+      "value": 3.15,
+      "score": 0,
+      "note": "Dealers modestly long gamma (GEX +3.1B vs 1-year median 5.3B)",
       "details": {
-        "median1y": 5.35
+        "median1y": 5.34
       },
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "source": "SqueezeMetrics (S&P 500 options)",
-      "state": "bearish"
+      "state": "neutral"
     },
     {
       "id": "dark_pool_dix",
@@ -520,13 +520,13 @@
       "label": "Dark-pool buying (DIX)",
       "weight": 0.5,
       "forward": true,
-      "value": 43.17,
+      "value": 42.76,
       "score": 0,
-      "note": "Dark-pool buying share (DIX) 43.2% (5-day avg); above 45% has leaned bullish",
+      "note": "Dark-pool buying share (DIX) 42.8% (5-day avg); above 45% has leaned bullish",
       "details": {
-        "latest": 41.31
+        "latest": 43.68
       },
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "source": "SqueezeMetrics",
       "state": "neutral"
     },
@@ -536,16 +536,16 @@
       "label": "Leveraged ETF flows (TQQQ vs SQQQ)",
       "weight": 0.4,
       "forward": true,
-      "value": 3112.0,
+      "value": 2758.0,
       "score": 0,
-      "note": "Leveraged ETF flows normal: 20-day TQQQ +2,853M, SQQQ -259M (z +1.2); long side holds 95% of leveraged assets",
+      "note": "Leveraged ETF flows normal: 20-day TQQQ +2,642M, SQQQ -116M (z +1.0); long side holds 96% of leveraged assets",
       "details": {
-        "tqqq20M": 2853.0,
-        "sqqq20M": -259.0,
-        "z": 1.19,
-        "longSharePct": 94.8
+        "tqqq20M": 2642.0,
+        "sqqq20M": -116.0,
+        "z": 1.04,
+        "longSharePct": 95.7
       },
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "source": "ProShares",
       "state": "neutral"
     },
@@ -572,15 +572,15 @@
       "label": "QQQ short-sale volume (FINRA)",
       "weight": 0.3,
       "forward": true,
-      "value": 51.89,
-      "score": -1,
-      "note": "Short sales 51.9% of QQQ volume (10-day avg), 6th percentile of the past year (heavy shorting has tended to be contrarian-bullish)",
+      "value": 52.94,
+      "score": 0,
+      "note": "Short sales 52.9% of QQQ volume (10-day avg), 12th percentile of the past year (heavy shorting has tended to be contrarian-bullish)",
       "details": {
-        "percentile1y": 6.0
+        "percentile1y": 12.0
       },
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "source": "FINRA Reg SHO daily short volume",
-      "state": "bearish"
+      "state": "neutral"
     },
     {
       "id": "eps_revisions",
@@ -605,13 +605,13 @@
       "label": "Crash attention (Wikipedia views)",
       "weight": 0.25,
       "forward": true,
-      "value": 294.0,
+      "value": 284.0,
       "score": 0,
-      "note": "Crash attention normal: 'Stock market crash' Wikipedia views 294/day (7-day avg), 33th percentile of the year",
+      "note": "Crash attention normal: 'Stock market crash' Wikipedia views 284/day (7-day avg), 27th percentile of the year",
       "details": {
-        "percentile1y": 33.0
+        "percentile1y": 27.0
       },
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "source": "Wikimedia pageviews",
       "state": "neutral"
     },
@@ -621,13 +621,13 @@
       "label": "Fed net liquidity",
       "weight": 0.6,
       "forward": true,
-      "value": 5881.0,
+      "value": 5900.0,
       "score": 0,
-      "note": "Fed net liquidity $5.88T (+0.2% over 13 weeks)",
+      "note": "Fed net liquidity $5.90T (+0.5% over 13 weeks)",
       "details": {
-        "change13wPct": 0.19
+        "change13wPct": 0.52
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "FRED (WALCL - WTREGEN - RRPONTSYD)",
       "state": "neutral"
     },
@@ -637,13 +637,13 @@
       "label": "Bond volatility (MOVE)",
       "weight": 0.4,
       "forward": true,
-      "value": 87.8,
+      "value": 87.0,
       "score": 1,
-      "note": "Bond volatility (MOVE) 88, -11% in 20 days",
+      "note": "Bond volatility (MOVE) 87, -9% in 20 days",
       "details": {
-        "change20dPct": -10.5
+        "change20dPct": -9.4
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo (ICE BofA MOVE)",
       "state": "bullish"
     },
@@ -653,13 +653,13 @@
       "label": "Yen carry trade (USD/JPY)",
       "weight": 0.3,
       "forward": true,
-      "value": 161.51,
+      "value": 161.79,
       "score": 0,
-      "note": "USD/JPY 161.5, +1.3% in 20 days",
+      "note": "USD/JPY 161.8, +1.3% in 20 days",
       "details": {
-        "change20dPct": 1.33
+        "change20dPct": 1.31
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo",
       "state": "neutral"
     },
@@ -669,14 +669,14 @@
       "label": "Bitcoin risk appetite",
       "weight": 0.3,
       "forward": true,
-      "value": 45914.0,
+      "value": 46032.0,
       "score": -1,
-      "note": "Bitcoin $45,914: -25.3% vs 50-day, -23.3% in 20 days",
+      "note": "Bitcoin $46,032: -24.3% vs 50-day, -22.4% in 20 days",
       "details": {
-        "vs50dPct": -25.3,
-        "change20dPct": -23.3
+        "vs50dPct": -24.3,
+        "change20dPct": -22.4
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo",
       "state": "bearish"
     },
@@ -686,14 +686,14 @@
       "label": "High- vs low-beta stocks (SPHB/SPLV)",
       "weight": 0.4,
       "forward": true,
-      "value": 1.8375,
+      "value": 1.8487,
       "score": 1,
-      "note": "High-beta vs low-volatility stocks (SPHB/SPLV) +3.8% vs 50-day, +11.1% in 20 days",
+      "note": "High-beta vs low-volatility stocks (SPHB/SPLV) +4.7% vs 50-day, +12.7% in 20 days",
       "details": {
-        "vs50dPct": 3.79,
-        "change20dPct": 11.06
+        "vs50dPct": 4.74,
+        "change20dPct": 12.73
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo",
       "state": "bullish"
     },
@@ -703,13 +703,13 @@
       "label": "Copper/gold ratio",
       "weight": 0.25,
       "forward": true,
-      "value": 1.476,
+      "value": 1.487,
       "score": 0,
-      "note": "Copper/gold ratio -1.2% over 3 months",
+      "note": "Copper/gold ratio -2.5% over 3 months",
       "details": {
-        "change3mPct": -1.24
+        "change3mPct": -2.5
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "Yahoo (COMEX futures)",
       "state": "neutral"
     },
@@ -738,8 +738,8 @@
     "windowEnds": "2027-01-16",
     "referenceLevel": 550,
     "referenceSymbol": "QQQ",
-    "referenceClose": 667.39,
-    "pctAboveReference": 21.34,
+    "referenceClose": 677.9,
+    "pctAboveReference": 23.25,
     "stats": {
       "signals": 236,
       "since": "1985-10-01",
